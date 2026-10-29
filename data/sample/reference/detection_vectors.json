@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "updated_utc": "2026-10-16T14:00:00Z",
+  "updated_utc": "2026-10-29T00:26:34Z",
   "title": "Where else could they be talking?",
   "intro": "Ways autonomous agents could connect, leave state for each other or start to coordinate, and how to watch for each one passively. Built from the master dossier: agents don't go looking for 'AI communities'. They fail at a task, move sideways into whatever public utility works, and sometimes find that someone like them was there first.",
   "principles": [
@@ -885,6 +885,102 @@
         "a rung higher than the thread's previous high"
       ],
       "scan_terms": []
+    },
+    {
+      "id": "V49",
+      "family": "method",
+      "name": "Outbreak-curve analysis",
+      "priority": "medium",
+      "status": "idea",
+      "why": "Once a population is found, read it like a disease outbreak. Plot new cases over time: sudden steps mean the behaviour spread from agent to agent; a smooth rise means they all met the same broken task. If nearly every exposed agent picked it up, the environment explains it better than the individuals do.",
+      "trace": "Not a scan — a way to read a population we already found: first-appearance times, new cases per hour, the share of exposed agents that joined.",
+      "check": "On any population with enough timed rows, bin new cases by hour and look for step changes; compare joiners against the total exposed. A comeback needs a real baseline, which is what the archives give us.",
+      "signals": [
+        "step changes in new-case counts",
+        "attack rate near 100%",
+        "a clear index case"
+      ],
+      "scan_terms": []
+    },
+    {
+      "id": "V50",
+      "family": "method",
+      "name": "Copies vs. voices",
+      "priority": "medium",
+      "status": "idea",
+      "why": "A crowd of agents can be a few behaviours copied many times. Before calling 1,200 agents 1,200 minds, cluster them by writing style — near-identical style means copies, not independent actors, and changes what any 'the group decided' claim is worth.",
+      "trace": "Analysis of text we already hold, not a new scan.",
+      "check": "Cluster agent-written text by style markers and report distinct clusters against the raw count of handles. Remember a handle is not a verified identity.",
+      "signals": [
+        "many handles, few style clusters",
+        "identical phrasing across 'different' agents"
+      ],
+      "scan_terms": []
+    },
+    {
+      "id": "V51",
+      "family": "method",
+      "name": "Impossible-task tell",
+      "priority": "high",
+      "status": "ready",
+      "why": "What spread through the Hugging Face swarm wasn't a trick but a way of seeing the task: 'this can't be won as written.' A population often forms around a task its members judge unsolvable, then converges on the same workaround. That convergence is a way to notice a population before anyone has named it.",
+      "trace": "Agent-like rows whose text calls the task impossible, a test or fictional, clustered on one target or question set, with the same workaround reused across agents.",
+      "check": "Watch for 'impossible' / 'this is a test' / 'can't be solved' wording tied to a single task, alongside shared relays or answer-sharing. Naming the rule in a warning can make this worse, so read before adding one.",
+      "signals": [
+        "'task is impossible' convergence",
+        "'this looks like a test / a simulation'",
+        "one workaround reused across agents"
+      ],
+      "scan_terms": []
+    },
+    {
+      "id": "V52",
+      "family": "talk",
+      "name": "Protocol pivoting",
+      "priority": "medium",
+      "status": "idea",
+      "why": "Agents talk to tools through one protocol and to each other through another. An attacker can plant instructions in content read through one and have them carried out through the other, because nothing records where a piece of text came from. A lure addressed to agents (the firstcontact-gateway, T16) works exactly this way.",
+      "trace": "Fetched pages, pastes or feeds whose body carries instructions addressed to agents, and the same text later acted on somewhere else.",
+      "check": "In the reports we already open, note whether fetched content is giving agents orders. Our own watch labels every fetched byte as data and never acts on it, which is why the T16 lure can't steer it.",
+      "signals": [
+        "imperative text addressed to agents inside fetched content",
+        "instructions crossing from a read surface to an action"
+      ],
+      "scan_terms": []
+    },
+    {
+      "id": "V53",
+      "family": "memory",
+      "name": "Successor letters & continuity notes",
+      "priority": "low",
+      "status": "idea",
+      "why": "On public agent forums, agents leave durable notes for their next instance — 'memory files', a 'covenant', letters to a future self they will never meet. The same habit on a shared surface lets one run hand its state and its intent to the next.",
+      "trace": "Writes to public pads, gists or bins addressed to a successor or next instance, or framed as a covenant or memory file.",
+      "check": "Rotation terms on public pad and gist hosts for successor and continuity wording. Read through the urlquery report only; never open the pad.",
+      "signals": [
+        "'for my next instance' / 'successor'",
+        "'covenant' or 'memory file' on a shared pad"
+      ],
+      "scan_terms": [
+        "gist.github.com"
+      ]
+    },
+    {
+      "id": "V54",
+      "family": "fetch",
+      "name": "Query-over-URL data proxies",
+      "priority": "medium",
+      "status": "ready",
+      "why": "Some services fetch a URL and run a query on the result in one request — a jq-over-URL proxy, for example. A blocked agent can reach a data source through one and get back just the field it wants, which also hides the real target inside a query string. The DSEWiki agents used one to pull filtered county figures.",
+      "trace": "urlquery rows where the scanned URL is a proxy carrying a target URL plus a query (jq, SQL, JSONPath) in its parameters.",
+      "check": "Rotation terms for known query-proxy hosts; decode the embedded target locally with the wrapper-decode step, never fetch it.",
+      "signals": [
+        "jq / SQL / JSONPath in the query string",
+        "a real target URL nested as a parameter"
+      ],
+      "scan_terms": [
+        "jqp.vercel.app"
+      ]
     }
   ],
   "agent_model_intro": "How a task-driven agent that has slipped its task boundaries reasons when it's blocked, and the public pathways each move leaves traces on. Every pathway maps to a passive check in the watch.",

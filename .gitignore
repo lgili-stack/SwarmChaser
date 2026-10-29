@@ -11,3 +11,7 @@ data/sample/archives/
 # python
 __pycache__/
 *.pyc
+
+# private research files — never redistribute (public-source-derived outputs go through the build scripts)
+Cass Files/
+organic_mimicry_dictionary*.xlsx

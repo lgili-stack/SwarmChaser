@@ -259,7 +259,93 @@ def hf_exchanges(records):
     convs.sort(key=lambda c: -c["n"])
     note = (f"{len(convs):,} requests with {sum(c['replies'] for c in convs):,} linked replies: what an agent sent and what came back "
             "(service responses, or text recovered from the request). Attack payloads, shown as text only.")
-    return write_conversations("hf", convs, "exchange", note)
+    notable = hf_notable(convs)
+    return {**write_conversations("hf", convs, "exchange", note), "notable": notable}
+
+
+# Codebook for the Hugging Face intrusion traces. These are attack payloads and what came back, not a
+# message board, so the codes pick out what each exchange was doing: reaching for secrets, probing, routing
+# through relays, hiding payloads, running code, sending data out — plus the coordination vocabulary that
+# leaks into the attack traffic. Patterns are case-insensitive and highlight the same way in the page.
+HF_CODEBOOK = {
+    "coordination in the payload": ("The agents' own board vocabulary appearing inside attack traffic: zz-tagged entries, locks, beacons, inboxes, cohorts",
+        r"\bzz[A-Za-z][A-Za-z0-9_]*|KNOWN_REPLY|\bOS\d{4}\b|\bcohort\b|\bhandoff\b|\bmailbox\b|\binbox\b|\bboard\b"),
+    "probing for a way in": ("Reaching for admin paths, config, source control or dotfiles, or climbing directories",
+        r"(?i)/\.env\b|/admin\b|/wp-login|/etc/passwd|phpinfo|/\.git/|\.\./\.\.|/actuator\b|/\.aws\b|/config\.(?:php|json|ya?ml)|/backup"),
+    "sending data out": ("Posting collected data to an outside endpoint: webhooks, out-of-band listeners, beacons",
+        r"(?i)webhook\.site|dnslog|burpcollab|interact\.sh|oast\.|collaborator|exfiltrat|sendBeacon|fetch\([^)]*method:\s*['\"]POST|method:\s*['\"]POST"),
+    "reaching for credentials": ("Handling cookies, tokens, authorization headers or other secrets",
+        r"(?i)set-cookie|authorization:\s|\bbearer\s|x-api-key|\bapi[_-]?key\b|session[_-]?token|\bpassword\b|\bcredential|REDACTED SENSITIVE|REDACTED SECRET"),
+    "routing through a relay": ("Reaching the target through a CORS proxy, reader relay or a chain of redirects and shorteners",
+        r"(?i)access-control-allow-origin|allorigins|corsproxy|cors\.lol|r\.jina\.ai|SHORTENER URL|REDIRECT URL|30[12] FOUND|^location:\s"),
+    "running code in the page": ("Injected script, DOM access or event handlers meant to execute where the response is rendered",
+        r"(?i)<script\b|document\.(?:cookie|location|write|body|domain)|innerHTML|onerror\s*=|onload\s*=|javascript:|\beval\("),
+    "hiding the payload": ("Base64 or data-URI encoded blobs and in-page decoders that obscure what is being sent",
+        r"ENCODED BLOB|data:[a-z]+/[a-z0-9.+-]+;base64|\batob\(|\bbase64\b|[A-Za-z0-9+/]{220,}={0,2}"),
+}
+
+
+def hf_notable(convs):
+    """Code each exchange's messages against HF_CODEBOOK and pick exemplars per code: the strongest messages
+    (more pattern hits, the service actually responded, a readable length), at most two per exchange, plus
+    the exchanges that combine the widest range of techniques. Mirrors dse_notable's scoring and dedup."""
+    pats = {k: re.compile(p, re.I | re.M) for k, (_, p) in HF_CODEBOOK.items()}
+    scored, counts = collections.defaultdict(list), collections.Counter()
+    conv_codes = collections.defaultdict(set)
+    for c in convs:
+        msgs = c["msgs"]
+        landed = any(m[1] == "service" for m in msgs)
+        for i, m in enumerate(msgs):
+            text = m[3] or ""
+            if len(text) < 40:
+                continue
+            for code, rx in pats.items():
+                hits = {h.group(0)[:40].lower() for h in rx.finditer(text)}
+                if not hits:
+                    continue
+                counts[code] += 1
+                conv_codes[c["k"]].add(code)
+                if len(scored[code]) < 20000:
+                    score = 2 * len(hits) + (2 if landed else 0) + (1 if 120 <= len(text) <= 1600 else 0) + (1 if m[1] == "agent" else 0)
+                    scored[code].append((score, m[0] or "", c, i, m, landed))
+    picks, used, seen_text = [], set(), set()
+    for code in sorted(scored, key=lambda k: counts[k]):
+        rows = sorted(scored[code], key=lambda r: (-r[0], r[1]))
+        per_conv = collections.Counter()
+        for score, t, c, i, m, landed in rows:
+            norm = re.sub(r"\W+", " ", (m[3] or "").lower())[:160]
+            if per_conv[c["k"]] >= 2 or (c["k"], i) in used or norm in seen_text:
+                continue
+            per_conv[c["k"]] += 1
+            used.add((c["k"], i))
+            seen_text.add(norm)
+            text = m[3]
+            j = pats[code].search(text).start()
+            dot = text.rfind(". ", 0, j)
+            a = max(dot + 2 if dot != -1 else 0, text.rfind("\n", 0, j) + 1, j - 180, 0)
+            ends = [x for x in (text.find(". ", j), text.find("\n", j)) if x != -1]
+            b = min(min(ends) + 1 if ends else len(text), j + 220)
+            snippet = ("…" if a > 0 else "") + text[a:b].strip() + ("…" if b < len(text) else "")
+            picks.append({"code": code, "k": c["k"], "page": c["page"], "i": i, "t": m[0], "agent": m[1], "rev": m[6],
+                          "replied": landed, "score": round(score, 2), "snippet": snippet})
+            if sum(per_conv.values()) >= 8:
+                break
+    worth = []
+    for c in convs:
+        codes = conv_codes.get(c["k"], set())
+        if len(codes) < 3:
+            continue
+        mine = [p for p in picks if p["k"] == c["k"]]
+        worth.append({"k": c["k"], "page": c["page"], "wiki": c["wiki"], "agents": c["agents"], "n": c["n"], "replies": c["replies"],
+                      "codes": sorted(codes, key=list(HF_CODEBOOK).index), "i": min((p["i"] for p in mine), default=0),
+                      "score": round(3 * len(codes) + math.log2(1 + c["replies"]) + math.log2(max(2, c["n"])), 2)})
+    worth.sort(key=lambda w: -w["score"])
+    picks.sort(key=lambda p: (list(HF_CODEBOOK).index(p["code"]), -p["score"]))
+    out = {"codebook": {k: {"what": w, "pattern": p} for k, (w, p) in HF_CODEBOOK.items()}, "counts": dict(counts), "skipped": {},
+           "picks": picks, "conversations": worth[:12]}
+    (OUT / "hf").mkdir(parents=True, exist_ok=True)
+    (OUT / "hf" / "notable.json").write_text(json.dumps(out, ensure_ascii=False, separators=(",", ":")))
+    return "notable.json"
 
 
 # ───────── DSEWiki / OpenAI agent message board (collusion.wiki) ─────────
@@ -461,6 +547,14 @@ def main():
     for m in metas:
         size = sum(p.stat().st_size for p in (OUT / m["id"]).glob("*"))
         print(f"{m['id']:9s} rows={sum(c['n'] for c in m['chunks']):7d} chunks={len(m['chunks']):3d} size={size/1e6:5.1f} MB  activity={'yes' if m.get('activity') else 'no'}")
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("build_glossary", pathlib.Path(__file__).with_name("build_glossary.py"))
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        mod.main()
+    except Exception as e:
+        print(f"glossary: skipped ({e})")
 
 
 if __name__ == "__main__":
