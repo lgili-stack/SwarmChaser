@@ -212,6 +212,21 @@ main{position:relative;min-height:0;padding:8px}
 .fcard .acts{display:flex;gap:6px;margin-top:10px}
 .fcard .acts button{border:1px solid var(--ln2);padding:3px 9px;font-size:10.5px;color:var(--tx2);text-transform:uppercase;letter-spacing:.08em}
 .fcard .acts button:hover{color:var(--wh);border-color:var(--ln3)}
+.zctl{position:absolute;right:16px;bottom:34px;z-index:3;display:flex;gap:1px}
+.zctl button,.zctl b{height:22px;line-height:22px;padding:0 9px;background:rgba(var(--ink),.05);color:var(--tx2);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.zctl b{min-width:48px;text-align:center;color:var(--wh);letter-spacing:.04em}
+.zctl button:hover{color:var(--wh)}.zctl button.on{background:var(--inv);color:var(--invtx)}
+.hero:not([data-view="nebula"]) .zctl [data-z=follow]{display:none}
+.hero.zoomed .chap .eli5,.hero.zoomed .chap .ans,.hero.focus .chap .eli5,.hero.focus .chap .ans{display:none}
+.fcard{max-height:calc(100% - 88px);overflow-y:auto;width:356px}
+.fcard .fk{margin-top:4px;color:var(--tx2)}
+.fcard .fh{font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);margin-top:10px}
+.fsp{display:flex;align-items:flex-end;gap:1px;height:26px;margin-top:4px;border-bottom:1px solid var(--ln)}
+.fsp i{flex:1;min-width:1px;background:rgba(var(--ink),.16);cursor:pointer}.fsp i.on{background:var(--fc,var(--am))}.fsp i.nw{background:var(--re)}.fsp i:hover{background:var(--wh)}
+.ftm{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}.ftm i{font-style:normal;font-size:10px;color:var(--tx2);border:1px solid var(--ln2);padding:0 5px}.ftm i.miss{color:var(--am);border-color:var(--am)}
+.flink{display:block;text-align:left;font-size:11px;color:var(--cy);padding:1px 0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.flink:hover{color:var(--wh)}
+.fcard .fhint{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;color:var(--am)}
+.flk a{display:block;font-size:10.5px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:3px}
 
 /* ── timeline ── */
 .tl{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 316px;grid-template-rows:minmax(0,1fr) 128px;gap:8px}
@@ -678,8 +693,9 @@ html.no-eli .eli,html.no-eli .eli5{display:none}
     <div class="pnl hero" id="heroOv">
       <canvas id="cvConst"></canvas>
       <div class="chap" data-brief="overview"><h2>01 overview</h2><p>is anything moving right now?</p><div class="ans"></div></div>
-      <div class="legend"><span><i style="background:var(--am)"></i>moving</span><span><i style="background:var(--wh);opacity:.55"></i>quiet</span><span><i style="border:1px dashed var(--re)"></i>cross-run reuse</span><span class="c-d">click a lobe to focus</span></div>
+      <div class="legend"><span><i style="background:var(--am)"></i>moving</span><span><i style="background:var(--wh);opacity:.55"></i>quiet</span><span><i style="border:1px dashed var(--re)"></i>cross-run reuse</span><span class="c-d">click a cloud to zoom in</span></div>
       <div class="vsw" id="ovView"><button data-v="nebula" title="The clouds and the crawler">nebula</button><button data-v="replay" title="Replay this week's searches, one term at a time">replay</button><button data-v="calendar" title="The same clouds, re-formed as a day-by-day calendar">calendar</button><button data-v="graph" title="Leads as glowing nodes, joined to the threads that track them">graph</button></div>
+      <div class="zctl" id="ovZoom"><button data-z="out" title="Zoom out (-)">−</button><b id="ovZoomV" title="Zoom: scroll or pinch to change it, up to 10×">1.0×</b><button data-z="in" title="Zoom in (+)">+</button><button data-z="fit" title="Show the whole web (0)">fit</button><button data-z="follow" title="Ride along with the watch as it walks the web">follow</button></div>
       <div class="fcard" id="focusCard"></div>
     </div>
     <aside class="side">
@@ -1200,7 +1216,7 @@ function applyRegistry(){
   RUNS=RAW_RUNS.map(norm).sort((a,b)=>D(b.run_utc)-D(a.run_utc));
 }
 function buildConst(){
-  seed=7;const L0=S.R[0],N=LEADS.length;
+  seed=7;const L0=S.R[0],N=LEADS.length,W=buildWeb();
   K.lobes=LEADS.map((id,i)=>{
     const tot=S.leadTot[id],cur=L0?L0.leads.find(l=>l.id===id):null,st=cur?cur.status:'unknown';
     const n=Math.round(1300+Math.min(1800,(tot.rows+tot.sights)*50)+tot.links*26),rad=34+Math.sqrt(n)*1.05;
@@ -1220,13 +1236,13 @@ function buildConst(){
       for(let b3=0;b3<NN;b3++){if(b3===a2)continue;const ib=node[b3]*4,dx=pts[ia]-pts[ib],dy=pts[ia+1]-pts[ib+1],d=dx*dx+dy*dy;if(d<d1){d2=d1;b2=b1;d1=d;b1=b3}else if(d<d2){d2=d;b2=b3}}
       if(b1>=0&&d1<lim)ed.push(ia,node[b1]*4);if(b2>=0&&d2<lim)ed.push(ia,node[b2]*4)}
     const edges=Int32Array.from(ed);for(let k=0;k<NN;k++){const q=node[k]*4;pts[q+2]=Math.max(pts[q+2],.55);pts[q+3]=Math.max(pts[q+3],1.6)}
-    // one cloud per watched thing, spread round the sphere by the golden angle (Fibonacci) so any count works,
-    // squeezed into a band about the equator so none sits at a pole, foreshortened, with its label off the canvas
-    const gold=Math.PI*(3-Math.sqrt(5)),yy=(1-(i+.5)/N*2)*LAT_BAND,rr=Math.sqrt(Math.max(0,1-yy*yy)),th=gold*i;
-    const p3=[Math.cos(th)*rr,yy,Math.sin(th)*rr];
-    return {id,i,n,rad,pts,p3,edges,ang:0,spin:(rnd()<.5?-1:1)*(.00004+rnd()*.00005),st,cur,tot,tags:(LTAGS[id]||[]),vu:LVULN(id),mov:st==='active'||st==='new',recent:tot.runsMoving>0,sx:0,sy:0,sr:0,depth:0,f:1};
+    // one cloud per watched thing, each hung on its own junction of the web (buildWeb picks the junctions)
+    const slot=W.slots[i%W.slots.length];
+    return {id,i,n,rad,pts,slot,u:W.nx[slot],v:W.ny[slot],edges,ang:0,spin:(rnd()<.5?-1:1)*(.00004+rnd()*.00005),st,cur,tot,tags:(LTAGS[id]||[]),vu:LVULN(id),mov:st==='active'||st==='new',recent:tot.runsMoving>0,sx:0,sy:0,sr:0,depth:0,f:1};
   });
-  K.ring=K.lobes.map((L,i)=>i).sort((a,b)=>Math.atan2(K.lobes[a].p3[2],K.lobes[a].p3[0])-Math.atan2(K.lobes[b].p3[2],K.lobes[b].p3[0]));
+  W.radMax=Math.max(60,...K.lobes.map(L=>L.rad));
+  // the watch works its way round the web, spoke by spoke
+  {const ga=L=>Math.atan2(L.v-WEBG.hub[1],(L.u-WEBG.hub[0])*WEBG.asp);K.ring=K.lobes.map((L,i)=>i).sort((a,b)=>ga(K.lobes[a])-ga(K.lobes[b])||a-b)}
   if(SP.tgt>=K.lobes.length){SP.tgt=-1;SP.mode='idle'}
   K.reuse=S.reuseCount;K.newRelay={};
   {const n={};S.R.forEach(r=>{if(r.flags.cross_run_reuse===true)r.leads.forEach(l=>{if(l.status==='new'||l.status==='active')n[l.id]=(n[l.id]||0)+1})});K.reuseLead=Object.keys(n).sort((a,b)=>n[b]-n[a])[0]||(S.cadence&&S.cadence.lead)||null}
@@ -1269,12 +1285,6 @@ function drawTagLinks(c,L,bx,by,amount,s,cur,t){
       c.fillStyle=on?ink(.85):paper(.88);c.fillRect(rx,ry,tw,14);c.strokeStyle=ink(on?.9:.7);c.lineWidth=.8;c.strokeRect(rx+.5,ry+.5,tw-1,13);
       c.fillStyle=on?paper(1):ink(.95);c.fillText(tx,rx+5,ry+10.5)}}
   c.globalAlpha=1}
-function spWaypoint(k){return k<0||!K.lobes[k]?[0,0,0]:K.lobes[k].p3.map(v=>v*NEB)}
-function spGo(k,t,fast){const b=spWaypoint(k);SP.a=SP.pos.slice();SP.b=b;
-  const mid=[0,1,2].map(i=>(SP.a[i]+b[i])/2),ml=Math.hypot(mid[0],mid[1],mid[2]),d=Math.hypot(b[0]-SP.a[0],b[1]-SP.a[1],b[2]-SP.a[2]);
-  SP.m=mid.map((v,i)=>v+(ml>.02?v/ml:[0,1,0][i])*d*.35);  // bend the path outward through the nebula
-  SP.t0=t;SP.dur=fast?650:Math.max(1300,1500+d*1600);SP.prev=SP.tgt;SP.tgt=k;SP.mode='travel';SP.e=0}
-function spPos(u){const v=1-u;return [0,1,2].map(i=>v*v*SP.a[i]+2*v*u*SP.m[i]+u*u*SP.b[i])}
 function spUpdate(t){
   if(!K.lobes.length||!K.ring)return;
   if(K.scanT0>SP.lastScan){SP.lastScan=K.scanT0;SP.scanLeft=K.lobes.length;SP.visited.clear();if(SP.mode==='read')SP.readDur=0}
@@ -1319,11 +1329,14 @@ function drawLobeLabels(c,t,scanning){
   const placed=[K.crLab,K.chapBox,...(K.tagRects||[])].filter(Boolean),hit=r=>placed.some(q=>r.x<q.x+q.w&&r.x+r.w>q.x&&r.y<q.y+q.h&&r.y+r.h>q.y);
   K.tagRects=[];   // collected by drawTagLinks earlier in this frame
   const ord=K.lobes.filter(L=>L.depth>=-.5).sort((a,b)=>((crawlState(b)==='reading')-(crawlState(a)==='reading'))||(b.depth-a.depth));
-  for(const L of ord){const dm=dimOfG(L),st=crawlState(L),isH=K.hover===L.id,y0=Math.max(34,Math.min(K.h-40,L.sy-L.sr*.5)),line=`${totTxt(L.id,L.tot)} · ${L.st} · ${st}`;
+  for(const L of ord){const dm=dimOfG(L),st=crawlState(L),isH=K.hover===L.id,y0=Math.max(34,Math.min(K.h-40,L.sy-L.sr*.5-(L.sr*.4+20)*Math.max(0,Math.min(1,(170-L.sr)/80)))),line=`${totTxt(L.id,L.tot)} · ${L.st} · ${st}`;
     c.font=font(800,st==='reading'?13.5:12.5);let lw=c.measureText(LNAME[L.id]).width;c.font=font(500,10);lw=Math.max(lw,c.measureText(line).width)+8;
     const x=Math.max(lw/2+6,Math.min(K.w-lw/2-6,L.sx));   // keep the label on the canvas
-    const hh=K.newRelay[L.id]?48:32;let y=y0,crowded=true;
-    for(const dy of [0,30,-30,60,-60]){const rr={x:x-lw/2,y:y0+dy-13,w:lw,h:hh};if(!hit(rr)){y=y0+dy;crowded=false;placed.push(rr);break}}
+    const hh=K.newRelay[L.id]?48:32,small=L.sr<170,under=L.sy+L.sr*.92+18-y0;let y=y0,crowded=true;
+    // a name keeps off its neighbours' clouds when it can: above its own cloud first, then below it
+    const onCloud=rr=>K.lobes.some(o=>o!==L&&o.depth>0&&o.sr<170&&rr.x<o.sx+o.sr*.7&&rr.x+rr.w>o.sx-o.sr*.7&&rr.y<o.sy+o.sr*.7&&rr.y+rr.h>o.sy-o.sr*.7);
+    for(const strict of [true,false]){for(const dy of small?[0,under,-30,under+30,30,-60]:[0,30,-30,60,-60]){const rr={x:x-lw/2,y:y0+dy-13,w:lw,h:hh};if(small&&(rr.y<8||rr.y+hh>K.h-4))continue;
+        if(!hit(rr)&&!(strict&&small&&onCloud(rr))){y=y0+dy;crowded=false;placed.push(rr);break}}if(!crowded)break}
     if(crowded&&st!=='reading'&&!isH)continue;  // no room: skip a background label rather than pile it on
     c.globalAlpha=dm*(st==='reading'?1:.92);c.textAlign='center';
     c.font=font(800,st==='reading'?13.5:12.5);c.fillStyle=L.mov?LCOL[L.id]:L.recent?C.wh:C.tx2;c.fillText(LNAME[L.id],x,y);
@@ -1337,7 +1350,7 @@ function drawLobeLabels(c,t,scanning){
 const VIEWS=['nebula','replay','calendar','graph'],eio=m=>m<.5?4*m*m*m:1-Math.pow(-2*m+2,3)/2;
 K.view=VIEWS.includes(store.get('sc.ovview'))?store.get('sc.ovview'):'nebula';K.mCal=K.view==='calendar'?1:0;K.mRep=K.view==='replay'?1:0;K.mGr=K.view==='graph'?1:0;K.repT0=performance.now();K.calHover=null;K.grHover=null;
 function setView(v){if(!VIEWS.includes(v))v='nebula';K.view=v;store.set('sc.ovview',v);$('#heroOv').dataset.view=v;$$('#ovView button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  K.chapAt=0;K.calHover=null;if(v==='replay')K.repT0=performance.now();if(v!=='nebula')unfocus()}
+  K.chapAt=0;K.calHover=null;if(v==='replay')K.repT0=performance.now();if(v!=='nebula')unfocus();camHome()}
 // calendar: every cloud particle gets a second home on a lead-by-day grid; clusters grow with that day's activity
 const calGeom=(w,h)=>{const ax=Math.min(190,w*.2),ay=108,aw=w-ax-30,ah=h-ay-50,cw=aw/K.calDays,rh=ah/Math.max(1,K.lobes.length);return {ax,ay,aw,ah,cw,rh,rs:Math.min(cw,rh)/30}};
 function buildCal(){const asc=S.asc;if(!asc.length||!K.lobes.length)return;const day=u=>Math.floor(D(u).getTime()/864e5),d0=day(asc[0].run_utc),days=Math.max(7,day(asc[asc.length-1].run_utc)-d0+1);K.calDays=days;K.calD0=d0;
@@ -1451,6 +1464,125 @@ function drawReplay(c,w,h,t,a){const R=replayData(),items=R.items,N=items.length
   const z3=n=>String(n).padStart(3,'0');c.font=font(500,10);c.textAlign='left';c.fillStyle=C.tx2;
   c.fillText(`${THM.prompt||''}scanned ${z3(idx)} / ${z3(N)} · searched ${cnt.ok+cnt.hit} · never reached ${cnt.skip} · agent rows ${cnt.hit} · ${R.cv.runs} runs this week${R.cv.exact===R.cv.runs?'':' · estimated from run notes'} · click to replay`,16,h-14);
   c.restore()}
+/* ── the web: every cloud hangs on one orb web that fills the hero, and the watch walks its threads from cloud to cloud.
+   The camera is a flat pan and zoom: 1× shows the whole web, 10× is the closest. Scroll or pinch to zoom, drag to move,
+   click a cloud to fly to it. The other hero views magnify their finished picture with the same camera. ── */
+const WEBG={NS:14,NR:7,hub:[.05,.03],asp:1.8},ZMAX=10;
+K.cam={x:0,y:0,z:1};K.ct={x:0,y:0,z:1};K.follow=false;K.back=null;K.px=K.py=-1e4;K.tickHover=null;
+function buildWeb(){
+  let sd=4242;const r=()=>{sd=(sd*16807)%2147483647;return (sd-1)/2147483646};   // its own seed, so the clouds' settled look never changes
+  const {NS,NR,hub,asp}=WEBG,nx=[hub[0]],ny=[hub[1]],adj=[[]],ctrl={},ang=[],fx=[],fy=[],id=(i,j)=>1+((i%NS+NS)%NS)*NR+j;
+  const link=(a,b)=>{const d=Math.hypot((nx[a]-nx[b])*asp,ny[a]-ny[b]);adj[a].push([b,d]);adj[b].push([a,d])};
+  for(let i=0;i<NS;i++){const th=.23+(i+(r()-.5)*.42)/NS*6.283;ang.push(th);fx.push(hub[0]+Math.cos(th)*2.1);fy.push(hub[1]+Math.sin(th)*2.1);
+    for(let j=0;j<NR;j++){const rho=(.16+.185*j)*(1+(r()-.5)*.09);nx.push(hub[0]+Math.cos(th)*rho);ny.push(hub[1]+Math.sin(th)*rho);adj.push([])}}
+  for(let i=0;i<NS;i++){link(0,id(i,0));for(let j=0;j<NR;j++){if(j<NR-1)link(id(i,j),id(i,j+1));
+    const a=id(i,j),b=id(i+1,j),mx=(nx[a]+nx[b])/2,my=(ny[a]+ny[b])/2,dx=hub[0]-mx,dy=hub[1]-my,dl=Math.hypot(dx,dy)||1,sag=Math.hypot(nx[a]-nx[b],ny[a]-ny[b])*(.09+r()*.1);
+    ctrl[a+'_'+b]=ctrl[b+'_'+a]=[mx+dx/dl*sag,my+dy/dl*sag];link(a,b)}}   // each span of the spiral sags a little toward the hub
+  // where clouds may hang: junctions inside the view and clear of the intro text, taken farthest-first so any number of leads spreads over the whole web.
+  // A lead keeps its place as long as the registry order does.
+  const cand=[];for(let k=1;k<nx.length;k++){const u=nx[k],v=ny[k];if(Math.abs(u)>.8||v>.64||v<-.68||(u<-.15&&v<.02))continue;cand.push(k)}
+  const far=cand.map(k=>-Math.hypot((nx[k]-.6)*asp,ny[k]+.4)),slots=[];
+  for(let n=0;n<cand.length;n++){let b=0;for(let q=1;q<cand.length;q++)if(far[q]>far[b])b=q;const k=cand[b];slots.push(k);
+    for(let q=0;q<cand.length;q++)far[q]=n?Math.min(far[q],Math.hypot((nx[cand[q]]-nx[k])*asp,ny[cand[q]]-ny[k])):Math.hypot((nx[cand[q]]-nx[k])*asp,ny[cand[q]]-ny[k]);far[b]=-1}
+  if(!SP.web){SP.web=1;SP.pos=[hub[0],hub[1]];SP.trail=[];SP.node=0}
+  return K.web={nx,ny,adj,ctrl,ang,fx,fy,slots,id,radMax:80,R:60,rw:0,rh:0,rn:-1}}
+// the biggest a cloud may be drawn at 1×, so neighbours on the web never run together
+function webR(w,h){const W=K.web,L=K.lobes;if(W.rw===w&&W.rh===h&&W.rn===L.length)return W.R;let dm=1e9;
+  for(let a=0;a<L.length;a++)for(let b=a+1;b<L.length;b++)dm=Math.min(dm,Math.hypot((L[a].u-L[b].u)*w/2,(L[a].v-L[b].v)*h/2));
+  W.rw=w;W.rh=h;W.rn=L.length;return W.R=Math.max(24,Math.min(dm*.47,h*.2,w*.125,116))}
+// the points of one thread from junction a to junction b (b included): straight along a spoke, curved along the spiral
+function webEdge(W,a,b){const cp=W.ctrl[a+'_'+b];if(!cp)return [[W.nx[b],W.ny[b]]];const out=[];
+  for(let s=1;s<=7;s++){const u=s/7,v=1-u;out.push([v*v*W.nx[a]+2*v*u*cp[0]+u*u*W.nx[b],v*v*W.ny[a]+2*v*u*cp[1]+u*u*W.ny[b]])}return out}
+// the shortest way along the threads between two junctions (about a hundred of them, so a plain search is plenty)
+function webRoute(W,from,to){const n=W.nx.length,d=new Float32Array(n).fill(1e9),pv=new Int16Array(n).fill(-1),done=new Uint8Array(n);d[from]=0;
+  for(;;){let b=-1,bd=1e9;for(let k=0;k<n;k++)if(!done[k]&&d[k]<bd){bd=d[k];b=k}if(b<0||b===to)break;done[b]=1;for(const [q,l] of W.adj[b])if(d[b]+l<d[q]){d[q]=d[b]+l;pv[q]=b}}
+  const path=[to];while(path[0]!==from&&pv[path[0]]>=0)path.unshift(pv[path[0]]);return path}
+function drawWeb(c,w,h,t,a,X,Y,z){const W=K.web;if(!W)return;const {NS,NR}=WEBG,id=W.id,lw=Math.min(1.7,.7+.11*(z-1));c.save();c.lineCap='round';c.lineJoin='round';
+  // spokes run from the hub out past the edge of the view
+  c.strokeStyle=ink(.24*a);c.lineWidth=lw;c.beginPath();
+  for(let i=0;i<NS;i++){c.moveTo(X(W.nx[0]),Y(W.ny[0]));for(let j=0;j<NR;j++)c.lineTo(X(W.nx[id(i,j)]),Y(W.ny[id(i,j)]));c.lineTo(X(W.fx[i]),Y(W.fy[i]))}c.stroke();
+  // the spiral
+  c.strokeStyle=ink(.17*a);c.lineWidth=lw*.85;c.beginPath();
+  for(let j=0;j<NR;j++)for(let i=0;i<NS;i++){const p=id(i,j),q=id(i+1,j),cp=W.ctrl[p+'_'+q];c.moveTo(X(W.nx[p]),Y(W.ny[p]));c.quadraticCurveTo(X(cp[0]),Y(cp[1]),X(W.nx[q]),Y(W.ny[q]))}c.stroke();
+  // the hub: a few tight turns where the watch starts
+  c.strokeStyle=ink(.26*a);c.lineWidth=lw*.8;c.beginPath();
+  for(const rho of [.03,.058,.092]){for(let i=0;i<=NS;i++){const th=W.ang[i%NS],x=X(W.nx[0]+Math.cos(th)*rho),y=Y(W.ny[0]+Math.sin(th)*rho);i?c.lineTo(x,y):c.moveTo(x,y)}}c.stroke();
+  // dew on the junctions
+  c.fillStyle=THM.pt;const ds=Math.min(2.6,1.1+.16*(z-1));
+  for(let k=1;k<W.nx.length;k++){const x=X(W.nx[k]),y=Y(W.ny[k]);if(x<-4||x>w+4||y<-4||y>h+4)continue;c.globalAlpha=a*(.16+.3*(.5+.5*Math.sin(t*.0013+k*1.9)));c.fillRect(x-ds/2,y-ds/2,ds,ds)}
+  c.restore()}
+// the watch's way ahead, as a dotted line along the threads it is about to walk
+function drawRoute(c,X,Y,scanning){const P=SP.path,Cm=SP.cum;if(SP.mode!=='travel'||!P||P.length<2)return;const d0=SP.e*Cm[Cm.length-1];c.fillStyle=scanning?rgba(C.am,.7):ink(.5);let carry=0;
+  for(let i=1;i<P.length;i++){if(Cm[i]<=d0)continue;const s=Cm[i]-Cm[i-1],u0=s>0?Math.max(0,(d0-Cm[i-1])/s):0,x0=X(P[i-1][0]+(P[i][0]-P[i-1][0])*u0),y0=Y(P[i-1][1]+(P[i][1]-P[i-1][1])*u0),x1=X(P[i][0]),y1=Y(P[i][1]),len=Math.hypot(x1-x0,y1-y0);
+    let at=carry;for(;at<=len;at+=7){const u=len?at/len:0;c.fillRect(x0+(x1-x0)*u-.8,y0+(y1-y0)*u-.8,1.6,1.6)}carry=at-len}}
+// ── camera ──
+const camClamp=o=>{o.z=Math.max(1,Math.min(ZMAX,o.z));const m=(1-1/o.z)*1.25+.015;o.x=Math.max(-m,Math.min(m,o.x));o.y=Math.max(-m,Math.min(m,o.y));return o};
+function camUI(){const b=$('#ovZoomV');if(b)b.textContent=(K.ct.z<9.95?K.ct.z.toFixed(1):'10')+'×';const hero=$('#heroOv');if(hero){hero.classList.toggle('zoomed',K.ct.z>1.02);hero.classList.toggle('following',!!K.follow)}
+  const f=document.querySelector('#ovZoom [data-z=follow]');if(f)f.classList.toggle('on',!!K.follow)}
+function camTo(x,y,z,snap){K.ct=camClamp({x,y,z});if(snap)K.cam={...K.ct};camUI()}
+function camHome(){K.follow=false;K.back=null;camTo(0,0,1,true)}
+function camFit(){K.follow=false;if(K.focus)unfocus();K.back=null;camTo(0,0,1)}
+// zoom by a factor, keeping the point under the cursor where it is
+function camZoomAt(f,px,py){const w=K.w||1,h=K.h||1,z0=K.ct.z,z1=Math.max(1,Math.min(ZMAX,z0*f));if(z1===z0)return;if(px==null){px=w/2;py=h/2}
+  const u=K.ct.x+(px-w/2)/(w/2*z0),v=K.ct.y+(py-h/2)/(h/2*z0);K.ct=camClamp({x:u-(px-w/2)/(w/2*z1),y:v-(py-h/2)/(h/2*z1),z:z1});camUI()}
+function camFollow(on){K.follow=on;if(on){if(K.focus){K.back=null;unfocus()}if(K.view!=='nebula')setView('nebula');K.follow=true;K.ct.z=Math.max(K.ct.z,4)}camUI()}
+// zoomed close, a cloud shows more: a ring of ticks, one per watch run (taller = more seen), and its words pinned where the watch reads them
+function drawCloudDetail(c,L,t,busy){const a=Math.max(0,Math.min(1,(L.sr-120)/70))*dimOfG(L);if(a<=0)return;const col=LCOL[L.id]||C.am,runs=S.asc.slice(-144),M=runs.length;
+  c.save();c.textBaseline='alphabetic';
+  if(M){const r0=L.sr*1.07,sweep=6.283-.8,a0=-Math.PI/2+.4,acts=runs.map(r=>{const l=r.leads.find(x=>x.id===L.id);return l?{a:(l.new_rows||0)+(L.vu?(l.new_sightings||0):0),st:l.status}:{a:0,st:''}});
+    c.strokeStyle=ink(.14*a);c.lineWidth=1;c.beginPath();c.arc(L.sx,L.sy,r0,a0,a0+sweep);c.stroke();
+    let hk=-1;if(K.inside&&!K.drag){const dx=K.mx-L.sx,dy=K.my-L.sy,d=Math.hypot(dx,dy);if(d>r0-8&&d<r0+46){let g=Math.atan2(dy,dx)-a0;g=((g%6.283)+6.283)%6.283;if(g<sweep)hk=Math.min(M-1,Math.floor(g/sweep*M))}}
+    for(let k=0;k<M;k++){const g=a0+(k+.5)/M*sweep,x=acts[k],len=x.a?6+Math.min(34,9*Math.sqrt(x.a)):3,ca=Math.cos(g),sa=Math.sin(g),on=k===hk;
+      c.strokeStyle=on?C.wh:x.st==='new'?C.re:x.a?col:ink(.3);c.globalAlpha=a*(on?1:x.a?.95:.8);c.lineWidth=on?2.4:x.a?1.8:1;c.beginPath();c.moveTo(L.sx+ca*r0,L.sy+sa*r0);c.lineTo(L.sx+ca*(r0+len),L.sy+sa*(r0+len));c.stroke()}
+    c.globalAlpha=a;c.font=font(500,9);c.fillStyle=C.tx3;c.textAlign='left';c.fillText('oldest '+mdd(runs[0].run_utc),L.sx+Math.cos(a0)*(r0+8)+4,L.sy+Math.sin(a0)*(r0+8)-2);
+    c.textAlign='right';c.fillStyle=C.am;c.fillText('latest run',L.sx+Math.cos(a0+sweep)*(r0+8)-4,L.sy+Math.sin(a0+sweep)*(r0+8)-2);
+    if(hk>=0){const x=acts[hk],r=runs[hk],tx=`${stamp(r.run_utc)}${zs()} · ${x.a?x.a+(L.vu?' sightings':x.a===1?' scan':' scans'):'quiet'}${x.st?' · '+x.st:''} · click to open`;K.tickHover={run:r.run_utc};
+      c.font=font(500,9.5);const tw=c.measureText(tx).width+10,bx=Math.max(6,Math.min(K.w-tw-6,K.mx+12)),by=Math.max(20,K.my-20);c.globalAlpha=1;c.fillStyle=paper(.94);c.fillRect(bx,by,tw,15);c.strokeStyle=ink(.6);c.lineWidth=1;c.strokeRect(bx+.5,by+.5,tw-1,14);c.fillStyle=C.wh;c.textAlign='left';c.fillText(tx,bx+5,by+11)}}
+  // pinned words, unless the watch is on this cloud (its tentacles hold them then)
+  if(!busy){const items=tagItems(L),n=items.length,tot=n+Math.max(0,14-n);if(!L.anch||L.anch.length!==tot)L.anch=Array.from({length:tot},(_,k)=>tagAnchor(L,k,tot));
+    const sc=L.sr/L.rad,ca=Math.cos(L.ang),sa=Math.sin(L.ang),put=[];c.font=font(500,9.5);c.textAlign='left';c.lineWidth=.8;
+    for(let k=0;k<n;k++){const q=L.anch[k],ax=L.sx+(L.pts[q]*ca-L.pts[q+1]*sa)*sc,ay=L.sy+(L.pts[q]*sa+L.pts[q+1]*ca)*sc,tw=c.measureText(items[k]).width+10,rx=ax>=L.sx?ax+7:ax-7-tw,ry=ay-7;
+      if(rx<4||rx+tw>K.w-4||ry<20||ry>K.h-30||put.some(p=>rx<p.x+p.w+2&&rx+tw+2>p.x&&ry<p.y+16&&ry+16>p.y))continue;put.push({x:rx,y:ry,w:tw});(K.tagRects=K.tagRects||[]).push({x:rx,y:ry,w:tw,h:14});
+      c.globalAlpha=a;c.fillStyle=ink(.95);c.beginPath();c.arc(ax,ay,2,0,6.283);c.fill();c.fillStyle=paper(.88);c.fillRect(rx,ry,tw,14);c.strokeStyle=ink(.6);c.strokeRect(rx+.5,ry+.5,tw-1,13);c.fillStyle=ink(.95);c.fillText(items[k],rx+5,ry+10.5)}}
+  c.restore()}
+// walk the threads: from where the watch is (or the next junction on its way, if it is mid-thread) to cloud k
+function spGo(k,t,fast){const W=K.web,to=k<0||!K.lobes[k]?0:K.lobes[k].slot,asp=WEBG.asp;let from=SP.node||0;
+  if(SP.mode==='travel'&&SP.pn&&SP.pn.length){const d=SP.e*SP.len;let m=0;while(m<SP.pn.length-1&&SP.pc[m]<d)m++;from=SP.pn[m]}
+  const nodes=webRoute(W,from,to),pts=[[SP.pos[0],SP.pos[1]]],cum=[0],pn=[],pc=[],add=p=>{const q=pts[pts.length-1];cum.push(cum[cum.length-1]+Math.hypot((p[0]-q[0])*asp,p[1]-q[1]));pts.push(p)};
+  add([W.nx[nodes[0]],W.ny[nodes[0]]]);pn.push(nodes[0]);pc.push(cum[cum.length-1]);
+  for(let i=1;i<nodes.length;i++){webEdge(W,nodes[i-1],nodes[i]).forEach(add);pn.push(nodes[i]);pc.push(cum[cum.length-1])}
+  const len=Math.max(1e-6,cum[cum.length-1]);SP.path=pts;SP.cum=cum;SP.len=len;SP.pn=pn;SP.pc=pc;SP.node=to;
+  SP.t0=t;SP.dur=fast?Math.max(420,Math.min(950,300+len*420)):Math.max(1400,Math.min(6000,800+len*2100));SP.prev=SP.tgt;SP.tgt=k;SP.mode='travel';SP.e=0}
+function spPos(e){const P=SP.path,Cm=SP.cum;if(!P||P.length<2)return SP.pos.slice();const d=Math.max(0,Math.min(1,e))*Cm[Cm.length-1];let i=1;while(i<Cm.length-1&&Cm[i]<d)i++;
+  const s=Cm[i]-Cm[i-1],u=s>0?(d-Cm[i-1])/s:1;return [P[i-1][0]+(P[i][0]-P[i-1][0])*u,P[i-1][1]+(P[i][1]-P[i-1][1])*u]}
+// the card for one cloud: what it is, what it did run by run, where it is tracked, what the watch searches for it, and its latest reports
+function showFocus(id){
+  const L=K.lobes.find(l=>l.id===id);if(!L)return;const t=L.tot,fc=$('#focusCard'),reg=regOf(id),vu=LVULN(id),unit=n=>vu?(n===1?' sighting':' sightings'):(n===1?' scan':' scans');
+  fc.style.setProperty('--fc',LCOL[id]);
+  const act=S.asc.slice(-120).map(r=>{const l=r.leads.find(x=>x.id===id);return {r,a:l?(l.new_rows||0)+(vu?(l.new_sightings||0):0):0,st:l?l.status:''}}),mx=Math.max(1,...act.map(x=>x.a)),last=[...act].reverse().find(x=>x.a>0);
+  const spark=act.map(x=>`<i class="${x.a?'on':''}${x.st==='new'?' nw':''}" style="height:${x.a?Math.max(4,Math.round(24*Math.sqrt(x.a/mx))):2}px" data-run="${esc(x.r.run_utc)}" title="${stamp(x.r.run_utc)}${zs()} · ${x.a?x.a+unit(x.a):'quiet'}"></i>`).join('');
+  const ths=(THREADS.threads||[]).filter(th=>(th.leads||[]).includes(id));
+  const cv=coverage(),terms=(reg.watch_terms||[]).map(String).slice(0,12).map(tm=>{const n=cv.cnt.get(lcs(tm))||0;return `<i class="${n?'':'miss'}" title="${n?`searched in ${n} of ${cv.runs} runs this week`:'not searched this week'}">${esc(tm)}</i>`}).join('');
+  const links=[];for(const r of S.R){const l=r.leads.find(x=>x.id===id);if(l)for(const u of l.new_report_links)if(links.length<3)links.push(u);if(links.length>=3)break}
+  const keys=[LNAME[id],...(reg.watch_terms||[])].map(lcs).filter(k=>k.length>3),hints=hintBoard().filter(h=>h.state!=='gone'&&keys.some(k=>h.why.toLowerCase().includes(k)));
+  fc.innerHTML=`<h3>${esc(LNAME[id])}<span class="st ${esc(L.st)}">${esc(L.st)}</span></h3>
+    <p class="fk">${esc(KINDS[LKIND[id]]||KINDS.other)}${LUNREG[id]?' · not in your lead list yet':''}${reg.note?' · '+esc(reg.note):''}</p>
+    <dl class="kv"><dt>newest activity</dt><dd>${t.newest?stamp(t.newest)+zs()+' · '+ago(t.newest):'—'}</dd><dt>${vu?'sightings':'scans'} in window</dt><dd>${vu?t.sights:t.rows}</dd><dt>report links</dt><dd>${t.links}</dd><dt>moving runs</dt><dd>${t.runsMoving}/${S.R.length}</dd>${last?`<dt>last movement</dt><dd><button class="flink" data-run="${esc(last.r.run_utc)}">${stamp(last.r.run_utc)}${zs()} · ${last.a}${unit(last.a)} →</button></dd>`:''}</dl>
+    <div class="fh">activity by run · oldest to newest</div><div class="fsp">${spark}</div>
+    ${ths.length?`<div class="fh">tracked in</div>${ths.map(th=>`<button class="flink" data-th="${esc(th.id)}">${esc(th.id)} · ${esc(th.title)}${th.misalignment&&th.misalignment.rung!=null?' · M'+esc(th.misalignment.rung):''} →</button>`).join('')}`:''}
+    ${terms?`<div class="fh">search terms · amber was not searched this week</div><div class="ftm">${terms}</div>`:''}
+    ${t.changes.length?`<div class="fh">technique changes${t.changes.length>3?' · latest 3 of '+t.changes.length:''}</div>${t.changes.slice(-3).reverse().map(ch=>`<p><span class="c-cy">${stamp(ch.run)}${zs()}</span> ${esc(ch.txt)}</p>`).join('')}`:''}
+    ${t.notes?`<p><span class="c-2">note ${hm(t.notes.run)}${zs()}</span> ${esc(t.notes.txt)}</p>`:''}
+    ${hints.length?`<div class="fh">open hints · ${hints.length}</div>${hints.slice(0,2).map(h=>`<p class="fhint">${esc(h.text)}</p>`).join('')}`:''}
+    ${links.length?`<div class="fh">latest reports</div><div class="flk">${links.map(u=>`<a href="${esc(u)}" target="_blank" rel="noopener noreferrer">${esc(u.replace(/^https?:\/\//,''))} ↗</a>`).join('')}</div>`:''}
+    <div class="acts"><button data-go="runlog">run log →</button>${t.links?'<button data-go="intel">links →</button>':''}<button data-edit="1">${LUNREG[id]?'add to leads':'edit'}</button><button data-x="1">zoom out</button></div>`;
+  fc.classList.add('on');fc.scrollTop=0;$('#heroOv').classList.add('focus');
+}
+// click a cloud: the camera flies to it and stops with the cloud beside its card; closing the card goes back to where you were
+function focusLobe(id){const L=K.lobes.find(l=>l.id===id);if(!L)return;if(!K.focus&&!K.back)K.back={...K.ct};if(K.follow){K.follow=false;camUI()}K.focus=id;showFocus(id);
+  if(K.view!=='nebula')return;const w=K.w||1100,h=K.h||600,z=Math.max(1.6,Math.min(ZMAX,Math.min(h*.31,w*.24)/(L.sr0||60))),fx=((w>760?392:0)+w)/2,fy=h/2+4;
+  camTo(L.u-(fx-w/2)/(w/2*z),L.v-(fy-h/2)/(h/2*z),z)}
+function unfocus(){const had=K.focus;K.focus=null;$('#focusCard').classList.remove('on');$('#heroOv').classList.remove('focus');if(had&&K.back){K.ct=camClamp({...K.back});camUI()}K.back=null}
 function constFrame(t,dt){
   const cv=$('#cvConst'),r=cv.getBoundingClientRect();if(r.width<10||!K.lobes.length)return;
   if(!K.c||K.w!==r.width||K.h!==r.height){const f=fit(cv);K.c=f.c;K.w=f.w;K.h=f.h}
@@ -1459,60 +1591,67 @@ function constFrame(t,dt){
   const scanning=SP.scanLeft>0,reading=SP.mode==='read';
   {const st=Math.min(60,dt||16)/1200;K.mCal=Math.max(0,Math.min(1,K.mCal+(K.view==='calendar'?st:-st)));K.mRep=Math.max(0,Math.min(1,K.mRep+(K.view==='replay'?st:-st)));K.mGr=Math.max(0,Math.min(1,K.mGr+(K.view==='graph'?st:-st)))}
   const eCal=eio(K.mCal),eRep=eio(K.mRep),eGr=eio(K.mGr),eM=Math.max(eCal,eGr),neb=1-Math.max(eM,eRep),dustA=1-.8*Math.max(eM,eRep);
-  // camera follows the crawler, unless you've just dragged to look around
-  const fl=SP.tgt>=0?K.lobes[SP.tgt]:null;
-  if(fl&&!K.drag&&t-SP.userT>6000){const W=SP.mode==='travel'?spPos(Math.min(1,SP.e+.15)):SP.pos;K.rt.yaw=-Math.atan2(W[0],W[2]);K.rt.pitch=Math.max(-1.2,Math.min(1.2,Math.atan2(W[1],Math.hypot(W[0],W[2]))))}
-  else if(!K.drag)K.rt.yaw+=dt*.00004;
-  const ease=K.drag?1:.035;let dyw=K.rt.yaw-K.rot.yaw;dyw=Math.atan2(Math.sin(dyw),Math.cos(dyw));K.rot.yaw+=dyw*ease;K.rot.pitch+=(K.rt.pitch-K.rot.pitch)*ease;
-  K.zoom=(K.zoom||1)+((reading?1.55:1.3)-(K.zoom||1))*.025;
-  const cx=w/2,cy=h/2+10,base=Math.min(w/2.3,h/2.0)*K.zoom,FA=flashAmp(t);
-  const M=mat.mul(mat.x(K.rot.pitch),mat.y(K.rot.yaw));
-  const proj=(x,y,z)=>{const X=M[0]*x+M[1]*y+M[2]*z,Y=M[3]*x+M[4]*y+M[5]*z,Z=M[6]*x+M[7]*y+M[8]*z,f=CPROJ.D/(CPROJ.D-Z);return [cx+X*base*f,cy+Y*base*f,Z,f]};
-  // starfield shell, rotating with the scene
-  c.fillStyle=THM.dust;const DU=K.dust;
-  for(let p=0;p<DU.length;p+=3){const P=proj(DU[p]*1.4,DU[p+1]*1.4,DU[p+2]*1.4);if(P[2]<-.1)continue;c.globalAlpha=dustA*(.2+.5*(P[2]+1)/2)*(.6+.4*Math.sin(t*.0012+p));const sz=P[3]>1.05?1.4:1;c.fillRect(P[0],P[1],sz,sz)}
+  // camera: a flat pan and zoom over the web. The other views magnify their finished picture with the same camera.
+  const fl=SP.tgt>=0?K.lobes[SP.tgt]:null,W=K.web,nebV=K.view==='nebula';
+  if(nebV&&K.follow){K.ct.x=SP.pos[0];K.ct.y=SP.pos[1];camClamp(K.ct)}
+  {const k=K.drag&&K.drag.moved?1:1-Math.pow(.002,Math.min(60,dt||16)/380);K.cam.x+=(K.ct.x-K.cam.x)*k;K.cam.y+=(K.ct.y-K.cam.y)*k;K.cam.z*=Math.pow(K.ct.z/K.cam.z,k)}
+  const z=nebV?K.cam.z:1,cmx=nebV?K.cam.x:0,cmy=nebV?K.cam.y:0,tz=nebV?1:K.cam.z,hw=w/2,hh=h/2,FA=flashAmp(t);
+  const X=u=>hw+(u-cmx)*hw*z,Y=v=>hh+(v-cmy)*hh*z;
+  const ttx=hw-(hw+K.cam.x*hw)*tz,tty=hh-(hh+K.cam.y*hh)*tz,TFM=!nebV&&(tz>1.002||Math.abs(ttx)+Math.abs(tty)>.5),pz=nebV?Math.pow(z,.45):1/Math.pow(tz,.55);
+  K.mx=TFM?(K.px-ttx)/tz:K.px;K.my=TFM?(K.py-tty)/tz:K.py;
+  // starfield: a slow shell far behind the web, with a little parallax
+  K.dyaw=(K.dyaw||.6)+(dt||16)*.00004;
+  {const M=mat.mul(mat.x(-.32),mat.y(K.dyaw)),DR=Math.hypot(w,h)*.56*(1+(z-1)*.08),ox=hw-cmx*hw*.12*Math.sqrt(z),oy=hh-cmy*hh*.12*Math.sqrt(z),DU=K.dust;c.fillStyle=THM.dust;
+    for(let p=0;p<DU.length;p+=3){const x=DU[p],y=DU[p+1],q=DU[p+2],Z=M[6]*x+M[7]*y+M[8]*q;if(Z<-.1)continue;c.globalAlpha=dustA*(.2+.5*(Z+1)/2)*(.6+.4*Math.sin(t*.0012+p));const sz=Z>.55?1.4:1;c.fillRect(ox+(M[0]*x+M[1]*y+M[2]*q)*DR,oy+(M[3]*x+M[4]*y+M[5]*q)*DR,sz,sz)}}
   c.globalAlpha=1;
-  K.lobes.forEach(L=>{const P=proj(L.p3[0]*NEB,L.p3[1]*NEB,L.p3[2]*NEB);L.sx=P[0];L.sy=P[1];L.depth=P[2];L.f=P[3];L.sr=L.rad*CLOUD_K*P[3]*(base/300)});
-  const CP=proj(SP.pos[0],SP.pos[1],SP.pos[2]),cs=Math.max(0,(base/300)*CP[3]*.85);
+  const R0=webR(w,h);
+  K.lobes.forEach(L=>{L.sx=X(L.u);L.sy=Y(L.v);L.sr0=L.rad/W.radMax*R0;L.sr=L.sr0*z;L.f=1;L.depth=L.sx+L.sr<-24||L.sx-L.sr>w+24||L.sy+L.sr<-24||L.sy-L.sr>h+24?-1:1});
+  const CP=[X(SP.pos[0]),Y(SP.pos[1]),0,1],cs=Math.max(.55,Math.min(1.1,R0/80))*Math.pow(z,.62);
   // hover (nearest cloud to the cursor)
-  let hov=null,hd=1e9;if(K.inside&&!K.drag&&K.view==='nebula')for(const L of K.lobes){const d=Math.hypot(K.mx-L.sx,K.my-L.sy);if(d<Math.max(18,L.sr*.8)&&d<hd){hd=d;hov=L.id}}
-  K.hover=hov;cv.style.cursor=K.view==='calendar'?(K.calHover&&K.calHover.run?'pointer':'default'):K.view==='graph'?(K.grHover?'pointer':'default'):K.view==='replay'?'pointer':K.drag?'grabbing':hov?'pointer':'grab';
+  let hov=null,hd=1e9;if(K.inside&&!K.drag&&nebV)for(const L of K.lobes){const d=Math.hypot(K.mx-L.sx,K.my-L.sy);if(d<Math.max(18,L.sr*.8)&&d<hd){hd=d;hov=L.id}}
+  K.hover=hov;{const tk=K.tickHover;K.tickHover=null;
+    cv.style.cursor=K.drag&&K.drag.moved?'grabbing':K.view==='calendar'?(K.calHover&&K.calHover.run?'pointer':'grab'):K.view==='graph'?(K.grHover?'pointer':'grab'):K.view==='replay'?'pointer':tk||(hov&&hov!==K.focus)?'pointer':'grab'}
   // calendar morph: each particle eases from its place in the cloud to its place on the grid, staggered left to right
   let _cx=0,_cy=0;const CG=K.mCal>0&&K.calDays?calGeom(w,h):null,mC=K.mCal,mG=K.gr?K.mGr:0;
   const cal=(L,k,X,Y)=>{if(CG&&L.calX){const m=mC>=1?1:eio(Math.max(0,Math.min(1,mC*1.3-L.calS[k]*.3)));
       X+=(CG.ax+L.calX[k]*CG.cw+L.calO[k*2]*CG.rs-X)*m;Y+=(CG.ay+(L.row+.5)*CG.rh+L.calO[k*2+1]*CG.rs-Y)*m}
     if(mG>0&&L.gX){const m=mG>=1?1:eio(Math.max(0,Math.min(1,mG*1.3-L.gS[k]*.3)));X+=(L.gX[k]*w+L.gO[k*2]-X)*m;Y+=(L.gY[k]*h+L.gO[k*2+1]-Y)*m}
     _cx=X;_cy=Y};
-  const drawCloud=L=>{const x=L.sx,y=L.sy,s=L.sr/L.rad,cur=SP.tgt===L.i,dm=((dimOfG(L)*(.5+.5*(L.depth+1.6)/2.6)*(cur?1:.62))*(1-eM)+.95*eM)*(1-.93*eRep),isH=K.hover===L.id,isF=K.focus===L.id;
+  const drawCloud=L=>{if(L.depth<0&&nebV&&eM<.01&&eRep<.01)return;const x=L.sx,y=L.sy,s=L.sr/L.rad,cur=SP.tgt===L.i,dm=((dimOfG(L)*(.5+.5*(L.depth+1.6)/2.6)*(cur?1:.62))*(1-eM)+.95*eM)*(1-.93*eRep),isH=K.hover===L.id,isF=K.focus===L.id;
     L.ang+=L.spin*16;const ca=Math.cos(L.ang),sa=Math.sin(L.ang);
     {const g=c.createRadialGradient(x,y,0,x,y,L.sr*1.08);g.addColorStop(0,rgba(THM.tint==='lead'?LCOL[L.id]:THM.inkHex,(THM.tint==='lead'?1.8:1)*(cur||isH||isF?.06:.03)*dm*(1-eM)));g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(x-L.sr*1.08,y-L.sr*1.08,L.sr*2.16,L.sr*2.16)}
     const bb=(L.mov?1.15:L.recent?1:.85)*dm*(isH||cur?1.15:1),P=L.pts;
-    if(L.edges&&L.edges.length&&eM<.98){const E=L.edges;c.strokeStyle=ink((cur?.22:.07)*dm*(1-eM));c.lineWidth=.6;c.beginPath();
+    if(L.edges&&L.edges.length&&eM<.98){const E=L.edges;c.strokeStyle=ink((cur?.22:.07)*dm*(1-eM));c.lineWidth=Math.min(1.5,.6*pz);c.beginPath();
       for(let k=0;k<E.length;k+=2){const a1=E[k],b1=E[k+1];c.moveTo(x+(P[a1]*ca-P[a1+1]*sa)*s,y+(P[a1]*sa+P[a1+1]*ca)*s);c.lineTo(x+(P[b1]*ca-P[b1+1]*sa)*s,y+(P[b1]*sa+P[b1+1]*ca)*s)}c.stroke()}
     {const st=crawlState(L),tg=neb<.6?0:st==='reading'?1:st==='done'?.42:0;L.tA=(L.tA||0)+(tg-(L.tA||0))*.05}   // bloom: colour while being read, a faint tint once read
     const tA=THM.tint==='lead'?1:L.tA,pc=rgb(THM.pt),lc=rgb(LCOL[L.id]||THM.pt);
     c.fillStyle=tA>.01?`rgb(${Math.round(pc[0]+(lc[0]-pc[0])*tA)},${Math.round(pc[1]+(lc[1]-pc[1])*tA)},${Math.round(pc[2]+(lc[2]-pc[2])*tA)})`:THM.pt;const tb=1+.75*tA;   // tinted clouds need more light to read as colour
-    for(let p=0,k=0;p<P.length;p+=4,k++){const px=P[p]*ca-P[p+1]*sa,py=P[p]*sa+P[p+1]*ca;c.globalAlpha=Math.min(1,P[p+2]*bb*tb*(.72+.28*Math.sin(t*.0016+k*1.7)));const sz=P[p+3];cal(L,k,x+px*s,y+py*s);c.fillRect(_cx,_cy,sz,sz)}
-    if(L.mov){c.fillStyle=tA>.5?THM.pt:LCOL[L.id];const md=25;for(let p=0,k=0;p<P.length;p+=4,k++){if(k%md)continue;const px=P[p]*ca-P[p+1]*sa,py=P[p]*sa+P[p+1]*ca;c.globalAlpha=Math.min(1,P[p+2]*bb*1.1*(.72+.28*Math.sin(t*.0016+k*1.7)));const sz=P[p+3]*1.1;cal(L,k,x+px*s,y+py*s);c.fillRect(_cx,_cy,sz,sz)}}
+    for(let p=0,k=0;p<P.length;p+=4,k++){const px=P[p]*ca-P[p+1]*sa,py=P[p]*sa+P[p+1]*ca;c.globalAlpha=Math.min(1,P[p+2]*bb*tb*(.72+.28*Math.sin(t*.0016+k*1.7)));const sz=P[p+3]*pz;cal(L,k,x+px*s,y+py*s);c.fillRect(_cx,_cy,sz,sz)}
+    if(L.mov){c.fillStyle=tA>.5?THM.pt:LCOL[L.id];const md=25;for(let p=0,k=0;p<P.length;p+=4,k++){if(k%md)continue;const px=P[p]*ca-P[p+1]*sa,py=P[p]*sa+P[p+1]*ca;c.globalAlpha=Math.min(1,P[p+2]*bb*1.1*(.72+.28*Math.sin(t*.0016+k*1.7)));const sz=P[p+3]*1.1*pz;cal(L,k,x+px*s,y+py*s);c.fillRect(_cx,_cy,sz,sz)}}
     c.globalAlpha=1};
+  if(neb>.02)drawWeb(c,w,h,t,neb,X,Y,z);
+  if(TFM){c.save();c.translate(ttx,tty);c.scale(tz,tz)}
   [...K.lobes].sort((a,b)=>a.depth-b.depth).forEach(drawCloud);
   // the crawler, its trail and the cloud labels belong to the nebula view
   if(neb>.6){
+  drawRoute(c,X,Y,scanning);
   if(SP.trail.length>2){c.save();c.lineWidth=1;c.lineCap='round';const n=SP.trail.length;let prev=null;
-    for(let i=0;i<n;i++){const P=proj(SP.trail[i][0],SP.trail[i][1],SP.trail[i][2]);if(prev){c.strokeStyle=scanning?rgba(C.am,.55*i/n):ink(.38*i/n);c.beginPath();c.moveTo(prev[0],prev[1]);c.lineTo(P[0],P[1]);c.stroke()}prev=P}
+    for(let i=0;i<n;i++){const P=[X(SP.trail[i][0]),Y(SP.trail[i][1])];if(prev){c.strokeStyle=scanning?rgba(C.am,.55*i/n):ink(.38*i/n);c.beginPath();c.moveTo(prev[0],prev[1]);c.lineTo(P[0],P[1]);c.stroke()}prev=P}
     c.beginPath();c.moveTo(prev[0],prev[1]);c.lineTo(CP[0],CP[1]);c.stroke();c.restore()}
   if(SP.prev>=0&&SP.prev!==SP.tgt&&SP.mode==='travel'&&K.lobes[SP.prev]){const hold=1-Math.max(0,Math.min(1,(SP.e-.2)/.55));if(hold>0)drawTagLinks(c,K.lobes[SP.prev],CP[0],CP[1],hold,cs,-1,t)}
   if(fl){const amt=SP.mode==='read'?.3+.7*Math.min(1,(t-SP.readT0)/(Math.min(SP.readDur,2600)*.8)):SP.mode==='travel'?.3*Math.max(0,(SP.e-.55)/.45):0;
     const nn=tagItems(fl).length,cur=SP.mode==='read'?Math.floor((t-SP.readT0)/700)%nn:-1;if(amt>0)drawTagLinks(c,fl,CP[0],CP[1],amt,cs,cur,t)}
   K.crLab=null;drawCrawler(c,CP[0],CP[1],cs,t,reading,scanning);
+  for(const L of K.lobes)if(L.depth>0&&L.sr>120)drawCloudDetail(c,L,t,SP.tgt===L.i);
   drawLobeLabels(c,t,scanning);}
   if(eCal>.01)drawCalendar(c,w,h,t,eCal);
   if(eRep>.01)drawReplay(c,w,h,t,eRep);
   if(eGr>.01)drawGraph(c,w,h,t,eGr);
+  if(TFM)c.restore();
   drawFlash(c,w,h,[CP[0],CP[1]],t,FA);
   // crawl status line
   if(fl&&neb>.6){c.font=font(500,10);c.textAlign='left';c.fillStyle=C.tx2;const i=K.ring.indexOf(fl.i)+1;
-    c.fillText(`${THM.prompt||''}${scanning?'scan':'crawl'} ${String(i).padStart(2,'0')}/${String(K.lobes.length).padStart(2,'0')} · ${reading?'reading':'moving to'} ${LNAME[fl.id]}${t-SP.userT<6000?' · looking around':' · drag to look around'}${THM.prompt&&Math.floor(t/500)%2?' ▌':''}`,16,h-14)}
+    c.fillText(`${THM.prompt||''}${scanning?'scan':'crawl'} ${String(i).padStart(2,'0')}/${String(K.lobes.length).padStart(2,'0')} · ${reading?'reading':'moving to'} ${LNAME[fl.id]}${K.follow?' · riding with the watch':z>1.05?' · '+z.toFixed(1)+'× · double-click for the whole web':' · scroll to zoom · click a cloud'}${THM.prompt&&Math.floor(t/500)%2?' ▌':''}`,16,h-14)}
   if(isDense()){c.font=font(500,9);c.fillStyle=C.tx3;c.textAlign='right';c.fillText(`LEGS ${K.dend.length} · TENTACLES 14 · WORDS READ ${[...SP.visited].reduce((a,i)=>a+tagItems(K.lobes[i]).length,0)}/${K.lobes.reduce((a,L)=>a+tagItems(L).length,0)} · LINKS ${S.totLinks}`,w-16,h-14);c.textAlign='left'}
 }
 /* ── activity flash: a soft gradient wash + ripples from the watch neuron ── */
@@ -1540,19 +1679,6 @@ function triggerFlash(kind,leads,msg){
 }
 let toastT=null;
 function toast(head,body){const el=$('#toast');el.innerHTML=`<b>${esc(head)}</b>${esc(body)}`;el.classList.add('on');clearTimeout(toastT);toastT=setTimeout(()=>el.classList.remove('on'),9000)}
-function showFocus(id){
-  const L=K.lobes.find(l=>l.id===id);if(!L)return;const t=L.tot,cur=L.cur||{},fc=$('#focusCard');
-  fc.style.setProperty('--fc',LCOL[id]);
-  fc.innerHTML=`<h3>${LNAME[id]}<span class="st ${esc(L.st)}">${esc(L.st)}</span></h3>
-    <dl class="kv"><dt>newest activity</dt><dd>${t.newest?stamp(t.newest)+zs()+' · '+ago(t.newest):'—'}</dd><dt>rows in window</dt><dd>${t.rows}</dd><dt>report links</dt><dd>${t.links}</dd><dt>moving runs</dt><dd>${t.runsMoving}/${S.R.length}</dd></dl>
-    ${t.changes.length?`<p><span class="c-cy">technique Δ</span> ${t.changes.map(ch=>`${hm(ch.run)}${zs()} ${esc(ch.txt)}`).join(' · ')}</p>`:''}
-    ${t.notes?`<p><span class="c-2">note ${hm(t.notes.run)}${zs()}</span> ${esc(t.notes.txt)}</p>`:''}
-    <div class="acts"><button data-go="runlog">run log →</button>${t.links?'<button data-go="intel">links →</button>':''}<button data-edit="1">${LUNREG[id]?'add to leads':'edit'}</button><button data-x="1">close</button></div>`;
-  fc.classList.add('on');
-}
-function focusLobe(id){K.focus=id;showFocus(id)}
-function unfocus(){K.focus=null;$('#focusCard').classList.remove('on')}
-
 /* ── possible new leads: activity the watch already logged that no tracked lead covers (nothing here searches) ── */
 const HOST_RE=/\b(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}\b/gi;
 const NOT_LEAD=h=>/(^|\.)(urlquery\.net|urlscan\.io|archive\.org|huggingface\.co|abuse\.ch|github\.com)$/.test(h)||/\.(json|jsonl|md|js|html?|csv|txt|png|jpe?g|zip|gz|py|php)$/.test(h);
@@ -2529,7 +2655,7 @@ $('#flagList').addEventListener('click',e=>{const d=e.target.closest('[data-flag
 
 // plain-language notes for the help overlay: [selector, note]; the note anchors to the element's panel
 const HELP={
-  overview:[['#ovView','Four views of the same picture. Nebula: the clouds and the crawler. Replay: this week\'s searches, read one term at a time, so you can see what was never reached. Calendar: each lead\'s activity day by day. Graph: which leads belong to which thread.'],['#heroOv','Each cloud is one lead: a site, relay or fleet we track. Brighter and coloured means it moved in the latest watch. Lines run to the "watch" node in the middle. Click a cloud for details.'],
+  overview:[['#ovZoom','Scroll or pinch to zoom in, up to 10×, and drag to move around. Click a cloud to fly to it and read its card; double-click empty space, or press fit, to see the whole web again. Follow rides along with the watch.'],['#ovView','Four views of the same picture. Nebula: the clouds and the crawler. Replay: this week\'s searches, read one term at a time, so you can see what was never reached. Calendar: each lead\'s activity day by day. Graph: which leads belong to which thread.'],['#heroOv','Each cloud is one lead: a site, relay or fleet we track. Brighter and coloured means it moved in the latest watch. The clouds hang on a web, and the watch walks its threads from one to the next. Click a cloud to zoom in on it.'],
     ['#slVal','Activity per watch run, oldest to newest: agent scans we found (amber), searches our watch made (blue), alerts raised (red).'],
     ['#flagList','The four alarms the watch checks each run. Red means raised (confirmed) in the latest run; amber HINT means the latest run saw an unconfirmed sign of it, not enough to raise the alarm. The strip under each shows which past runs raised it. Click one to open that run.'],
     ['#candList','Activity the watch already logged that no tracked lead covers. Track turns it into a lead; dismiss hides it.'],
@@ -2630,7 +2756,7 @@ document.addEventListener('click',e=>{if(!e.target.closest('.vwrap'))$('.vwrap')
 if(mqLight&&mqLight.addEventListener)mqLight.addEventListener('change',()=>{if(themePref()==='system')applyTheme()});
 
 // plain-words lines: one under each tab's question, one under each panel title
-const ELI_TAB={"overview": "Think of this as a radar screen. Each glowing cloud is a website or tool that AI bots have been caught using; coloured ones were busy recently. The little eye travelling between them is our watch, reading each one in turn.", "timeline": "Every slice of the ring is one time we checked. Orange strands mean we caught bots that time; blue strands mean we looked and found nothing.", "runlog": "A diary with one row for every time we checked, saying what we found.", "interp": "Our best guesses about what the bots are up to, and how sure we are about each one.", "threads": "Each story is one group of bots we've followed over time, like a detective's case file.", "vectors": "A list of sneaky places bots could use to pass notes to each other, and how we'd notice.", "transcripts": "Our written notes, so you can read the details in full.", "intel": "Links to the public reports that show what we saw. Click one to check the evidence yourself.", "archives": "Old bot swarms that other researchers saved, so you can read what those bots actually wrote."};
+const ELI_TAB={"overview": "Think of this as a spider's web. Each glowing cloud hanging on it is a website or tool that AI bots have been caught using; coloured ones were busy recently. The little spider walking the threads is our watch, reading each one in turn.", "timeline": "Every slice of the ring is one time we checked. Orange strands mean we caught bots that time; blue strands mean we looked and found nothing.", "runlog": "A diary with one row for every time we checked, saying what we found.", "interp": "Our best guesses about what the bots are up to, and how sure we are about each one.", "threads": "Each story is one group of bots we've followed over time, like a detective's case file.", "vectors": "A list of sneaky places bots could use to pass notes to each other, and how we'd notice.", "transcripts": "Our written notes, so you can read the details in full.", "intel": "Links to the public reports that show what we saw. Click one to check the evidence yourself.", "archives": "Old bot swarms that other researchers saved, so you can read what those bots actually wrote."};
 const ELI_PANEL={"candList": "Things the watch spotted that don't belong to anything we track yet. Press track to start following one, or dismiss to hide it.", "slVal": "How busy each check was, oldest to newest. A bump means we caught bots.", "flagList": "Four alarms. Red means that alarm went off on the most recent check; amber means we saw a weak sign but not enough to sound it.", "leadState": "Is each website being used by bots right now, or quiet?", "telemetry": "The totals, added up across every check.", "watchLog": "A running list of what each check found, newest at the top.", "leadBars": "Websites the bots used most. Longer bar = more use.", "cvRadar": "The further the shape stretches toward a name, the more bot activity there.", "cvHeat": "Rows are websites, columns are checks. A filled square means bots showed up then.", "cvGauge": "How worried to be right now. Bigger = worse.", "latestRun": "A short summary of the most recent check.", "cvReq": "How many searches we made each time we checked.", "cvStack": "How many bot sightings each check caught, coloured by website.", "flagQueue": "Every alarm that has gone off, newest first. Click one for details.", "selRun": "Details of the check you clicked on the ring.", "cvStream": "The same sightings as flowing lines, so busy and quiet stretches stand out.", "runBody": "One row per check. A row can also show hints — weak signs the watch noticed but couldn't confirm. Click a row to see everything it found.", "hypList": "Each guess about what's going on, with how sure we are. The bar moves as new evidence comes in.", "ladder": "How badly a bot broke the rules, from M0 (it just kept trying) to M6 (it hurt someone else). Higher is worse.", "cvShift": "Did things get busier or quieter? Each dot moved from the earlier checks to the later ones.", "tripList": "Signs we're watching for that would change our minds.", "chain": "The key moments in order, like clues pinned to a board.", "caveats": "What we're still unsure about, so we don't claim too much.", "thList": "Pick a story to read its case file.", "thRubric": "A score out of 20 for how strong the evidence is. More filled bars means a stronger case.", "thLive": "Fresh activity from our latest checks for this story.", "thSrcs": "Where the information came from, so you can check it.", "vxBar": "How many hiding places we know about, and how many we already watch (green).", "vxRot": "What our checker searches each time. It rotates through a list so it covers everything over a few days.", "vxCopy": "Copy new search words to add to the checker.", "vxPrin": "The rules of thumb we use to guess where bots go next.", "fileList": "Pick a document to read.", "outline": "Jump to a section of the document.", "linkList": "Each link is a public report about one bot sighting. It opens in your normal web browser.", "cvPolar": "Each slice is one check; a bigger slice found more reports.", "cvPareto": "Which websites produced the most reports, biggest first.", "arList": "Past bot swarms that other researchers recorded. Click one to explore it.", "arSource": "Where this archive came from.", "cvArAll": "When each swarm was active, all on one timeline.", "arChartTitle": "How busy the chosen swarm was each day. Click a day to read what was written then.", "arSearch": "Every message the bots left. Search or filter to find something.", "arMeta": "The full text of the message you picked. It's shown as plain text and never run."};
 const eliOn=()=>!document.documentElement.classList.contains('no-eli');
 function injectEli(){
@@ -2650,13 +2776,22 @@ $('#hBtn').addEventListener('click',()=>{TF.h12=!TF.h12;store.set('sc.h12',TF.h1
 $('#zBtn').addEventListener('click',()=>{TF.local=!TF.local;store.set('sc.local',TF.local?'1':'0');retime()});
 $('#toast').addEventListener('click',()=>{$('#toast').classList.remove('on');setTab('overview')});
 const cvC=$('#cvConst');
-cvC.addEventListener('mousedown',e=>{if(K.view!=='nebula')return;K.rt.yaw=K.rot.yaw;K.rt.pitch=K.rot.pitch;K.drag={x:e.clientX,y:e.clientY,yaw:K.rot.yaw,pitch:K.rot.pitch,moved:false};SP.userT=performance.now()});
-cvC.addEventListener('mousemove',e=>{const r=cvC.getBoundingClientRect();K.mx=e.clientX-r.left;K.my=e.clientY-r.top;K.inside=true;
-  if(K.drag){const dx=e.clientX-K.drag.x,dy=e.clientY-K.drag.y;if(Math.abs(dx)+Math.abs(dy)>3){K.drag.moved=true;SP.userT=performance.now()}K.rt.yaw=K.drag.yaw+dx*.008;K.rt.pitch=Math.max(-1.3,Math.min(1.3,K.drag.pitch+dy*.008))}});
+cvC.addEventListener('mousedown',e=>{if(e.button)return;K.drag={x:e.clientX,y:e.clientY,cx:K.ct.x,cy:K.ct.y,moved:false}});
+cvC.addEventListener('mousemove',e=>{const r=cvC.getBoundingClientRect();K.px=K.mx=e.clientX-r.left;K.py=K.my=e.clientY-r.top;K.inside=true;
+  if(K.drag){const dx=e.clientX-K.drag.x,dy=e.clientY-K.drag.y;if(!K.drag.moved&&Math.abs(dx)+Math.abs(dy)>3){K.drag.moved=true;if(K.follow)camFollow(false)}
+    if(K.drag.moved)K.ct=camClamp({x:K.drag.cx-dx/(r.width/2*K.ct.z),y:K.drag.cy-dy/(r.height/2*K.ct.z),z:K.ct.z})}});
 window.addEventListener('mouseup',()=>{if(K.drag){K._dragged=K.drag.moved;K.drag=null}});
-cvC.addEventListener('mouseleave',()=>{K.inside=false;K.mx=K.my=-1e4;K.hover=null});
+cvC.addEventListener('mouseleave',()=>{K.inside=false;K.mx=K.my=K.px=K.py=-1e4;K.hover=null});
 $('#ovView').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)setView(b.dataset.v)});setView(K.view);
-cvC.addEventListener('click',e=>{if(K.view==='calendar'){if(K.calHover&&K.calHover.run)openRun(K.calHover.run);return}if(K.view==='replay'){K.repT0=performance.now();return}if(K.view==='graph'){if(K.grHover){TH_SEL=K.grHover;setTab('threads');renderThreads()}return}if(K._dragged){K._dragged=false;return}if(K.hover&&K.hover!==K.focus)focusLobe(K.hover);else unfocus()});
+cvC.addEventListener('click',e=>{if(K._dragged){K._dragged=false;return}if(K.view==='calendar'){if(K.calHover&&K.calHover.run)openRun(K.calHover.run);return}if(K.view==='replay'){K.repT0=performance.now();return}if(K.view==='graph'){if(K.grHover){TH_SEL=K.grHover;setTab('threads');renderThreads()}return}if(K.tickHover&&K.tickHover.run){openRun(K.tickHover.run);return}if(K.hover){if(K.hover!==K.focus)focusLobe(K.hover);return}if(K.follow){camFollow(false);return}unfocus()});
+cvC.addEventListener('wheel',e=>{e.preventDefault();const r=cvC.getBoundingClientRect();camZoomAt(Math.exp(-e.deltaY*(e.ctrlKey?.012:e.deltaMode?.05:.0022)),e.clientX-r.left,e.clientY-r.top)},{passive:false});
+{let gz=1;   // trackpad pinch in the Mac app and Safari
+  cvC.addEventListener('gesturestart',e=>{e.preventDefault();gz=K.ct.z});
+  cvC.addEventListener('gesturechange',e=>{e.preventDefault();const r=cvC.getBoundingClientRect();camZoomAt(gz*e.scale/K.ct.z,e.clientX-r.left,e.clientY-r.top)});
+  cvC.addEventListener('gestureend',e=>e.preventDefault())}
+cvC.addEventListener('dblclick',()=>{if(K.view==='nebula'&&K.hover)return;camFit()});
+$('#ovZoom').addEventListener('click',e=>{const b=e.target.closest('button[data-z]');if(!b)return;const v=b.dataset.z;if(v==='in')camZoomAt(1.6);else if(v==='out')camZoomAt(1/1.6);else if(v==='fit')camFit();else if(v==='follow')camFollow(!K.follow)});
+$('#focusCard').addEventListener('click',e=>{const r=e.target.closest('[data-run]'),th=e.target.closest('[data-th]');if(r)openRun(r.dataset.run);else if(th){TH_SEL=th.dataset.th;setTab('threads');renderThreads()}});
 
 $('#focusCard').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.edit){openLeadEditor(K.focus);return}if(b.dataset.x)unfocus();else if(b.dataset.go==='runlog'){const r=S.R.find(r=>r.leads.some(l=>l.id===K.focus&&(l.status==='new'||l.status==='active')));r?openRun(r.run_utc):setTab('runlog')}else if(b.dataset.go)setTab(b.dataset.go)});
 const cvT=$('#cvTorus');
@@ -2673,6 +2808,7 @@ document.addEventListener('keydown',e=>{if(e.metaKey||e.ctrlKey||e.altKey&&e.key
   if(e.key==='?'){toggleHelp();return}
   if(/^[1-9]$/.test(e.key))setTab(TABS[+e.key-1]);else if(e.key==='r')refresh(true);
   else if(e.key==='t')$('#hBtn').click();else if(e.key==='e'){const o=['eli5','normal','complex'];setRead(o[(o.indexOf(readLevel())+1)%3])}else if(e.key==='v')$('#viewBtn').click();else if(e.key==='f')triggerFlash('activity',['newspapers_com']);
+  else if(curTab==='overview'&&(e.key==='+'||e.key==='='))camZoomAt(1.6);else if(curTab==='overview'&&(e.key==='-'||e.key==='_'))camZoomAt(1/1.6);else if(curTab==='overview'&&e.key==='0')camFit();
   else if(e.key==='?'||e.key==='h')toggleHelp();
   else if(e.key==='Escape'){closeLeadEditor();toggleHelp(false);$('.vwrap').classList.remove('on');$('#toast').classList.remove('on');unfocus();if(T.sel>=0){T.sel=-1;renderSelRun()}}});
 let rsT=null;window.addEventListener('resize',()=>{clearTimeout(rsT);rsT=setTimeout(()=>{redrawStatic(curTab);if($('#help').classList.contains('on'))layoutHelp()},120)});
