@@ -94,7 +94,7 @@ static NSString *const kScheme = @"swarm";
 @property (copy) NSURL *projectRoot;
 @property BOOL leadsWritable;
 @property (strong) NSMutableArray<NSWindow *> *readers;  // reader windows opened from the page
-@property (copy) NSString *snapshotPath, *snapshotTab, *snapshotTheme, *snapshotDetail;
+@property (copy) NSString *snapshotPath, *snapshotTab, *snapshotTheme, *snapshotDetail, *snapshotLook, *snapshotView;
 @property NSSize snapshotSize;
 @end
 
@@ -112,6 +112,8 @@ static NSString *const kScheme = @"swarm";
             if ([args[i] isEqualToString:@"--tab"]) _snapshotTab = args[i + 1];
             if ([args[i] isEqualToString:@"--theme"]) _snapshotTheme = args[i + 1];    // snapshot only: system|light|dark
             if ([args[i] isEqualToString:@"--detail"]) _snapshotDetail = args[i + 1];  // snapshot only: less|more
+            if ([args[i] isEqualToString:@"--look"]) _snapshotLook = args[i + 1];      // snapshot only: chaser|nebula|spider|cockpit|anatomy
+            if ([args[i] isEqualToString:@"--view"]) _snapshotView = args[i + 1];      // snapshot only, overview hero: nebula|replay|calendar|graph
             if ([args[i] isEqualToString:@"--size"]) {
                 NSArray *wh = [args[i + 1] componentsSeparatedByString:@"x"];
                 if (wh.count == 2) _snapshotSize = NSMakeSize([wh[0] doubleValue], [wh[1] doubleValue]);
@@ -142,10 +144,12 @@ static NSString *const kScheme = @"swarm";
     NSString *rootPath = self.projectRoot.URLByStandardizingPath.URLByResolvingSymlinksInPath.path;
     self.leadsWritable = ![rootPath isEqualToString:bundled.URLByStandardizingPath.URLByResolvingSymlinksInPath.path] && [[NSFileManager defaultManager] isWritableFileAtPath:rootPath];
     [ucc addUserScript:[[WKUserScript alloc] initWithSource:(self.leadsWritable ? @"window.__SC_WRITABLE=true;" : @"window.__SC_WRITABLE=false;") injectionTime:WKUserScriptInjectionTimeAtDocumentStart forMainFrameOnly:YES]];
-    // snapshot-only test overrides (--theme, --detail): win over saved settings, never written back
+    // snapshot-only test overrides (--theme, --detail, --look, --view): win over saved settings, never written back
     NSMutableDictionary *force = [NSMutableDictionary dictionary];
     if (self.snapshotPath && self.snapshotTheme) force[@"sc.theme"] = self.snapshotTheme;
     if (self.snapshotPath && self.snapshotDetail) force[@"sc.detail"] = self.snapshotDetail;
+    if (self.snapshotPath && self.snapshotLook) force[@"sc.look"] = self.snapshotLook;
+    if (self.snapshotPath && self.snapshotView) force[@"sc.ovview"] = self.snapshotView;
     if (force.count) {
         NSData *fj = [NSJSONSerialization dataWithJSONObject:force options:0 error:nil];
         NSString *forceJS = [NSString stringWithFormat:@"window.__SC_FORCE=%@;", [[NSString alloc] initWithData:fj encoding:NSUTF8StringEncoding]];
@@ -219,7 +223,7 @@ typedef NS_ENUM(NSInteger, SCLinkPolicy) { SCLinkOpen, SCLinkAsk, SCLinkBlock };
     static NSArray<NSString *> *trusted, *blocked;
     static dispatch_once_t once;
     dispatch_once(&once, ^{
-        trusted = @[@"urlquery.net", @"urlscan.io", @"web.archive.org", @"archive.org", @"swarmcha.se", @"metr.org", @"collusion.wiki", @"x.com",
+        trusted = @[@"urlquery.net", @"urlscan.io", @"web.archive.org", @"archive.org", @"swarmcha.se", @"metr.org", @"collusion.wiki", @"openai.com", @"transluce.org", @"simonwillison.net", @"x.com",
                     @"twitter.com", @"anthropic.com", @"arxiv.org", @"huggingface.co", @"abuse.ch", @"storage.googleapis.com"];
         blocked = @[@"pastehtml.dev", @"catbox.moe", @"bytebin.lucko.me", @"httpbin.org", @"httpbun.com", @"webhook.site", @"livecodes.io", @"r.jina.ai",
                     @"cors.lol", @"allorigins.win", @"workers.dev", @"trycloudflare.com", @"ngrok.io", @"ngrok-free.app", @"ngrok.app", @"localhost.run",

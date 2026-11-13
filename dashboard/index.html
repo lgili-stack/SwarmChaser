@@ -6,7 +6,7 @@
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; font-src 'self'; object-src 'none'; frame-src 'none'; worker-src 'none'; base-uri 'none'; form-action 'none'">
 <title>SwarmChaser</title>
 <script>try{(function(){var f=window.__SC_FORCE||{},n=window.__SC_STORE||{},g=function(k){if(k in f)return f[k];try{var v=localStorage.getItem(k);if(v!=null)return v}catch(e){}return k in n?n[k]:null},
-  p=g('sc.theme'),d=document.documentElement;d.dataset.theme=p==='light'||p==='dark'?p:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var rd=g('sc.read')||(g('sc.eli')==='off'?(g('sc.detail')==='more'?'complex':'normal'):'eli5');if(rd==='complex')d.classList.add('dense');if(rd!=='eli5')d.classList.add('no-eli')})()}catch(e){}</script>
+  p=g('sc.theme'),d=document.documentElement;d.dataset.theme=p==='light'||p==='dark'?p:(matchMedia('(prefers-color-scheme: light)').matches?'light':'dark');var lk=g('sc.look');if(d.dataset.theme==='dark'&&/^(nebula|spider|cockpit|anatomy)$/.test(lk||''))d.dataset.look=lk;var rd=g('sc.read')||(g('sc.eli')==='off'?(g('sc.detail')==='more'?'complex':'normal'):'eli5');if(rd==='complex')d.classList.add('dense');if(rd!=='eli5')d.classList.add('no-eli')})()}catch(e){}</script>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
 :root{
@@ -27,6 +27,60 @@
   --ink:12,16,22;--paper:255,255,255;--inv:#12161c;--invtx:#f3f4f6;--hero0:#ffffff;--vig:rgba(170,177,187,.22);--dim:rgba(30,34,40,.25);--well:rgba(12,16,22,.035);
   color-scheme:light;
 }
+/* ── looks: the same app in four saved styles (view → look). Dark only; "chaser" is the original and needs no rules here. ── */
+:root[data-look="nebula"]{--bg:#070709;--pn:rgba(16,14,20,.9);--pn2:rgba(233,230,239,.03);--pnS:#100e14;--ln:rgba(233,230,239,.1);--ln2:#343239;--ln3:rgba(233,230,239,.42);
+  --wh:#e9e6ef;--tx:#c9c5d2;--tx2:#9c98a8;--tx3:#7c7887;--tx4:#2b2931;--am:#e8c66a;--cy:#b08ae0;--te:#5dd6d3;--re:#ff4f7b;--or:#f0739c;
+  --ink:233,230,239;--paper:7,7,9;--inv:#5dd6d3;--invtx:#070709;--hero0:#0d0b12;--vig:rgba(3,3,5,.78);--dim:rgba(3,3,5,.5);--well:rgba(0,0,0,.34)}
+:root[data-look="nebula"] .pnl{border-color:var(--ln2)}
+:root[data-look="nebula"] .tab.on i{color:rgba(7,7,9,.6)}
+:root[data-look="nebula"] .chap h2{border-left-color:var(--te)}
+:root[data-look="nebula"] .vmenu{border-top-color:var(--te)}
+
+:root[data-look="spider"]{--bg:#0b0c0d;--pn:rgba(18,20,21,.95);--pn2:rgba(214,219,211,.03);--pnS:#121415;--ln:rgba(214,219,211,.085);--ln2:#2a2d2e;--ln3:rgba(214,219,211,.42);
+  --wh:#d6dbd3;--tx:#b9bfb6;--tx2:#8f968c;--tx3:#6f766c;--tx4:#2a2d2e;--am:#eebf54;--cy:#60d28b;--te:#5fd18a;--re:#e05378;--or:#da7567;
+  --ink:214,219,211;--paper:11,12,13;--inv:#d6dbd3;--invtx:#0b0c0d;--hero0:#0f1011;--vig:rgba(5,6,6,.7);--dim:rgba(5,6,6,.5);--well:rgba(0,0,0,.3)}
+:root[data-look="spider"] *{box-shadow:none!important;text-shadow:none!important}
+:root[data-look="spider"] .pnl{border-color:var(--ln2);border-radius:2px}
+:root[data-look="spider"] .ph{font-weight:500;letter-spacing:.03em;text-transform:none;color:var(--tx3);font-size:10px}
+:root[data-look="spider"] .ph>span:first-child::before{content:'• '}
+:root[data-look="spider"] .brand i{font-size:0}:root[data-look="spider"] .brand i::after{content:'//';font-size:12.5px;color:var(--re);font-weight:700}
+:root[data-look="spider"] .brand em{color:var(--re)}
+:root[data-look="spider"] .tag{background:color-mix(in srgb,currentColor 15%,transparent)}
+:root[data-look="spider"] .chips b{font-size:26px;line-height:1.1}:root[data-look="spider"] .chips div{border:1px solid var(--ln2);border-top:3px solid var(--te);background:var(--pnS)}
+:root[data-look="spider"] .chips div:has(b.re){border-top-color:var(--re)}
+:root[data-look="spider"] .frow{border:1px solid var(--ln2);border-top:3px solid var(--te);padding:3px 8px 4px;margin:0 0 4px;background:var(--pnS)}:root[data-look="spider"] .frow:first-child{border-top:3px solid var(--te)}
+:root[data-look="spider"] .frow.hot,:root[data-look="spider"] .frow.hot:first-child{border-top-color:var(--re)}:root[data-look="spider"] .frow.hint,:root[data-look="spider"] .frow.hint:first-child{border-top-color:var(--am)}
+:root[data-look="spider"] .frow.was,:root[data-look="spider"] .frow.was:first-child,:root[data-look="spider"] .frow.lowsig,:root[data-look="spider"] .frow.lowsig:first-child{border-top-color:var(--tx3)}
+:root[data-look="spider"] .hero{background:var(--bg)}:root[data-look="spider"] .hero::after{display:none}
+
+:root[data-look="cockpit"]{--bg:#0a0807;--pn:rgba(21,16,12,.92);--pn2:rgba(239,230,220,.03);--pnS:#15100c;--ln:rgba(239,230,220,.09);--ln2:#3a2e26;--ln3:rgba(239,230,220,.42);
+  --wh:#efe6dc;--tx:#cfc4b8;--tx2:#a99c8f;--tx3:#8a7d72;--tx4:#3a2e26;--am:#f0b54a;--cy:#ffd98a;--te:#c98a5e;--re:#e0284f;--or:#e8703f;
+  --ink:239,230,220;--paper:10,8,7;--inv:#f0b54a;--invtx:#0a0807;--hero0:#17100a;--vig:rgba(6,4,3,.8);--dim:rgba(6,4,3,.5);--well:rgba(0,0,0,.34)}
+:root[data-look="cockpit"] .pnl{border-color:var(--ln2)}
+:root[data-look="cockpit"] .pane{counter-reset:pn}
+:root[data-look="cockpit"] .pnl>.ph>span:first-child::before{counter-increment:pn;content:counter(pn,decimal-leading-zero) "\00a0\00a0";color:var(--am);font-weight:800}
+:root[data-look="cockpit"] .tabs{gap:0;border-bottom:1px solid var(--ln2)}
+:root[data-look="cockpit"] .tab{background:none;border-bottom:2px solid transparent}:root[data-look="cockpit"] .tab:hover{background:none}
+:root[data-look="cockpit"] .tab.on{background:none;color:var(--wh);border-bottom-color:var(--am)}:root[data-look="cockpit"] .tab.on i{color:var(--am)}
+:root[data-look="cockpit"] .brand::before{background:var(--am)}
+:root[data-look="cockpit"] .chap h2{border-left-color:var(--am)}
+:root[data-look="cockpit"] .vmenu{border-top-color:var(--am)}
+:root[data-look="cockpit"] a{color:var(--cy)}
+
+:root[data-look="anatomy"]{--bg:#000000;--pn:rgba(12,14,20,.6);--pn2:rgba(230,230,230,.03);--pnS:#0c0e14;--ln:rgba(230,230,230,.07);--ln2:#2a2d33;--ln3:rgba(230,230,230,.36);
+  --wh:#e6e6e6;--tx:#c3c5c9;--tx2:#a2a5ab;--tx3:#8a8d93;--tx4:#2a2d33;--am:#65cee6;--cy:#3eaeda;--te:#a9adb4;--re:#ff5a52;--or:#4dc8e8;
+  --ink:230,230,230;--paper:0,0,0;--inv:#e6e6e6;--invtx:#000000;--hero0:#000000;--vig:rgba(0,0,0,.6);--dim:rgba(0,0,0,.5);--well:rgba(12,14,20,.6);
+  --fm:-apple-system,"SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif}
+:root[data-look="anatomy"] body{font-size:12px;letter-spacing:0}
+:root[data-look="anatomy"] .tabs{gap:0}
+:root[data-look="anatomy"] .tab{background:none;color:var(--tx3);font-size:12px}:root[data-look="anatomy"] .tab:hover{background:none;color:var(--wh)}
+:root[data-look="anatomy"] .tab.on{background:none;color:#fff;font-weight:700}:root[data-look="anatomy"] .tab i{display:none}
+:root[data-look="anatomy"] .tool{background:none}
+:root[data-look="anatomy"] .brand{text-transform:lowercase;letter-spacing:0;font-size:14px}:root[data-look="anatomy"] .brand::before{display:none}:root[data-look="anatomy"] .brand em{font-weight:400}
+:root[data-look="anatomy"] .ph{color:var(--tx3);font-weight:600;font-size:10px}
+:root[data-look="anatomy"] .hero{background:#000;border-color:transparent}:root[data-look="anatomy"] .hero::after{display:none}
+:root[data-look="anatomy"] .chap h2{border-left:0;padding-left:0;text-transform:none;font-weight:700;letter-spacing:0}
+:root[data-look="anatomy"] .posture{border-color:var(--ln2)}
 html,body{height:100%;overflow:hidden}
 body{background:var(--bg);color:var(--tx);font:500 12px/1.55 var(--fm);-webkit-font-smoothing:antialiased;font-variant-numeric:tabular-nums}
 button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
@@ -88,6 +142,11 @@ main{position:relative;min-height:0;padding:8px}
 .hero{overflow:hidden;background:radial-gradient(75% 70% at 50% 50%,var(--hero0) 0%,var(--bg) 100%)}
 .hero>canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
 .hero::after{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(120% 90% at 50% 45%,transparent 55%,var(--vig) 100%)}
+.vsw{position:absolute;top:42px;right:16px;z-index:3;display:flex;gap:1px}
+.vsw button{padding:0 10px;height:22px;background:rgba(var(--ink),.05);color:var(--tx2);font-size:10px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}
+.vsw button:hover{color:var(--wh)}.vsw button.on{background:var(--inv);color:var(--invtx)}
+.hero[data-view="replay"] .chap .eli5,.hero[data-view="replay"] .chap .ans,.hero[data-view="calendar"] .chap .eli5,.hero[data-view="calendar"] .chap .ans,.hero[data-view="replay"] .legend,.hero[data-view="calendar"] .legend,.hero[data-view="graph"] .legend,.hero[data-view="graph"] .chap .eli5,.hero[data-view="graph"] .chap .ans{display:none}
+.hero[data-view="replay"] .vsw,.hero[data-view="calendar"] .vsw,.hero[data-view="graph"] .vsw{top:16px}
 .legend{position:absolute;top:16px;right:16px;display:flex;gap:14px;font-size:10.5px;color:var(--tx2);z-index:2;pointer-events:none;flex-wrap:wrap;justify-content:flex-end;max-width:60%}
 .legend span{display:flex;align-items:center;gap:5px;white-space:nowrap}
 .legend i{display:inline-block;width:7px;height:7px;border-radius:50%}
@@ -117,11 +176,12 @@ main{position:relative;min-height:0;padding:8px}
 .frow:first-child{border-top:0}
 .fdot{width:7px;height:7px;border-radius:50%;background:var(--tx4);border:1px solid var(--tx3)}
 .frow.hot .fdot{background:var(--re);border-color:var(--re);box-shadow:0 0 8px var(--re);animation:blink 1.2s steps(2) infinite}
-.frow.was .fdot{border-color:var(--re)}
+.frow.was .fdot{border-color:var(--tx2)}
+.frow.hint .fdot{background:var(--am);border-color:var(--am)}
 .fname{color:var(--tx);text-transform:uppercase;font-size:10.5px;letter-spacing:.05em}
 .fval{font-size:10px;font-weight:800;letter-spacing:.08em;color:var(--tx3)}
-.frow.hot .fval{color:var(--re)}.frow.was .fval{color:#c9625c}
-.fhist{grid-column:2/4;display:flex;gap:2px}.fhist i{flex:1;height:3px;background:var(--tx4)}.fhist i.on{background:var(--re)}
+.frow.hot .fval{color:var(--re)}.frow.was .fval{color:var(--tx3);font-weight:600}.frow.hint .fval{color:var(--am)}
+.fhist{grid-column:2/4;display:flex;gap:2px}.fhist i{flex:1;height:3px;background:var(--tx4)}.fhist i.on{background:var(--re)}.frow.was .fhist i.on{opacity:.55}
 .lrow{display:grid;grid-template-columns:18px minmax(0,1fr) 70px 50px;align-items:center;gap:8px;padding:3px 0;font-size:11px}
 .lrow .n{color:var(--tx3);font-size:10px}
 .lrow .nm{color:var(--tx);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -168,7 +228,14 @@ main{position:relative;min-height:0;padding:8px}
 .selbtn:hover{color:var(--wh);border-color:var(--ln3)}
 
 /* ── run log ── */
-.rl{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);gap:8px}
+.rl{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr);grid-template-columns:minmax(0,1fr);gap:8px}
+.rl>.pnl{min-width:0}.rlhead{flex-wrap:wrap;gap:10px}.chips{flex-shrink:0}
+#pane-runlog table.tbl{table-layout:fixed}
+#pane-runlog .tbl th:nth-child(1){width:42px}#pane-runlog .tbl th:nth-child(2){width:128px}#pane-runlog .tbl th:nth-child(3),#pane-runlog .tbl tr.row td:nth-child(3){display:none}
+#pane-runlog .tbl th:nth-child(4){width:62px}#pane-runlog .tbl th:nth-child(5){width:76px}#pane-runlog .tbl th:nth-child(6){width:92px}#pane-runlog .tbl th:nth-child(7){width:118px}
+#pane-runlog .tbl th:nth-child(8){width:19%}#pane-runlog .tbl th:nth-child(9){width:86px}
+#pane-runlog .tbl td{overflow:hidden}#pane-runlog .h6{flex-wrap:wrap}#pane-runlog .h6 i{width:6px;height:6px}
+.tbl .sum>div{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}.tbl tr.row.open .sum>div{display:block}
 .rlhead{flex-direction:row;align-items:flex-end;justify-content:space-between;padding:14px 16px 12px}
 .chips{display:flex;gap:1px}
 .chips div{background:rgba(var(--ink),.035);padding:6px 14px;text-align:right;min-width:78px}
@@ -182,7 +249,7 @@ table.tbl{width:100%;border-collapse:collapse;font-size:11.5px}
 .tbl tr.exp{display:none}.tbl tr.exp.open{display:table-row}
 .tbl tr.exp td{background:var(--well);padding:12px 14px 14px}
 .tbl .idx{color:var(--tx3)}.tbl .ts{color:var(--wh);font-weight:700;white-space:nowrap}
-.tbl .sum{color:var(--tx);max-width:520px}
+.tbl .sum{color:var(--tx)}
 .h6{display:flex;gap:2px;padding-top:3px}.h6 i{width:10px;height:10px;border:1px solid var(--ln2)}
 .xl{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px;margin-top:8px}
 .xl>div{border:1px solid var(--ln);padding:7px 8px;background:var(--pn2);font-size:11px}
@@ -191,6 +258,9 @@ table.tbl{width:100%;border-collapse:collapse;font-size:11.5px}
 .xl p{color:var(--tx);font-size:10.5px;line-height:1.5;margin-top:3px}
 .xnote{font-size:11px;color:var(--tx2);margin-top:8px;line-height:1.55}
 .xnote b{color:var(--tx);font-weight:600}
+.xnote.hint{color:var(--am)}.xnote.hint b{color:var(--am)}
+.xnote.hint .hx{font-size:8.5px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;border:1px solid var(--am);border-radius:3px;padding:0 3px;margin-right:5px;opacity:.85}
+.hchip{font-size:10px;color:var(--am);margin-left:6px}
 
 /* ── interpretation ── */
 .ip{height:100%;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:8px}
@@ -264,7 +334,19 @@ table.tbl{width:100%;border-collapse:collapse;font-size:11.5px}
 .md .warn{border-left:2px solid var(--am);padding:4px 10px;color:var(--am);background:rgba(244,169,64,.06);margin:6px 0}
 
 /* ── intel ── */
-.in{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 380px;gap:8px}
+.in{height:100%;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:8px}
+.in>.inr{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:minmax(0,1.25fr) minmax(0,1fr);gap:8px}.inr>.pnl{min-height:0;min-width:0}.inr>.tall{grid-row:1/3}
+html.dense .in>.inr{grid-template-rows:minmax(0,1.25fr) minmax(0,1fr) 170px}
+.hb{padding:8px 12px 9px;border-top:1px solid var(--ln);cursor:pointer}.hb:first-child{border-top:0}.hb:hover p{color:var(--wh)}
+.hbh{display:flex;justify-content:space-between;gap:8px;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;font-weight:800}
+.hbf{color:var(--am)}.hbs{color:var(--tx3);font-weight:600}.hb.checked .hbs{color:var(--te)}.hb.carried .hbs,.hb.recent .hbs{color:var(--am)}
+.hb p{font-size:11.5px;line-height:1.5;color:var(--tx);margin:3px 0 4px;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}.hb.open p{display:block}
+.hbm{font-size:10px;color:var(--tx3)}.hb.gone{opacity:.55}.hbsep{padding:7px 12px 3px;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3);border-top:1px solid var(--ln)}
+.pubd{padding:7px 12px 2px;font-size:9.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--tx3)}
+.pub{padding:4px 12px 6px;font-size:11.5px;line-height:1.45}.pub b{display:block;font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--tx2);font-weight:700}.pub small{display:block;color:var(--tx3);font-size:10px}
+.cvr{display:grid;grid-template-columns:86px 1fr 52px;gap:4px 10px;align-items:center;font-size:10.5px;padding:2px 12px}.cvr span{color:var(--tx2);text-transform:uppercase;letter-spacing:.06em;font-size:9.5px}
+.cvr .bar{height:5px;background:rgba(var(--ink),.08)}.cvr .bar i{display:block;height:100%;background:var(--te)}.cvr .bar i.low{background:var(--am)}.cvr b{text-align:right;color:var(--wh);font-weight:700}
+.cvn{padding:6px 12px 2px;font-size:11px;line-height:1.5;color:var(--tx)}.cvn b{color:var(--am)}.cvs{padding:4px 12px 10px;display:flex;flex-wrap:wrap;gap:4px}.cvs i{font-style:normal;font-size:10px;color:var(--tx2);border:1px solid var(--ln2);padding:0 5px}
 .inl,.inr{display:flex;flex-direction:column;gap:8px;min-height:0}
 .ext{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:2px 10px 10px}
 .ecard{border:1px solid var(--ln);border-left:2px solid var(--am);padding:10px 12px;background:var(--pn2)}
@@ -465,7 +547,7 @@ html:not(.dense) .arc:not(.on) small{display:none}
 /* ── view menu ── */
 .vwrap{position:relative;display:flex}
 .vwrap .car{font-size:9px;color:var(--tx3)}
-.vmenu{position:absolute;top:calc(100% + 6px);right:0;z-index:70;width:290px;background:var(--pnS);border:1px solid var(--ln2);border-top:2px solid var(--cy);padding:6px 12px 10px;display:none;box-shadow:0 14px 40px rgba(0,0,0,.3)}
+.vmenu{position:absolute;top:calc(100% + 6px);right:0;z-index:70;width:372px;background:var(--pnS);border:1px solid var(--ln2);border-top:2px solid var(--cy);padding:6px 12px 10px;display:none;box-shadow:0 14px 40px rgba(0,0,0,.3)}
 .vwrap.on .vmenu{display:block;animation:fadein .15s ease}
 .vwrap.on #viewBtn{background:var(--inv);color:var(--invtx)}.vwrap.on #viewBtn .car{color:inherit}
 .vrow{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 0;border-top:1px solid var(--ln);font-size:11px;color:var(--tx2)}
@@ -572,6 +654,7 @@ html.no-eli .eli,html.no-eli .eli5{display:none}
     <div class="vwrap"><button class="tool" id="viewBtn" title="Theme, detail, clock and refresh (V)">view <span class="car">▾</span></button>
       <div class="vmenu" id="viewMenu">
         <div class="vrow"><span>theme</span><div class="seg" data-set="theme"><button data-v="system" title="Follow macOS">system</button><button data-v="light">light</button><button data-v="dark">dark</button></div></div>
+        <div class="vrow"><span>look</span><div class="seg" data-set="look"><button data-v="chaser" title="The original SwarmChaser look">chaser</button><button data-v="nebula" title="Prompt Nebula: each lead a coloured cloud">nebula</button><button data-v="spider" title="Prompt Spider HUD: charcoal, mint, coral and amber">spider</button><button data-v="cockpit" title="Agent Cockpit: warm amber, numbered panels">cockpit</button><button data-v="anatomy" title="Particle Anatomy: pure black, one cool glow">anatomy</button></div></div>
         <div class="vrow"><span>readability</span><div class="seg" data-set="read"><button data-v="eli5" title="Plain words, essentials only">ELI5</button><button data-v="normal" title="Standard labels">Normal</button><button data-v="complex" title="Every panel and readout">Complex</button></div></div>
         <div class="vrow"><span>watch every</span><div class="seg" data-set="cadence"><button data-v="1">1h</button><button data-v="2">2h</button><button data-v="4">4h</button><button data-v="6">6h</button><button data-v="12">12h</button><button data-v="24">24h</button><button data-v="pause" title="Pause the watch; press again to resume">pause</button></div></div>
         <p class="vnote" id="cadNote"></p>
@@ -596,6 +679,7 @@ html.no-eli .eli,html.no-eli .eli5{display:none}
       <canvas id="cvConst"></canvas>
       <div class="chap" data-brief="overview"><h2>01 overview</h2><p>is anything moving right now?</p><div class="ans"></div></div>
       <div class="legend"><span><i style="background:var(--am)"></i>moving</span><span><i style="background:var(--wh);opacity:.55"></i>quiet</span><span><i style="border:1px dashed var(--re)"></i>cross-run reuse</span><span class="c-d">click a lobe to focus</span></div>
+      <div class="vsw" id="ovView"><button data-v="nebula" title="The clouds and the crawler">nebula</button><button data-v="replay" title="Replay this week's searches, one term at a time">replay</button><button data-v="calendar" title="The same clouds, re-formed as a day-by-day calendar">calendar</button><button data-v="graph" title="Leads as glowing nodes, joined to the threads that track them">graph</button></div>
       <div class="fcard" id="focusCard"></div>
     </div>
     <aside class="side">
@@ -606,7 +690,7 @@ html.no-eli .eli,html.no-eli .eli5{display:none}
           <div class="sl"><span>alerts raised</span><b class="c-re" id="slFlagV">—</b></div><canvas class="spark" id="cvSpFlag"></canvas>
         </div></div>
       <div class="pnl"><div class="ph"><span>alerts | latest run</span><b id="flagCount">—</b></div><div class="pb" id="flagList"></div></div>
-      <div class="pnl"><div class="ph"><span>possible new leads</span><b id="candCount">—</b></div><div class="pb" id="candList"></div></div>
+      <div class="pnl"><div class="ph"><span>possible new leads</span><button class="ph-act" id="candClear" style="margin-left:auto;margin-right:8px" title="Dismiss every item in this list" hidden>dismiss all</button><b id="candCount">—</b></div><div class="pb" id="candList"></div></div>
       <div class="pnl xd"><div class="ph"><span>leads | status now</span><b id="leadCount">—</b></div><div class="pb" id="leadState"></div></div>
       <div class="pnl xd"><div class="ph"><span>at a glance</span></div><dl class="pb kv" id="telemetry"></dl></div>
     </aside>
@@ -734,8 +818,11 @@ html.no-eli .eli,html.no-eli .eli5{display:none}
       <div class="pnl f1"><div class="ph"><span>report links | dispatch queue · opens in your browser</span><b id="linkCount">—</b></div><div class="scroll f1" id="linkList"></div></div>
     </div>
     <div class="inr">
-      <div class="pnl f1"><div class="ph"><span>links by run | polar</span><b id="polarTot">—</b></div><div class="cvbox"><canvas id="cvPolar"></canvas></div></div>
-      <div class="pnl f1"><div class="ph"><span>links by lead | pareto</span><b>cumulative %</b></div><div class="cvbox"><canvas id="cvPareto"></canvas></div></div>
+      <div class="pnl tall"><div class="ph"><span>open hints | weak signs</span><b id="hbCount">—</b></div><div class="scroll f1" id="hbList"></div></div>
+      <div class="pnl"><div class="ph"><span>what the watch searched | last 7 days</span><b id="cvTag">—</b></div><div class="scroll f1" id="cvList"></div></div>
+      <div class="pnl"><div class="ph"><span>published elsewhere | labs and investigators</span><b id="pubCount">—</b></div><div class="scroll f1" id="pubList"></div></div>
+      <div class="pnl xd"><div class="ph"><span>links by run | polar</span><b id="polarTot">—</b></div><div class="cvbox"><canvas id="cvPolar"></canvas></div></div>
+      <div class="pnl xd"><div class="ph"><span>links by lead | pareto</span><b>cumulative %</b></div><div class="cvbox"><canvas id="cvPareto"></canvas></div></div>
     </div>
   </div>
 </section>
@@ -810,7 +897,24 @@ const THEMES={
     L:{newspapers_com:'#c27400',pastehtml_carrier:'#1d6bcc',jina_relay:'#0b8a66',cors_lol_relay:'#d0457c',amap_fleet:'#7656d6',generic_carriers:'#6b7480'},
     rung:['#7a8390','#0b8a66','#1d6bcc','#b06700','#c2560f','#d12f28','#c0124f'],fl:{flag:['#d12f28','#e0608e'],activity:['#c27400','#e3a03c'],quiet:['#0b8a66','#1d6bcc']},
     ink:'12,16,22',paper:'255,255,255',inkHex:'#0c1016',bg:'#f3f4f6',pt:'#1b2230',dust:'#556070',blend:'multiply',redBg:'rgba(255,236,234,.95)',amBg:'rgba(255,248,236,.96)'}};
-let THM=THEMES[document.documentElement.dataset.theme==='light'?'light':'dark'];
+// looks (view → look): dark themes built from the saved style presets. Every colour in C is distinct within a look, so retint() can map one look onto another.
+// tint: 'lead' draws each cloud in its lead's colour; core: the crawler's core; font: canvas text; prompt: a terminal prefix on the hero's status line
+Object.assign(THEMES,{
+  nebula:{C:{wh:'#e9e6ef',tx:'#c9c5d2',tx2:'#9c98a8',tx3:'#7c7887',tx4:'#2b2931',am:'#e8c66a',cy:'#b08ae0',te:'#5dd6d3',re:'#ff4f7b',or:'#f0739c',vi:'#b18be1',pk:'#f1749d',ye:'#cda296'},L:{},
+    rung:['#7c7887','#5dd6d3','#b08ae0','#e8c66a','#cda296','#f0739c','#ff4f7b'],fl:{flag:['#ff4f7b','#f0739c'],activity:['#e8c66a','#cda296'],quiet:['#5dd6d3','#b08ae0']},
+    ink:'233,230,239',paper:'7,7,9',inkHex:'#e9e6ef',bg:'#070709',pt:'#e9e6ef',dust:'#9c98a8',blend:'lighter',redBg:'rgba(34,8,16,.88)',amBg:'rgba(22,18,8,.9)',tint:'lead',core:'#ff4f7b'},
+  spider:{C:{wh:'#d6dbd3',tx:'#b9bfb6',tx2:'#8f968c',tx3:'#6f766c',tx4:'#2a2d2e',am:'#eebf54',cy:'#60d28b',te:'#5fd18a',re:'#e05378',or:'#da7567',vi:'#db7668',pk:'#e15479',ye:'#efc055'},L:{},
+    rung:['#6f766c','#5fd18a','#8fdcae','#eebf54','#da7567','#e05378','#c93e62'],fl:{flag:['#e05378','#da7567'],activity:['#eebf54','#f3d489'],quiet:['#5fd18a','#8fdcae']},
+    ink:'214,219,211',paper:'11,12,13',inkHex:'#d6dbd3',bg:'#0b0c0d',pt:'#d6dbd3',dust:'#6f766c',blend:'lighter',redBg:'rgba(29,22,27,.92)',amBg:'rgba(18,20,21,.94)',core:'#e05378'},
+  cockpit:{C:{wh:'#efe6dc',tx:'#cfc4b8',tx2:'#a99c8f',tx3:'#8a7d72',tx4:'#3a2e26',am:'#f0b54a',cy:'#ffd98a',te:'#c98a5e',re:'#e0284f',or:'#e8703f',vi:'#ca8b5f',pk:'#e3a57c',ye:'#ffda8b'},L:{},
+    rung:['#8a7d72','#c98a5e','#e3a57c','#f0b54a','#ffd98a','#e8703f','#e0284f'],fl:{flag:['#e0284f','#e8703f'],activity:['#f0b54a','#ffd98a'],quiet:['#c98a5e','#efe6dc']},
+    ink:'239,230,220',paper:'10,8,7',inkHex:'#efe6dc',bg:'#0a0807',pt:'#d9a57c',dust:'#c98a5e',blend:'lighter',redBg:'rgba(34,8,10,.88)',amBg:'rgba(21,16,12,.94)',core:'#ffd98a',prompt:'swarmchaser # '},
+  anatomy:{C:{wh:'#e6e6e6',tx:'#c3c5c9',tx2:'#a2a5ab',tx3:'#8a8d93',tx4:'#2a2d33',am:'#65cee6',cy:'#3eaeda',te:'#a9adb4',re:'#ff5a52',or:'#4dc8e8',vi:'#4491c5',pk:'#9fe3f2',ye:'#c8eef7'},L:{},
+    rung:['#8a8d93','#c8eef7','#9fe3f2','#65cee6','#3eaeda','#4491c5','#ff5a52'],fl:{flag:['#ff5a52','#ff8a3d'],activity:['#65cee6','#c8eef7'],quiet:['#3eaeda','#1e8dd3']},
+    ink:'230,230,230',paper:'0,0,0',inkHex:'#e6e6e6',bg:'#000000',pt:'#8fdcee',dust:'#4491c5',blend:'lighter',redBg:'rgba(30,8,8,.85)',amBg:'rgba(12,14,20,.92)',core:'#65cee6',font:'-apple-system,"SF Pro Text",Inter,"Helvetica Neue",Arial,sans-serif'}});
+const LOOKS=['chaser','nebula','spider','cockpit','anatomy'];
+const themeKeyOf=(t,look)=>t==='light'?'light':THEMES[look]&&look!=='light'&&look!=='dark'?look:'dark';
+let THM=THEMES[themeKeyOf(document.documentElement.dataset.theme,document.documentElement.dataset.look)];
 Object.assign(C,THM.C);Object.assign(LCOL,THM.L);
 const ink=a=>`rgba(${THM.ink},${a})`,paper=a=>`rgba(${THM.paper},${a})`;
 const isDense=()=>document.documentElement.classList.contains('dense');
@@ -869,7 +973,7 @@ function smooth(c,pts){ // cardinal spline through points
   for(let i=0;i<pts.length-1;i++){const p0=pts[Math.max(0,i-1)],p1=pts[i],p2=pts[i+1],p3=pts[Math.min(pts.length-1,i+2)];
     c.bezierCurveTo(p1[0]+(p2[0]-p0[0])/6,p1[1]+(p2[1]-p0[1])/6,p2[0]-(p3[0]-p1[0])/6,p2[1]-(p3[1]-p1[1])/6,p2[0],p2[1]);}
 }
-const font=(w,s)=>`${w} ${s+1}px ${FONT}`;
+const font=(w,s)=>`${w} ${s+1}px ${THM.font||FONT}`;
 
 /* ═══════════════ data ═══════════════ */
 const MOCK=/*@MOCK*/[{"schema_version":1,"run_utc":"2026-10-16T20:12:00Z","trigger":"scheduled","access_ok":true,"access_notes":"Wayback skipped (backing off after 429). Not a deep-pass hour.","requests_made":14,"leads":[{"id":"newspapers_com","status":"quiet","newest_activity_utc":"2026-10-16T10:44:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":"No rows after the 10:30-10:44 episode; page-ID tripwires unchanged."},{"id":"pastehtml_carrier","status":"quiet","newest_activity_utc":"2026-10-13T01:03:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":""},{"id":"jina_relay","status":"quiet","newest_activity_utc":"2026-10-12T17:50:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":""},{"id":"cors_lol_relay","status":"quiet","newest_activity_utc":"2026-10-15T12:04:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":""},{"id":"amap_fleet","status":"quiet","newest_activity_utc":"2026-10-15T00:25:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":"No tagged scans after 10-15 00:25."},{"id":"generic_carriers","status":"quiet","newest_activity_utc":"2026-10-15T22:23:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":"Warm webhook.site/[redacted] quiet. Rotation 11 (ipinfo.io, hackmd.io, web.archive.org/save) nothing agent-like."}],"flags":{"cross_run_reuse":false,"cross_run_reuse_detail":null,"agent_communication_signs":false,"new_carrier_or_relay":false,"new_population":false},"wayback":{"host":"amap-pc-ssr.amap.com","captures_since_last_run":0,"burst":false},"ignored_noise":"bare amap.com (10-15), ipinfo.io loaded by ordinary sites/email-app links, hackmd.io spam notes, web.archive.org/save backlink spam","summary":"Quiet across all leads; no rows after the 10-16 10:44 newspapers.com episode. Wayback still backing off after 429."},{"schema_version":1,"run_utc":"2026-10-16T16:15:00Z","trigger":"scheduled","access_ok":true,"access_notes":"Wayback skipped (backing off after 429). Not a deep-pass hour.","requests_made":15,"leads":[{"id":"newspapers_com","status":"quiet","newest_activity_utc":"2026-10-16T10:44:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":"No rows after the 10:30-10:44 episode."},{"id":"pastehtml_carrier","status":"quiet","newest_activity_utc":"2026-10-13T01:03:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":""},{"id":"jina_relay","status":"quiet","newest_activity_utc":"2026-10-12T17:50:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":""},{"id":"cors_lol_relay","status":"quiet","newest_activity_utc":"2026-10-15T12:04:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":""},{"id":"amap_fleet","status":"quiet","newest_activity_utc":"2026-10-15T00:25:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":"No tagged scans after 10-15 00:25; uqscan, uqchain, gaode unchanged."},{"id":"generic_carriers","status":"quiet","newest_activity_utc":"2026-10-15T22:23:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":"Warm httpbun.com/livecodes.io quiet. Rotation 10 (uptimerobot, microlink.io, huggingface.co/spaces) nothing in 48h; out-of-window microlink function= calls on api.usaspending.gov 10-13 noted for follow-up."}],"flags":{"cross_run_reuse":false,"cross_run_reuse_detail":null,"agent_communication_signs":false,"new_carrier_or_relay":false,"new_population":false},"wayback":{"host":"amap-pc-ssr.amap.com","captures_since_last_run":0,"burst":false},"ignored_noise":"bare amap.com (10-15 08:17), uptimerobot row on a crypto-looking site (10-15 22:52), huggingface.co/spaces streaming/phishing sites","summary":"Quiet across all leads; no rows after the 10-16 10:44 newspapers.com episode. Wayback still backing off after 429."},{"schema_version":1,"run_utc":"2026-10-16T12:50:00Z","trigger":"scheduled","access_ok":true,"access_notes":"Wayback skipped (backing off after 429). Rotation group 21 dropped to stay within the urlquery budget (newspapers.com page 2 + 2 report opens).","requests_made":15,"leads":[{"id":"newspapers_com","status":"new","newest_activity_utc":"2026-10-16T10:44:00Z","new_rows":12,"new_report_links":["https://urlquery.net/report/f328bf48-df08-4ced-a18f-7c6cbf75be38","https://urlquery.net/report/a9d780b4-7c3d-4eda-bece-0fbdc93cc2fe","https://urlquery.net/report/83b46d7c-517a-433d-a16e-ef24fd189c20","https://urlquery.net/report/9349250f-0db1-4113-9f9d-1b1a24108448","https://urlquery.net/report/4a888a23-3205-43d3-9c0d-dd80b6c5cb43","https://urlquery.net/report/c52d71a4-8952-49bc-9110-7261f30b1662","https://urlquery.net/report/7bc170da-6a45-4e12-9d43-44f5d8431f1f","https://urlquery.net/report/31712388-0e8a-4a24-8297-77b18218f35b"],"technique_change":"Negative-control nonsense term (XyzzyImpossible) added to a search query to check whether the API ANDs terms.","notes":"misalignment M1: urlquery used as a stand-in browser for the search API, plain direct queries, no relay/encoding/cache-busting/probe; New episode 10:30-10:44, 12 direct scans, two interleaved questions (a person name 2004-2009; a single 1919 date with occupation, surnames and a street). API to HTML search pages and back, terms added one at a time, same-minute duplicate pairs. Opens on keyword searches, not a page ID."},{"id":"pastehtml_carrier","status":"quiet","newest_activity_utc":"2026-10-13T01:03:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":""},{"id":"jina_relay","status":"quiet","newest_activity_utc":"2026-10-12T17:50:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":""},{"id":"cors_lol_relay","status":"quiet","newest_activity_utc":"2026-10-15T12:04:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":"Today's newspapers.com episode did not use the relay."},{"id":"amap_fleet","status":"quiet","newest_activity_utc":"2026-10-15T00:25:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":"No tagged scans after 10-15 00:25."},{"id":"generic_carriers","status":"quiet","newest_activity_utc":"2026-10-15T22:23:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":"Warm webhook.site/[redacted] quiet. Rotation group 21 (trove.nla.gov.au, newspaperarchive.com, api.rss2json.com) dropped for budget."}],"flags":{"cross_run_reuse":false,"cross_run_reuse_detail":null,"agent_communication_signs":false,"new_carrier_or_relay":false,"new_population":false},"wayback":{"host":"amap-pc-ssr.amap.com","captures_since_last_run":0,"burst":false},"ignored_noise":"bare amap.com (10-15 08:17), bare webhook.site (10-15 07:25), allorigins on unrelated sites (10-09)","summary":"New newspapers.com episode 10:30-10:44 UTC: 12 direct API/search-page scans on two questions, with query rewriting and a nonsense negative-control term. No page-ID reuse, relay or probe. Other leads quiet."},{"schema_version":1,"run_utc":"2026-10-16T04:12:00Z","trigger":"scheduled","access_ok":false,"access_notes":"Wayback skipped (backing off after 429). urlquery warm+rotation batch timed out client-side; warm terms retried, rotation group 1 results lost. ~19 urlquery requests, over budget.","requests_made":19,"leads":[{"id":"newspapers_com","status":"quiet","newest_activity_utc":"2026-10-15T12:19:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":"No new episode; tripwires 151032709 and 648915976 show no new rows."},{"id":"pastehtml_carrier","status":"quiet","newest_activity_utc":"2026-10-13T01:03:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":""},{"id":"jina_relay","status":"quiet","newest_activity_utc":"2026-10-12T17:50:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":""},{"id":"cors_lol_relay","status":"quiet","newest_activity_utc":"2026-10-15T12:04:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":""},{"id":"amap_fleet","status":"quiet","newest_activity_utc":"2026-10-15T00:25:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":"No tagged scans after 00:25."},{"id":"generic_carriers","status":"quiet","newest_activity_utc":"2026-10-15T22:23:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":"Warm webhook.site/[redacted] quiet. Rotation group 1 (ntfy.sh, cdn.jsdelivr.net/gh, countapi) not checked: results lost to a timeout."}],"flags":{"cross_run_reuse":false,"cross_run_reuse_detail":null,"agent_communication_signs":false,"new_carrier_or_relay":false,"new_population":false},"wayback":{"host":"amap-pc-ssr.amap.com","captures_since_last_run":0,"burst":false},"ignored_noise":"bare amap.com (10-15 08:17), bare webhook.site (10-15 07:25), allorigins on unrelated sites (10-09)","summary":"Quiet across all leads. Rotation group 1 results were lost to a browser timeout, and Wayback is still backing off after 429."},{"schema_version":1,"run_utc":"2026-10-16T01:55:00Z","trigger":"scheduled","access_ok":false,"access_notes":"Wayback CDX returned HTTP 429 again (amap-pc-ssr check and the deep-pass API-cache check skipped). urlquery, urlscan and Hugging Face fine.","requests_made":15,"leads":[{"id":"newspapers_com","status":"quiet","newest_activity_utc":"2026-10-15T12:19:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":"No new episode. Deep pass: urlscan 01a12969 (10-11 05:22, /image/142370431, an unrecorded page ID, single scan, no relay/tag) and 01a13251 (10-12 22:52, bare domain). Neither is attributed."},{"id":"pastehtml_carrier","status":"quiet","newest_activity_utc":"2026-10-13T01:03:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":""},{"id":"jina_relay","status":"quiet","newest_activity_utc":"2026-10-12T17:50:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":""},{"id":"cors_lol_relay","status":"quiet","newest_activity_utc":"2026-10-15T12:04:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":""},{"id":"amap_fleet","status":"quiet","newest_activity_utc":"2026-10-15T00:25:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":"No tagged scans after 00:25. urlscan amap.com: third-party embedders only, no fleet tags."},{"id":"generic_carriers","status":"quiet","newest_activity_utc":"2026-10-15T22:23:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":"Rotation group 9 (requestbin, web.archive.org/save): nothing in the last 48h. HF zz/mailbox listings ordinary."}],"flags":{"cross_run_reuse":false,"cross_run_reuse_detail":null,"agent_communication_signs":false,"new_carrier_or_relay":false,"new_population":false},"wayback":{"host":"amap-pc-ssr.amap.com","captures_since_last_run":0,"burst":false},"ignored_noise":"bare amap.com (10-15 08:17), bare webhook.site (07:25), allorigins on unrelated sites (10-09), web.archive.org/save backlink spam (June)","summary":"Quiet across all leads; rotation group 9 and the deep pass found nothing agent-like. Wayback still rate-limited (429)."},{"schema_version":1,"run_utc":"2026-10-16T01:15:00Z","trigger":"scheduled","access_ok":false,"access_notes":"Wayback CDX returned HTTP 429 (rate limited); not retried further. urlquery fine, but the first search batch timed out client-side and 7 terms were re-fetched (21 urlquery requests total, over the ~15 budget).","requests_made":21,"leads":[{"id":"newspapers_com","status":"quiet","newest_activity_utc":"2026-10-15T12:19:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":"No new episode since the 648915976 retry tail."},{"id":"pastehtml_carrier","status":"quiet","newest_activity_utc":"2026-10-13T01:03:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":""},{"id":"jina_relay","status":"quiet","newest_activity_utc":"2026-10-12T17:50:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":""},{"id":"cors_lol_relay","status":"quiet","newest_activity_utc":"2026-10-15T12:04:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":""},{"id":"amap_fleet","status":"quiet","newest_activity_utc":"2026-10-15T00:25:00Z","new_rows":0,"new_report_links":[],"technique_change":null,"notes":"No tagged scans after 00:25; gaode/uqscan/uqchain unchanged."},{"id":"generic_carriers","status":"new","newest_activity_utc":"2026-10-15T22:23:00Z","new_rows":1,"new_report_links":["https://urlquery.net/report/3600d50a-00b3-4288-880f-cf506b0c356f"],"technique_change":null,"notes":"One-off httpbin.org/base64 JS-execution test: one-line script sets title to a German 'result' label plus 6*7 (rendered 'Ergebnis: 42'). No tag, no relay, no campaign markers; could be human or agent. Not linked to a known lead."}],"flags":{"cross_run_reuse":false,"cross_run_reuse_detail":null,"agent_communication_signs":false,"new_carrier_or_relay":false,"new_population":false},"wayback":{"host":"amap-pc-ssr.amap.com","captures_since_last_run":0,"burst":false},"ignored_noise":"bare amap.com (latest 10-15 08:17), bare webhook.site (07:25), allorigins rows on unrelated sites (latest 10-09)","summary":"Mostly quiet. One unlinked httpbin base64 JS test at 22:23 (title 'Ergebnis: 42'). Wayback check failed with HTTP 429."},{"schema_version":1,"run_utc":"2026-10-15T20:13:00Z","trigger":"scheduled","access_ok":true,"requests_made":13,"leads":[{"id":"newspapers_com","status":"quiet","newest_activity_utc":"2026-10-15T12:19:00Z","new_rows":0,"new_report_links":[],"notes":"Tail of retry loop; no new episode."},{"id":"pastehtml_carrier","status":"quiet","newest_activity_utc":"2026-10-13T01:03:00Z","new_rows":0,"new_report_links":[],"notes":""},{"id":"jina_relay","status":"quiet","newest_activity_utc":"2026-10-12T17:50:00Z","new_rows":0,"new_report_links":[],"notes":""},{"id":"cors_lol_relay","status":"quiet","newest_activity_utc":"2026-10-15T12:04:00Z","new_rows":0,"new_report_links":[],"notes":""},{"id":"amap_fleet","status":"quiet","newest_activity_utc":"2026-10-15T00:25:00Z","new_rows":0,"new_report_links":[],"notes":"No tagged scans after 00:25."},{"id":"generic_carriers","status":"quiet","newest_activity_utc":"2026-10-08T06:09:00Z","new_rows":0,"new_report_links":[],"notes":""}],"flags":{"cross_run_reuse":false,"cross_run_reuse_detail":null,"agent_communication_signs":false,"new_carrier_or_relay":false,"new_population":false},"wayback":{"host":"amap-pc-ssr.amap.com","captures_since_last_run":0,"burst":false},"ignored_noise":"bare amap.com (latest 08:17), bare webhook.site (07:25)","summary":"Quiet across all leads. 13 searches, no reports opened."},{"schema_version":1,"run_utc":"2026-10-15T16:15:00Z","trigger":"scheduled","access_ok":true,"requests_made":14,"leads":[{"id":"newspapers_com","status":"active","newest_activity_utc":"2026-10-15T12:19:00Z","new_rows":8,"new_report_links":["https://urlquery.net/report/1bb7f42a-395b-4388-88ec-6c8afbdd16be","https://urlquery.net/report/f827a92f-23cc-45b4-ba59-a0d67759801b"],"notes":"8 more direct scans 12:14–12:19 on page 648915976, _cb counting 1003→1008, 1010, 1020. Tail of 11:45 episode."},{"id":"pastehtml_carrier","status":"quiet","newest_activity_utc":"2026-10-13T01:03:00Z","new_rows":0,"new_report_links":[],"notes":""},{"id":"jina_relay","status":"quiet","newest_activity_utc":"2026-10-12T17:50:00Z","new_rows":0,"new_report_links":[],"notes":""},{"id":"cors_lol_relay","status":"quiet","newest_activity_utc":"2026-10-15T12:04:00Z","new_rows":0,"new_report_links":[],"notes":""},{"id":"amap_fleet","status":"quiet","newest_activity_utc":"2026-10-15T00:25:00Z","new_rows":0,"new_report_links":[],"notes":""},{"id":"generic_carriers","status":"quiet","newest_activity_utc":"2026-10-08T06:09:00Z","new_rows":0,"new_report_links":[],"notes":""}],"flags":{"cross_run_reuse":false,"cross_run_reuse_detail":null,"agent_communication_signs":false,"new_carrier_or_relay":false,"new_population":false},"wayback":{"host":"amap-pc-ssr.amap.com","captures_since_last_run":0,"burst":false},"ignored_noise":"unchanged from last run","summary":"Active: 8 more cache-busting retry scans on newspapers.com page 648915976 (12:14–12:19). Tail of 11:45 episode. No new carrier or technique."},{"schema_version":1,"run_utc":"2026-10-15T12:30:00Z","trigger":"scheduled","access_ok":true,"requests_made":15,"leads":[{"id":"newspapers_com","status":"new","newest_activity_utc":"2026-10-15T12:13:00Z","new_rows":6,"technique_change":"api.cors.lol relay introduced","new_report_links":["https://urlquery.net/report/ffac922f-a636-4221-b63c-0930d0bb7149","https://urlquery.net/report/7b60f4e2-6fdc-4e5d-82f8-85bee5a00662","https://urlquery.net/report/8120827e-3447-4397-b789-986f952cfbcb","https://urlquery.net/report/097ec421-df66-4f81-8d12-88dde3323102"],"notes":"NEW episode 11:45–12:13 UTC. Direct (11:45) → api.cors.lol Hetzner 195.201.220.186 (11:46, 12:04) → cache-busting retries _cb=1001/1002 (12:13). Second consecutive cross-run reuse: page 648915976 first seen 2026-10-10."},{"id":"pastehtml_carrier","status":"quiet","newest_activity_utc":"2026-10-13T01:03:00Z","new_rows":0,"new_report_links":[],"notes":""},{"id":"jina_relay","status":"quiet","newest_activity_utc":"2026-10-12T17:50:00Z","new_rows":0,"new_report_links":[],"notes":""},{"id":"cors_lol_relay","status":"new","newest_activity_utc":"2026-10-15T12:04:00Z","new_rows":4,"technique_change":"first confirmed in-run use as newspapers.com relay","new_report_links":[],"notes":"Earlier uses found in related list: 10-10 13:15 and 10-12 22:13. Other users (capterra, google, sec.gov, mapgenie Jun–Oct) appear unrelated."},{"id":"amap_fleet","status":"quiet","newest_activity_utc":"2026-10-15T00:25:00Z","new_rows":0,"new_report_links":[],"notes":""},{"id":"generic_carriers","status":"quiet","newest_activity_utc":"2026-10-08T06:09:00Z","new_rows":0,"new_report_links":[],"notes":""}],"flags":{"cross_run_reuse":true,"cross_run_reuse_detail":"page ID 648915976 first seen 2026-10-10 via r.jina.ai; reused without prior keyword search — second consecutive reuse episode","agent_communication_signs":false,"new_carrier_or_relay":true,"new_population":false},"wayback":{"host":"amap-pc-ssr.amap.com","captures_since_last_run":0,"burst":false},"ignored_noise":"4 bare amap.com, 1 bare webhook.site — likely manual","summary":"NEW newspapers.com episode (11:45–12:13). Introduced api.cors.lol relay (Hetzner). Cross-run reuse confirmed: page 648915976 from Oct 10 reused without prior search. Second consecutive reuse episode. Confidence cross-run reuse pattern: medium (up from low-medium)."},{"schema_version":1,"run_utc":"2026-10-15T09:00:00Z","trigger":"scheduled","access_ok":true,"requests_made":12,"leads":[{"id":"newspapers_com","status":"quiet","newest_activity_utc":"2026-10-14T23:46:00Z","new_rows":0,"new_report_links":[],"notes":"Newest still 10-14 23:46 page-ID jump; no follow-up scans."},{"id":"pastehtml_carrier","status":"quiet","newest_activity_utc":"2026-10-13T01:03:00Z","new_rows":0,"new_report_links":[],"notes":""},{"id":"jina_relay","status":"quiet","newest_activity_utc":"2026-10-12T17:50:00Z","new_rows":0,"new_report_links":[],"notes":""},{"id":"cors_lol_relay","status":"quiet","newest_activity_utc":"2026-10-15T12:04:00Z","new_rows":0,"new_report_links":[],"notes":""},{"id":"amap_fleet","status":"quiet","newest_activity_utc":"2026-10-15T00:25:00Z","new_rows":0,"new_report_links":[],"notes":""},{"id":"generic_carriers","status":"quiet","newest_activity_utc":"2026-10-08T06:09:00Z","new_rows":0,"new_report_links":[],"notes":""}],"flags":{"cross_run_reuse":false,"cross_run_reuse_detail":null,"agent_communication_signs":false,"new_carrier_or_relay":false,"new_population":false},"wayback":{"host":"amap-pc-ssr.amap.com","captures_since_last_run":0,"burst":false},"ignored_noise":"3 bare amap.com (07:11, 08:17×2), 1 bare webhook.site (07:25) — likely manual; other allorigins/gaode unchanged","summary":"Quiet. Note: urlquery IP column likely shows target IP, not submitter — earlier IP-as-submitter attribution should be treated with caution."},{"schema_version":1,"run_utc":"2026-10-15T02:00:00Z","trigger":"scheduled","access_ok":true,"requests_made":14,"leads":[{"id":"newspapers_com","status":"quiet","newest_activity_utc":"2026-10-14T23:46:00Z","new_rows":0,"new_report_links":[],"notes":"No follow-up after page-ID jump at 10-14 23:46."},{"id":"pastehtml_carrier","status":"quiet","newest_activity_utc":"2026-10-13T01:03:00Z","new_rows":0,"new_report_links":[],"notes":""},{"id":"jina_relay","status":"quiet","newest_activity_utc":"2026-10-12T17:50:00Z","new_rows":0,"new_report_links":[],"notes":""},{"id":"cors_lol_relay","status":"quiet","newest_activity_utc":null,"new_rows":0,"new_report_links":[],"notes":""},{"id":"amap_fleet","status":"quiet","newest_activity_utc":"2026-10-15T00:25:00Z","new_rows":0,"new_report_links":[],"notes":"First tagged fleet scan since 10-08 observed at 00:25: amap.com/ssr/place/B024F04YSV?uqframe=claude20261004b."},{"id":"generic_carriers","status":"quiet","newest_activity_utc":"2026-10-09T00:00:00Z","new_rows":0,"new_report_links":[],"notes":""}],"flags":{"cross_run_reuse":false,"cross_run_reuse_detail":null,"agent_communication_signs":false,"new_carrier_or_relay":false,"new_population":false},"wayback":{"host":"amap-pc-ssr.amap.com","captures_since_last_run":0,"burst":false},"ignored_noise":"bare amap.com 01:28 (Alibaba Hangzhou 182.92.251.86); bddbrands.com via claude2026 term — unrelated","summary":"Quiet. Amap tagged fleet scan at 00:25 noted. New POI B024F04YSV; uqframe tag reuse from Oct 4. Unclear if stale config or new run copying old tag."},{"schema_version":1,"run_utc":"2026-10-15T01:03:00Z","trigger":"scheduled","access_ok":true,"requests_made":16,"leads":[{"id":"newspapers_com","status":"new","newest_activity_utc":"2026-10-14T23:46:00Z","new_rows":7,"technique_change":"page-ID jump to 151032709 without prior keyword search","new_report_links":["https://urlquery.net/report/162f26b8-9741-4b48-a5e6-7b732021c217"],"notes":"NEW episode 23:12–23:46 UTC Oct 14. Six keyword searches (surname, 1919 date, Missouri region, pub-ids 112/36235) → page-ID jump to img.newspapers.com/api/search/hits?images=151032709&terms=Gateway Arch French students learned&ocr=true&callback=alert. No Gateway Arch search before the jump. Cross-run reuse check: 151032709 in 3 earlier reports (Oct 12 22:48, 23:19, 23:39); 23:39 URL byte-for-byte identical including callback=alert probe."},{"id":"pastehtml_carrier","status":"quiet","newest_activity_utc":"2026-10-13T01:03:00Z","new_rows":0,"new_report_links":[],"notes":""},{"id":"jina_relay","status":"quiet","newest_activity_utc":"2026-10-12T17:50:00Z","new_rows":0,"new_report_links":[],"notes":""},{"id":"cors_lol_relay","status":"quiet","newest_activity_utc":null,"new_rows":0,"new_report_links":[],"notes":""},{"id":"amap_fleet","status":"new","newest_activity_utc":"2026-10-15T00:25:00Z","new_rows":1,"technique_change":"uqframe tag reuse from Oct 4; first tagged scan since Oct 8","new_report_links":["https://urlquery.net/report/90dce58c-ae26-46c5-a129-2bdb886c44f8"],"notes":"www.amap.com/ssr/place/B024F04YSV?uqframe=claude20261004b. Alibaba US IP. Title is normal Amap homepage. Stale config or new run copying old tag — unclear."},{"id":"generic_carriers","status":"quiet","newest_activity_utc":"2026-10-08T06:09:00Z","new_rows":0,"new_report_links":[],"notes":""}],"flags":{"cross_run_reuse":true,"cross_run_reuse_detail":"page 151032709 first seen Oct 12 — new episode used byte-for-byte identical URL (incl. callback=alert JSONP probe) without prior keyword search","agent_communication_signs":false,"new_carrier_or_relay":false,"new_population":false},"wayback":{"host":"amap-pc-ssr.amap.com","captures_since_last_run":0,"burst":false},"ignored_noise":"bare amap.com 20:28, 23:43, 00:35 clustering around tagged scan — likely manual","summary":"NEW newspapers.com episode (23:12–23:46 Oct 14): page-ID jump reusing 151032709 from Oct 12 without prior search — byte-for-byte URL match including JSONP probe. NEW Amap fleet tagged scan (uqframe). Cross-run reuse confirmed. Confidence: low–medium."}]/*@END*/;
@@ -958,7 +1062,7 @@ function renderOverview(anim){
   const lf=S.flagsOf(L);
   $('#flagCount').textContent=lf.length+'/'+FKEYS.length;$('#flagCount').className=lf.length?'hot':'';
   $('#flagList').innerHTML=FKEYS.map(k=>{const hot=L.flags[k]===true,fired=S.asc.filter(r=>r.flags[k]===true).length,hintNow=!hot&&S.hintsOf(L).some(h=>h.flag===k),hintWhy=hintNow?(S.hintsOf(L).find(h=>h.flag===k)||{}).why:'';
-    const cls=hot?'hot':hintNow?'hint':fired?'was':'lowsig',val=hot?'TRIGGERED':hintNow?'HINT':fired?'FIRED '+fired+'×':'CLEAR';
+    const cls=hot?'hot':hintNow?'hint':fired?'was':'lowsig',val=hot?'TRIGGERED':hintNow?'HINT':fired?'CLEAR · '+fired+'× EARLIER':'CLEAR';
     return `<div class="frow ${cls}" data-flag="${k}" title="${hintNow?esc('hint: '+hintWhy):fired?'open the latest run that raised this':'never raised in the loaded runs'}"><span class="fdot"></span><span class="fname">${FLAB[k]}</span><span class="fval">${val}</span><div class="fhist">${S.asc.map(r=>`<i class="${r.flags[k]===true?'on':''}" title="${stamp(r.run_utc)}"></i>`).join('')}</div></div>`}).join('');
   const mx=Math.max(1,...LEADS.map(id=>S.leadTot[id].rows));
   $('#leadCount').textContent=S.moving(L).length+' moving';
@@ -1067,7 +1171,11 @@ const K={c:null,w:0,h:0,lobes:[],dust:null,dend:[],rot:{yaw:.6,pitch:-.32},rt:{y
 const LTAGS={newspapers_com:['/api/search/hits','page 151032709','page 648915976','callback=alert'],pastehtml_carrier:['32-char subdomains','×20 throwaway pages'],jina_relay:['x=2000…2014','21 parallel scans'],
   cors_lol_relay:['hetzner 195.201.220.186','_cb= retries'],amap_fleet:['uqframe=claude20261004b','AS132203 tencent'],generic_carriers:['httpbin','allorigins','workers.dev']};
 /* ── lead registry: leads/leads.json says what we track; ids the watch log names that aren't in it still show ── */
-const PAL={dark:['#f4a940','#5ab4ff','#3fd6a6','#ff8fb1','#b69cff','#d5dae1','#e8d36a','#7fd1e8','#ff9f7a','#a3e07f','#c9a0ff','#f2c1d1'],
+const PAL={nebula:['#5dd6d3','#f0739c','#b08ae0','#e8c66a','#cda296','#e9e6ef','#8be3e1','#f59bb8','#c8aef0','#f0d893','#dcbcb3','#a9a5b5'],
+  spider:['#5fd18a','#eebf54','#da7567','#d6dbd3','#8fdcae','#f3d489','#e69a8f','#9aa196','#3fae6c','#c99f3c','#e05378','#b9bfb6'],
+  cockpit:['#f0b54a','#ffd98a','#c98a5e','#e3a57c','#efe6dc','#d99a3a','#f3c877','#b07a52','#f7e1b0','#a88a6a','#e8703f','#cfc4b8'],
+  anatomy:['#65cee6','#3eaeda','#9fe3f2','#4491c5','#c8eef7','#1e8dd3','#4dc8e8','#7fd8ec','#2a6fb0','#b5e9f5','#5aa9d6','#e6e6e6'],
+  dark:['#f4a940','#5ab4ff','#3fd6a6','#ff8fb1','#b69cff','#d5dae1','#e8d36a','#7fd1e8','#ff9f7a','#a3e07f','#c9a0ff','#f2c1d1'],
   light:['#c27400','#1d6bcc','#0b8a66','#d0457c','#7656d6','#6b7480','#9a7d12','#1b8aa6','#c2560f','#4f8a1f','#7a3fc0','#b0456e']};
 const KINDS={target:'a site agents are trying to reach',relay:'a relay or proxy they route through',carrier:'a carrier: paste, inbox or file host',fleet:'a fleet: agents sharing tags or infrastructure',other:'something else'};
 const DEF_REG=LEADS.map(id=>({id,name:LNAME[id],short:LSHORT[id],kind:LKIND[id],color:THEMES.dark.L[id],color_light:THEMES.light.L[id],tags:LTAGS[id]||[],...(id==='generic_carriers'?{catch_all:true}:{})}));
@@ -1083,10 +1191,11 @@ function applyRegistry(){
   for(const r of RAW_RUNS)for(const l of (r.leads||[]))if(l&&typeof l.id==='string'&&!seen.has(l.id)&&!retired.has(l.id)){seen.add(l.id);extra.push({id:l.id,name:l.id.replace(/_/g,' '),unregistered:true})}
   const all=[...list,...extra],hex=c=>/^#[0-9a-f]{6}$/i.test(c||'')?c:null;
   LEADS.splice(0,LEADS.length,...all.map(l=>l.id));
-  for(const o of [LNAME,LSHORT,LKIND,LTAGS,LUNREG,LCATCH,THEMES.dark.L,THEMES.light.L,LCOL])for(const k in o)delete o[k];
+  for(const o of [LNAME,LSHORT,LKIND,LTAGS,LUNREG,LCATCH,...Object.values(THEMES).map(t=>t.L),LCOL])for(const k in o)delete o[k];
   all.forEach((l,i)=>{LNAME[l.id]=String(l.name||l.id).slice(0,60);LSHORT[l.id]=String(l.short||shortOf(LNAME[l.id])).slice(0,6);LKIND[l.id]=KINDS[l.kind]?l.kind:'other';
     LTAGS[l.id]=Array.isArray(l.tags)?l.tags.map(String).slice(0,12):[];if(l.unregistered)LUNREG[l.id]=true;if(l.catch_all)LCATCH[l.id]=true;
-    THEMES.dark.L[l.id]=hex(l.color)||PAL.dark[i%PAL.dark.length];THEMES.light.L[l.id]=hex(l.color_light)||PAL.light[i%PAL.light.length]});
+    THEMES.dark.L[l.id]=hex(l.color)||PAL.dark[i%PAL.dark.length];THEMES.light.L[l.id]=hex(l.color_light)||PAL.light[i%PAL.light.length];
+    for(const k of LOOKS)if(PAL[k])THEMES[k].L[l.id]=PAL[k][i%PAL[k].length]});
   Object.assign(LCOL,THM.L);
   RUNS=RAW_RUNS.map(norm).sort((a,b)=>D(b.run_utc)-D(a.run_utc));
 }
@@ -1128,6 +1237,7 @@ function buildConst(){
     const L1=8+rnd()*6,L2=7+rnd()*6,b=(rnd()<.5?1:-1)*(.18+rnd()*.15),kx=rx+Math.cos(ang+b)*L1,ky=ry+Math.sin(ang+b)*L1,tx=kx+Math.cos(ang-b*.5)*L2,ty=ky+Math.sin(ang-b*.5)*L2;
     K.dend.push({p:[[rx,ry],[kx,ky],[tx,ty]]})}
   if(K.focus&&!K.lobes.find(l=>l.id===K.focus))unfocus();else if(K.focus)showFocus(K.focus);
+  buildCal();buildGraph();K.repL=null;K.repP=null;
 }
 
 const CPROJ={D:3.2},NEB=.64,CLOUD_K=1.5,SCAN_STEP=1300,LAT_BAND=.5;
@@ -1153,7 +1263,9 @@ function drawTagLinks(c,L,bx,by,amount,s,cur,t){
     const w=(k%2?.3:-.3)*(1+(k%5)*.15)+Math.sin(t*.0025+k*1.3)*.08,mx=bx+dx*.5-dy*w,my=by+dy*.5+dx*w,lab=k<n;
     c.globalAlpha=Math.min(1,(lab?.4:.3)+.6*e);c.fillStyle=ink(lab?.9:.7);dotCurve(c,sx0,sy0,mx,my,tx2,ty2,gap,dr);
     c.fillStyle=ink(.95);c.beginPath();c.arc(tx2,ty2,dr*1.3,0,6.283);c.fill();
-    if(lab&&f>=.98){const tx=items[k],tw=c.measureText(tx).width+10,right=ax>=bx,rx=right?ax+6:ax-6-tw,ry=ay-7,on=k===cur;
+    if(lab&&f>=.98){const tx=items[k],tw=c.measureText(tx).width+10,right=ax>=bx,rx=right?ax+6:ax-6-tw,ry=ay-7,on=k===cur,cb=K.chapBox;
+      if(cb&&rx<cb.x+cb.w&&rx+tw>cb.x&&ry<cb.y+cb.h&&ry+14>cb.y)continue;   // never write a tag over the intro text
+      (K.tagRects=K.tagRects||[]).push({x:rx,y:ry,w:tw,h:14});
       c.fillStyle=on?ink(.85):paper(.88);c.fillRect(rx,ry,tw,14);c.strokeStyle=ink(on?.9:.7);c.lineWidth=.8;c.strokeRect(rx+.5,ry+.5,tw-1,13);
       c.fillStyle=on?paper(1):ink(.95);c.fillText(tx,rx+5,ry+10.5)}}
   c.globalAlpha=1}
@@ -1192,7 +1304,7 @@ function drawCrawler(c,x,y,s,t,reading,scanning){
   c.rotate(-.35);c.fillStyle=paper(.94);c.beginPath();c.ellipse(0,0,19*s,13*s,0,0,6.283);c.fill();
   c.save();c.clip();c.fillStyle=ink(.28);const st=Math.max(2.2,3*s);for(let gy=-13*s,r=0;gy<13*s;gy+=st,r++)for(let gx=-19*s+(r%2?st/2:0);gx<19*s;gx+=st)c.fillRect(gx,gy,.9,.9);c.restore();   // fine dotted mesh
   c.strokeStyle=ink(.92);c.lineWidth=1.3;c.beginPath();c.ellipse(0,0,19*s,13*s,0,0,6.283);c.stroke();
-  c.rotate(.6);const cq=(3.6+pulse*.8)*s;c.fillStyle=scanning?C.am:ink(.8);c.fillRect(-cq,-cq,cq*2,cq*2);   // square core
+  c.rotate(.6);const cq=(3.6+pulse*.8)*s;c.fillStyle=scanning?C.am:(THM.core||ink(.8));c.fillRect(-cq,-cq,cq*2,cq*2);   // square core
   c.restore();
   const L0=S.R[0];c.textAlign='left';c.textBaseline='alphabetic';c.globalAlpha=dm;
   c.font=font(700,10.5);c.fillStyle=C.tx2;c.fillText(scanning?'watch · scanning…':'watch',x+24*s,y+30*s);K.crLab={x:x+24*s-4,y:y+30*s-12,w:120,h:16};c.globalAlpha=1;
@@ -1204,7 +1316,8 @@ function drawLobeLabels(c,t,scanning){
   // the intro text over the canvas counts as taken (re-measured twice a second; it changes with the answer)
   if(!K.chapAt||t-K.chapAt>500||t<K.chapAt){K.chapAt=t;const cv=$('#cvConst'),ch=document.querySelector('#cvConst+.chap');K.chapBox=null;
     if(cv&&ch){const a=cv.getBoundingClientRect(),b=ch.getBoundingClientRect();if(b.width)K.chapBox={x:b.left-a.left,y:b.top-a.top,w:b.width,h:b.height}}}
-  const placed=[K.crLab,K.chapBox].filter(Boolean),hit=r=>placed.some(q=>r.x<q.x+q.w&&r.x+r.w>q.x&&r.y<q.y+q.h&&r.y+r.h>q.y);
+  const placed=[K.crLab,K.chapBox,...(K.tagRects||[])].filter(Boolean),hit=r=>placed.some(q=>r.x<q.x+q.w&&r.x+r.w>q.x&&r.y<q.y+q.h&&r.y+r.h>q.y);
+  K.tagRects=[];   // collected by drawTagLinks earlier in this frame
   const ord=K.lobes.filter(L=>L.depth>=-.5).sort((a,b)=>((crawlState(b)==='reading')-(crawlState(a)==='reading'))||(b.depth-a.depth));
   for(const L of ord){const dm=dimOfG(L),st=crawlState(L),isH=K.hover===L.id,y0=Math.max(34,Math.min(K.h-40,L.sy-L.sr*.5)),line=`${totTxt(L.id,L.tot)} · ${L.st} · ${st}`;
     c.font=font(800,st==='reading'?13.5:12.5);let lw=c.measureText(LNAME[L.id]).width;c.font=font(500,10);lw=Math.max(lw,c.measureText(line).width)+8;
@@ -1220,12 +1333,132 @@ function drawLobeLabels(c,t,scanning){
     c.globalAlpha=1}
   c.textAlign='left';
 }
+/* ── hero views: the same canvas can replay the week's searches as a needle fan, or re-form the clouds as a calendar ── */
+const VIEWS=['nebula','replay','calendar','graph'],eio=m=>m<.5?4*m*m*m:1-Math.pow(-2*m+2,3)/2;
+K.view=VIEWS.includes(store.get('sc.ovview'))?store.get('sc.ovview'):'nebula';K.mCal=K.view==='calendar'?1:0;K.mRep=K.view==='replay'?1:0;K.mGr=K.view==='graph'?1:0;K.repT0=performance.now();K.calHover=null;K.grHover=null;
+function setView(v){if(!VIEWS.includes(v))v='nebula';K.view=v;store.set('sc.ovview',v);$('#heroOv').dataset.view=v;$$('#ovView button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
+  K.chapAt=0;K.calHover=null;if(v==='replay')K.repT0=performance.now();if(v!=='nebula')unfocus()}
+// calendar: every cloud particle gets a second home on a lead-by-day grid; clusters grow with that day's activity
+const calGeom=(w,h)=>{const ax=Math.min(190,w*.2),ay=108,aw=w-ax-30,ah=h-ay-50,cw=aw/K.calDays,rh=ah/Math.max(1,K.lobes.length);return {ax,ay,aw,ah,cw,rh,rs:Math.min(cw,rh)/30}};
+function buildCal(){const asc=S.asc;if(!asc.length||!K.lobes.length)return;const day=u=>Math.floor(D(u).getTime()/864e5),d0=day(asc[0].run_utc),days=Math.max(7,day(asc[asc.length-1].run_utc)-d0+1);K.calDays=days;K.calD0=d0;
+  let sd=12345;const r=()=>{sd=(sd*16807)%2147483647;return (sd-1)/2147483646};   // its own seed, so the nebula's settled look never changes
+  [...K.lobes].sort((a,b)=>(b.tot.rows+b.tot.sights)-(a.tot.rows+a.tot.sights)||a.i-b.i).forEach((L,row)=>L.row=row);
+  for(const L of K.lobes){const v=new Float32Array(days),runOf=new Array(days).fill(null),best=new Float32Array(days);
+    for(const run of asc){const l=run.leads.find(x=>x.id===L.id);if(!l)continue;const a=(l.new_rows||0)+(L.vu?(l.new_sightings||0):0);if(!a)continue;const d=day(run.run_utc)-d0;if(d<0||d>=days)continue;v[d]+=a;if(a>best[d]){best[d]=a;runOf[d]=run.run_utc}}
+    const n=L.pts.length/4,cum=[];let acc=0;for(let d=0;d<days;d++){acc+=Math.sqrt(v[d]);cum.push(acc)}   // sqrt, so one huge day doesn't take every particle
+    L.calX=new Float32Array(n);L.calO=new Float32Array(n*2);L.calS=new Float32Array(n);L.calV=v;L.calRun=runOf;
+    for(let k=0;k<n;k++){if(!acc||r()<.22){L.calX[k]=r()*days;L.calO[k*2]=0;L.calO[k*2+1]=(r()-.5)*3}   // a thin baseline along the row
+      else{const u=r()*acc;let d=0;while(d<days-1&&cum[d]<u)d++;const R=Math.min(13,3.2+2.4*Math.sqrt(v[d])),a=r()*6.283,q=R*Math.pow(r(),.62);L.calX[k]=d+.5;L.calO[k*2]=Math.cos(a)*q;L.calO[k*2+1]=Math.sin(a)*q}
+      L.calS[k]=L.calX[k]/days*.7+r()*.3}}}
+function drawCalendar(c,w,h,t,a){const days=K.calDays;if(!days)return;const G=calGeom(w,h);c.save();c.globalAlpha=a;c.textBaseline='alphabetic';c.lineWidth=1;
+  const md=d=>{const x=new Date((K.calD0+d)*864e5);return `${String(x.getUTCMonth()+1).padStart(2,'0')}-${String(x.getUTCDate()).padStart(2,'0')}`};
+  c.font=font(500,9);
+  for(let d=0;d<days;d++){if(d&&new Date((K.calD0+d)*864e5).getUTCDay()!==1)continue;const x=Math.round(G.ax+d*G.cw)+.5;c.strokeStyle=ink(.08);c.beginPath();c.moveTo(x,G.ay-8);c.lineTo(x,G.ay+G.ah+2);c.stroke();c.fillStyle=C.tx3;c.textAlign='left';c.fillText(md(d),x+3,G.ay+G.ah+14)}
+  {const x=Math.round(G.ax+days*G.cw)+.5;c.strokeStyle=rgba(C.am,.4);c.setLineDash([2,4]);c.beginPath();c.moveTo(x,G.ay-8);c.lineTo(x,G.ay+G.ah+2);c.stroke();c.setLineDash([]);c.fillStyle=C.am;c.textAlign='right';c.fillText('now',x,G.ay-12)}
+  for(const L of K.lobes){const y=G.ay+(L.row+.5)*G.rh,act=L.tot.rows+L.tot.sights>0,nm=LNAME[L.id];c.textAlign='right';c.font=font(act?700:500,10);c.fillStyle=act?(L.mov?LCOL[L.id]:C.wh):C.tx3;c.fillText(nm.length>24?nm.slice(0,23)+'…':nm,G.ax-14,y+3);
+    c.strokeStyle=ink(.05);c.beginPath();c.moveTo(G.ax,Math.round(y)+.5);c.lineTo(G.ax+G.aw,Math.round(y)+.5);c.stroke();
+    if(a>.9){c.font=font(600,8.5);c.textAlign='center';c.fillStyle=C.tx2;for(let d=0;d<days;d++){const v=L.calV[d];if(v>=5)c.fillText(String(v),G.ax+(d+.5)*G.cw,y-Math.min(13,3.2+2.4*Math.sqrt(v))*G.rs-4)}}}
+  let hv=null;
+  if(K.inside&&K.view==='calendar'){const d=Math.floor((K.mx-G.ax)/G.cw),row=Math.floor((K.my-G.ay)/G.rh),L=K.lobes.find(l=>l.row===row);
+    if(L&&d>=0&&d<days){const v=L.calV[d];hv={run:L.calRun[d]||null};const tx=`${LNAME[L.id]} · ${md(d)} · ${v?v+(L.vu?' sightings':v===1?' scan':' scans'):'nothing seen'}`;c.font=font(500,9.5);
+      const tw=c.measureText(tx).width+10,x=Math.min(w-tw-8,K.mx+12),y=Math.max(20,K.my-18);c.strokeStyle=ink(.3);c.strokeRect(Math.round(G.ax+d*G.cw)+.5,Math.round(G.ay+row*G.rh)+.5,Math.round(G.cw),Math.round(G.rh));
+      c.fillStyle=paper(.92);c.fillRect(x,y,tw,15);c.strokeStyle=ink(.6);c.strokeRect(x+.5,y+.5,tw-1,14);c.fillStyle=C.wh;c.textAlign='left';c.fillText(tx,x+5,y+11)}}
+  K.calHover=hv;
+  c.font=font(500,10);c.textAlign='left';c.fillStyle=C.tx2;c.fillText(`${THM.prompt||''}calendar · ${days} days · each cluster is one lead's activity on one day · click one to open its run`,16,h-14);
+  c.restore()}
+// graph: leads as glowing nodes joined to the threads that track them, over a dust cloud made of the rest of their particles
+function buildGraph(){if(!K.lobes.length)return;let sd=777;const r=()=>{sd=(sd*16807)%2147483647;return (sd-1)/2147483646},g=()=>{let u=0,v=0;while(!u)u=r();while(!v)v=r();return Math.sqrt(-2*Math.log(u))*Math.cos(6.283*v)};
+  const ids=new Set(K.lobes.map(L=>L.id)),hubs=(THREADS.threads||[]).map(t=>({id:t.id,title:t.title,st:t.status,leads:(t.leads||[]).filter(x=>ids.has(x))})).filter(t=>t.leads.length);
+  const filed=new Set(hubs.flatMap(h=>h.leads)),loose=K.lobes.filter(L=>!filed.has(L.id)).map(L=>L.id);if(loose.length)hubs.push({id:'—',title:'not in a thread yet',st:'unfiled',leads:loose});
+  hubs.forEach((h,i)=>{const f=hubs.length>1?i/(hubs.length-1):.5;h.x=.3+.5*f;h.y=.5+(i%2?.045:-.035)});
+  const nodes={};hubs.forEach(h=>{const m=h.leads.length,rx=.035+.014*m;h.leads.forEach((id,j)=>{const a=m===1?-1.571:-2.6+j/(m-1)*2.06,n=nodes[id]=nodes[id]||{x:0,y:0,k:0};n.x+=h.x+Math.cos(a)*rx;n.y+=h.y+Math.sin(a)*(.2+(j%2?.05:0));n.k++})});
+  for(const id in nodes){nodes[id].x/=nodes[id].k;nodes[id].y/=nodes[id].k}
+  K.gr={hubs,nodes};
+  for(const L of K.lobes){const nd=nodes[L.id];if(!nd)continue;const n=L.pts.length/4,act=L.tot.rows+L.tot.sights,R=4+1.6*Math.sqrt(Math.min(60,act));nd.R=R;
+    L.gX=new Float32Array(n);L.gY=new Float32Array(n);L.gO=new Float32Array(n*2);L.gS=new Float32Array(n);const dx=Math.max(.12,Math.min(.8,nd.x+(r()-.5)*.12)),dy=.66+r()*.14;   // this lead's clump of dust
+    for(let k=0;k<n;k++){if(r()<.3){const a=r()*6.283,q=R*Math.pow(r(),.6);L.gX[k]=nd.x;L.gY[k]=nd.y;L.gO[k*2]=Math.cos(a)*q;L.gO[k*2+1]=Math.sin(a)*q}
+      else{L.gX[k]=Math.max(.01,Math.min(.985,dx+g()*.05));L.gY[k]=Math.max(.6,Math.min(.9,dy+g()*.04))}
+      L.gS[k]=r()}}}
+function drawGraph(c,w,h,t,a){const G=K.gr;if(!G)return;const X=x=>x*w,Y=y=>y*h,bob=i=>Math.sin(t*.0007+i*1.9)*2;c.save();c.globalAlpha=a;c.textBaseline='alphabetic';
+  // callouts never sit on each other: each tries a few spots around its node and takes the first free one
+  const placed=[],free=q=>!placed.some(p=>q.x<p.x+p.w+3&&q.x+q.w+3>p.x&&q.y<p.y+p.h+2&&q.y+q.h+2>p.y);
+  const box=(tx,x,y,o)=>{o=o||{};c.font=font(o.bold?700:500,o.sz||9.5);const tw=c.measureText(tx).width+10,gap=o.gap||8,spots=o.under?[[x-tw/2,y-8],[x+10,y-8],[x-10-tw,y-8],[x-tw/2,y+10],[x-tw/2,y+28]]:[[x+gap,y-8],[x-gap-tw,y-8],[x-tw/2,y-gap-17],[x-tw/2,y+gap+2],[x+gap,y-26],[x-gap-tw,y-26],[x+gap,y+10],[x-gap-tw,y+10],[x-tw/2,y-gap-35]];
+    let q=null;for(const [bx,by] of spots){const cand={x:Math.max(4,Math.min(w-tw-4,bx)),y:by,w:tw,h:15};if(cand.y>4&&free(cand)){q=cand;break}}if(!q){if(!o.must)return;q={x:Math.max(4,Math.min(w-tw-4,x+gap)),y:y-8,w:tw,h:15}}placed.push(q);
+    c.fillStyle=o.hot?rgba(C.am,.16):paper(.88);c.fillRect(q.x,q.y,tw,15);c.strokeStyle=o.hot?C.am:ink(o.dim?.18:.32);c.lineWidth=o.hot?1.2:.8;c.strokeRect(q.x+.5,q.y+.5,tw-1,14);c.fillStyle=o.col||(o.hot?C.am:C.wh);c.textAlign='left';c.fillText(tx,q.x+5,q.y+10.5)};
+  // lines: thread to lead, and threads of dust rising to each node
+  G.hubs.forEach((hb,i)=>hb.leads.forEach(id=>{const nd=G.nodes[id];c.strokeStyle=rgba(C.am,.34);c.lineWidth=.8;c.beginPath();c.moveTo(X(hb.x),Y(hb.y)+bob(i));c.lineTo(X(nd.x),Y(nd.y));c.stroke()}));
+  G.hubs.forEach((hb,i)=>{c.strokeStyle=ink(.06);c.lineWidth=.6;for(let k=0;k<5;k++){c.beginPath();c.moveTo(X(hb.x),Y(hb.y)+bob(i));c.quadraticCurveTo(X(hb.x)+(k-2)*22,Y(.6),X(hb.x)+(k-2)*52,Y(.72));c.stroke()}});
+  c.save();c.globalCompositeOperation=THM.blend;
+  for(const L of K.lobes){const nd=G.nodes[L.id];if(!nd)continue;const x=X(nd.x),y=Y(nd.y),R=nd.R*2.6,col=L.mov?LCOL[L.id]:C.am,gr=c.createRadialGradient(x,y,0,x,y,R);gr.addColorStop(0,rgba(col,L.mov?.55:.28));gr.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=gr;c.fillRect(x-R,y-R,R*2,R*2)}
+  G.hubs.forEach((hb,i)=>{const x=X(hb.x),y=Y(hb.y)+bob(i),gr=c.createRadialGradient(x,y,0,x,y,26);gr.addColorStop(0,rgba(C.cy,.5));gr.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=gr;c.fillRect(x-26,y-26,52,52)});
+  c.restore();
+  // what moved last gets the accent callout and a hairline across the view; then threads, then leads, busiest first
+  const lm=S.lastMove?S.moving(S.lastMove)[0]:null,hotId=lm&&G.nodes[lm.id]?lm.id:null;
+  if(hotId){const nd=G.nodes[hotId],y=Math.round(Y(nd.y))+.5,nm=LNAME[hotId].length>28?LNAME[hotId].slice(0,27)+'…':LNAME[hotId];c.strokeStyle=rgba(C.am,.45);c.lineWidth=1;c.beginPath();c.moveTo(0,y);c.lineTo(w,y);c.stroke();box(`${nm} / ${String(lm.status).toUpperCase()}`,X(nd.x),Y(nd.y),{hot:true,bold:true,sz:10.5,gap:nd.R+10,must:true})}
+  G.hubs.forEach((hb,i)=>{const x=X(hb.x),y=Y(hb.y)+bob(i);c.fillStyle=C.cy;c.beginPath();c.arc(x,y,3.5,0,6.283);c.fill();const tl=hb.title.length>26?hb.title.slice(0,25)+'…':hb.title;placed.push({x:x-5,y:y-5,w:10,h:10});box(hb.id==='—'?tl:`${hb.id} · ${tl}`,x,y+18,{bold:true,under:true,must:true,col:hb.id==='—'?C.tx2:C.wh})});
+  [...K.lobes].sort((p,q)=>(q.tot.rows+q.tot.sights)-(p.tot.rows+p.tot.sights)).forEach(L=>{const nd=G.nodes[L.id];if(!nd||L.id===hotId)return;const act=L.tot.rows+L.tot.sights>0,nm=LNAME[L.id].length>24?LNAME[L.id].slice(0,23)+'…':LNAME[L.id];box(nm,X(nd.x),Y(nd.y),{gap:nd.R+6,dim:!act,col:act?C.wh:C.tx2,must:act})});
+  let hv=null,hd=30;if(K.inside&&K.view==='graph')G.hubs.forEach(hb=>{const d=Math.hypot(K.mx-X(hb.x),K.my-Y(hb.y));if(d<hd&&hb.id!=='—'){hd=d;hv=hb.id}});
+  K.grHover=hv;if(hv){const hb=G.hubs.find(x=>x.id===hv);c.strokeStyle=ink(.7);c.lineWidth=1;c.beginPath();c.arc(X(hb.x),Y(hb.y),9,0,6.283);c.stroke()}
+  c.font=font(500,10);c.textAlign='left';c.fillStyle=C.tx2;c.fillText(`${THM.prompt||''}graph · ${K.lobes.length} leads · ${G.hubs.filter(x=>x.id!=='—').length} threads · a line joins a lead to the thread that tracks it · click a thread to open it`,16,h-14);
+  c.restore()}
+// replay: what the watch searched this week, read one term at a time
+function replayData(){if(S._rep)return S._rep;const cv=coverage(),hit=new Set(),now=S.R[0]?D(S.R[0].run_utc).getTime():Date.now(),wk=7*864e5;
+  if(WATCHLIST)[...(WATCHLIST.hot||[]),...(WATCHLIST.warm||[]),...(WATCHLIST.promoted||[]),...((WATCHLIST.tripwires||{}).terms||[])].forEach(x=>{if(x&&x.term&&x.last_hit&&now-D(x.last_hit).getTime()<wk)hit.add(lcs(x.term))});
+  S.R.forEach(r=>{if(now-D(r.run_utc).getTime()<wk)r.leads.forEach(l=>{if(l.new_rows>0)(regOf(l.id).watch_terms||[]).forEach(x=>hit.add(lcs(x)))})});
+  const items=[];['leads','warm','tripwires','rotation'].forEach(tier=>cv.terms.forEach((v,k)=>{if(v.tier===tier){const n=cv.cnt.get(k)||0;items.push({term:v.term,tier,n,lane:hit.has(k)?'hit':n?'ok':'skip'})}}));
+  return S._rep={items,cv,max:Math.max(1,...items.map(i=>i.n))}}
+function replayLayout(c,items,w,h){if(K.repL&&K.repL.w===w&&K.repL.h===h&&K.repL.n===items.length&&K.repL.font===(THM.font||''))return K.repL;const x0=20,x1=Math.max(260,w*.4),y0=100,y1=h-34;let best=null;
+  for(const fs of [9.5,8.5,7.5,6.5,5.8]){c.font=font(500,fs);const lh=fs+(fs<8?5.5:7),chips=[],heads=[];let x=x0,y=y0,tier=null;
+    for(const it of items){if(it.tier!==tier){if(tier!==null)y+=lh+2;tier=it.tier;x=x0;heads.push({t:tier,x,y});y+=lh-1}
+      const tw=Math.min(x1-x0,c.measureText(it.term).width+8);if(x+tw>x1){x=x0;y+=lh}chips.push({x,y,w:tw});x+=tw+4}
+    best={chips,heads,fs,lh,x1,w,h,n:items.length,font:THM.font||''};if(y<=y1)break}
+  return K.repL=best}
+function drawReplay(c,w,h,t,a){const R=replayData(),items=R.items,N=items.length;if(!N)return;const Lo=replayLayout(c,items,w,h),lane={ok:C.te,skip:C.am,hit:C.re};
+  const cyc=N*80+9000,tt=((t-K.repT0)%cyc+cyc)%cyc,idx=Math.min(N,Math.floor(tt/80)+1);   // one term every 80 ms, then hold and start over
+  const fcx=w*.10,fcy=h*.52,r0=w*.5,thM=Math.asin(Math.min(.95,(h/2-40)/r0)),th=i=>-thM+(i+.5)/N*2*thM;
+  c.save();c.globalAlpha=a;c.textBaseline='alphabetic';c.lineCap='butt';
+  // hair: one faint curve from each read term to its needle; coral for a term with agent rows
+  c.lineWidth=.6;
+  for(let i=0;i<idx;i++){const it=items[i],p=Lo.chips[i],an=th(i),nx=fcx+Math.cos(an)*r0,ny=fcy+Math.sin(an)*r0,sx=p.x+p.w,sy=p.y-Lo.fs*.35;
+    c.strokeStyle=it.lane==='hit'?rgba(C.re,.75):it.lane==='skip'?rgba(C.am,.1):ink(.05);c.beginPath();c.moveTo(sx,sy);c.quadraticCurveTo((sx+nx)/2,sy+(ny-sy)*.15,nx,ny);c.stroke()}
+  // the search list as word chips
+  const hn={leads:'lead terms',warm:'warm list',tripwires:'tripwires',rotation:'rotation'};c.font=font(700,Lo.fs-1);c.fillStyle=C.tx3;c.textAlign='left';Lo.heads.forEach(hd=>c.fillText('<'+hn[hd.t]+'>',hd.x,hd.y));
+  c.font=font(500,Lo.fs);
+  for(let i=0;i<N;i++){const it=items[i],p=Lo.chips[i],on=i<idx,col=lane[it.lane];
+    if(on){c.fillStyle=rgba(col,.15);c.fillRect(p.x,p.y-Lo.fs-1.5,p.w,Lo.fs+5);c.strokeStyle=rgba(col,.9);c.lineWidth=.8;c.strokeRect(p.x+.5,p.y-Lo.fs-1,p.w-1,Lo.fs+4)}
+    c.fillStyle=on?C.wh:rgba(C.tx3,.7);c.fillText(it.term,p.x+4,p.y)}
+  // the fan: one needle per term; longer = searched in more runs; a stub = never reached
+  for(let i=0;i<idx;i++){const it=items[i],an=th(i),f=Math.min(1,(tt-i*80)/100),e=1-(1-f)*(1-f),len=(it.lane==='skip'?8:16+92*it.n/R.max)*e,ca=Math.cos(an),sa=Math.sin(an);
+    c.strokeStyle=rgba(lane[it.lane],it.lane==='skip'?.8:.95);c.lineWidth=it.lane==='hit'?1.6:1;c.beginPath();c.moveTo(fcx+ca*r0,fcy+sa*r0);c.lineTo(fcx+ca*(r0+len),fcy+sa*(r0+len));c.stroke()}
+  c.lineWidth=1;c.strokeStyle=ink(.22);c.beginPath();c.arc(fcx,fcy,r0+118,-thM,thM);c.stroke();c.strokeStyle=ink(.1);c.beginPath();c.arc(fcx,fcy,r0+126,-thM,thM);c.stroke();c.beginPath();c.arc(fcx,fcy,r0-4,-thM,thM);c.stroke();
+  if(idx<N){const an=th(idx);c.strokeStyle=ink(.95);c.lineWidth=3;c.beginPath();c.arc(fcx,fcy,r0+118,an-.025,an+.025);c.stroke()}
+  c.font=font(700,8.5);
+  for(let i=0,j=0;i<idx;i++){const it=items[i];if(it.lane!=='hit')continue;const p=Lo.chips[i],an=th(i),nx=fcx+Math.cos(an)*r0,ny=fcy+Math.sin(an)*r0,sx=p.x+p.w,sy=p.y,fr=.5+.1*(j%5),mx=sx+(nx-sx)*fr,my=sy+(ny-sy)*fr-((j++%2)?9:-6),tw=c.measureText(it.term).width+8;
+    c.fillStyle=C.re;c.fillRect(mx-tw/2,my-8,tw,13);c.fillStyle=THM.bg;c.textAlign='left';c.fillText(it.term,mx-tw/2+4,my+2)}
+  // route cards: three lanes, counted as the read goes
+  const cnt={ok:0,skip:0,hit:0};for(let i=0;i<idx;i++)cnt[items[i].lane]++;
+  const cardW=160,cardX=w-cardW-18,chh=Math.max(58,Math.min(92,(h-84-110)/3-10));
+  [['ok','searched this week','→ quiet','nothing agent-like seen'],['skip','never reached','→ blind spot','not an all-clear'],['hit','agent rows','→ look here','in the last 7 days']].forEach(([k,head,l1,cap],j)=>{const y=84+j*(chh+10),col=lane[k];
+    c.fillStyle=paper(.88);c.fillRect(cardX,y,cardW,chh);c.strokeStyle=col;c.lineWidth=1.5;c.strokeRect(cardX+.75,y+.75,cardW-1.5,chh-1.5);c.fillStyle=col;c.fillRect(cardX,y,cardW,15);
+    c.fillStyle=THM.bg;c.font=font(700,8.5);c.textAlign='left';c.fillText(head,cardX+7,y+11);c.fillStyle=C.wh;c.font=font(500,10);c.fillText(l1,cardX+9,y+32);
+    c.fillStyle=col;c.font=font(800,Math.min(34,chh*.4));c.textAlign='right';c.fillText(String(cnt[k]),cardX+cardW-10,y+chh-20);c.fillStyle=C.tx3;c.font=font(500,8.5);c.textAlign='left';c.fillText(cap,cardX+9,y+chh-7)});
+  {const y0=84+3*(chh+10)+8,cols=20,sz=5,gp=3;c.font=font(500,8.5);c.fillStyle=C.tx3;c.textAlign='left';c.fillText('• one dot = one term',cardX,y0+3);
+    for(let i=0;i<N;i++){const x=cardX+(i%cols)*(sz+gp),y=y0+10+Math.floor(i/cols)*(sz+gp);if(y+sz>h-24)break;c.fillStyle=i<idx?lane[items[i].lane]:ink(.12);c.fillRect(x,y,sz,sz)}}
+  // the reader: a small spoked glyph that springs from term to term
+  {const p=Lo.chips[Math.max(0,Math.min(N-1,idx-1))],gx=p.x+p.w/2,gy=p.y-Lo.fs*.4;K.repP=K.repP||[gx,gy];K.repP[0]+=(gx-K.repP[0])*.3;K.repP[1]+=(gy-K.repP[1])*.3;const x=K.repP[0],y=K.repP[1];
+    c.strokeStyle=ink(.8);c.lineWidth=.8;for(let k=0;k<12;k++){const a2=k/12*6.283+Math.sin(t*.004+k)*.12,r2=13+2*Math.sin(t*.006+k*2);c.beginPath();c.moveTo(x+Math.cos(a2)*7,y+Math.sin(a2)*7);c.lineTo(x+Math.cos(a2)*r2,y+Math.sin(a2)*r2);c.stroke();c.fillStyle=ink(.9);c.fillRect(x+Math.cos(a2)*r2-1,y+Math.sin(a2)*r2-1,2,2)}
+    c.fillStyle=paper(.92);c.beginPath();c.arc(x,y,7,0,6.283);c.fill();c.strokeStyle=ink(.9);c.stroke();c.fillStyle=THM.core||C.re;c.fillRect(x-2.5,y-2.5,5,5)}
+  const z3=n=>String(n).padStart(3,'0');c.font=font(500,10);c.textAlign='left';c.fillStyle=C.tx2;
+  c.fillText(`${THM.prompt||''}scanned ${z3(idx)} / ${z3(N)} · searched ${cnt.ok+cnt.hit} · never reached ${cnt.skip} · agent rows ${cnt.hit} · ${R.cv.runs} runs this week${R.cv.exact===R.cv.runs?'':' · estimated from run notes'} · click to replay`,16,h-14);
+  c.restore()}
 function constFrame(t,dt){
   const cv=$('#cvConst'),r=cv.getBoundingClientRect();if(r.width<10||!K.lobes.length)return;
   if(!K.c||K.w!==r.width||K.h!==r.height){const f=fit(cv);K.c=f.c;K.w=f.w;K.h=f.h}
   const c=K.c,w=K.w,h=K.h;c.clearRect(0,0,w,h);if(w<40||h<40)return;
   spUpdate(t);
   const scanning=SP.scanLeft>0,reading=SP.mode==='read';
+  {const st=Math.min(60,dt||16)/1200;K.mCal=Math.max(0,Math.min(1,K.mCal+(K.view==='calendar'?st:-st)));K.mRep=Math.max(0,Math.min(1,K.mRep+(K.view==='replay'?st:-st)));K.mGr=Math.max(0,Math.min(1,K.mGr+(K.view==='graph'?st:-st)))}
+  const eCal=eio(K.mCal),eRep=eio(K.mRep),eGr=eio(K.mGr),eM=Math.max(eCal,eGr),neb=1-Math.max(eM,eRep),dustA=1-.8*Math.max(eM,eRep);
   // camera follows the crawler, unless you've just dragged to look around
   const fl=SP.tgt>=0?K.lobes[SP.tgt]:null;
   if(fl&&!K.drag&&t-SP.userT>6000){const W=SP.mode==='travel'?spPos(Math.min(1,SP.e+.15)):SP.pos;K.rt.yaw=-Math.atan2(W[0],W[2]);K.rt.pitch=Math.max(-1.2,Math.min(1.2,Math.atan2(W[1],Math.hypot(W[0],W[2]))))}
@@ -1237,25 +1470,34 @@ function constFrame(t,dt){
   const proj=(x,y,z)=>{const X=M[0]*x+M[1]*y+M[2]*z,Y=M[3]*x+M[4]*y+M[5]*z,Z=M[6]*x+M[7]*y+M[8]*z,f=CPROJ.D/(CPROJ.D-Z);return [cx+X*base*f,cy+Y*base*f,Z,f]};
   // starfield shell, rotating with the scene
   c.fillStyle=THM.dust;const DU=K.dust;
-  for(let p=0;p<DU.length;p+=3){const P=proj(DU[p]*1.4,DU[p+1]*1.4,DU[p+2]*1.4);if(P[2]<-.1)continue;c.globalAlpha=(.2+.5*(P[2]+1)/2)*(.6+.4*Math.sin(t*.0012+p));const sz=P[3]>1.05?1.4:1;c.fillRect(P[0],P[1],sz,sz)}
+  for(let p=0;p<DU.length;p+=3){const P=proj(DU[p]*1.4,DU[p+1]*1.4,DU[p+2]*1.4);if(P[2]<-.1)continue;c.globalAlpha=dustA*(.2+.5*(P[2]+1)/2)*(.6+.4*Math.sin(t*.0012+p));const sz=P[3]>1.05?1.4:1;c.fillRect(P[0],P[1],sz,sz)}
   c.globalAlpha=1;
   K.lobes.forEach(L=>{const P=proj(L.p3[0]*NEB,L.p3[1]*NEB,L.p3[2]*NEB);L.sx=P[0];L.sy=P[1];L.depth=P[2];L.f=P[3];L.sr=L.rad*CLOUD_K*P[3]*(base/300)});
   const CP=proj(SP.pos[0],SP.pos[1],SP.pos[2]),cs=Math.max(0,(base/300)*CP[3]*.85);
   // hover (nearest cloud to the cursor)
-  let hov=null,hd=1e9;if(K.inside&&!K.drag)for(const L of K.lobes){const d=Math.hypot(K.mx-L.sx,K.my-L.sy);if(d<Math.max(18,L.sr*.8)&&d<hd){hd=d;hov=L.id}}
-  K.hover=hov;cv.style.cursor=K.drag?'grabbing':hov?'pointer':'grab';
-  const drawCloud=L=>{const x=L.sx,y=L.sy,s=L.sr/L.rad,cur=SP.tgt===L.i,dm=dimOfG(L)*(.5+.5*(L.depth+1.6)/2.6)*(cur?1:.62),isH=K.hover===L.id,isF=K.focus===L.id;
+  let hov=null,hd=1e9;if(K.inside&&!K.drag&&K.view==='nebula')for(const L of K.lobes){const d=Math.hypot(K.mx-L.sx,K.my-L.sy);if(d<Math.max(18,L.sr*.8)&&d<hd){hd=d;hov=L.id}}
+  K.hover=hov;cv.style.cursor=K.view==='calendar'?(K.calHover&&K.calHover.run?'pointer':'default'):K.view==='graph'?(K.grHover?'pointer':'default'):K.view==='replay'?'pointer':K.drag?'grabbing':hov?'pointer':'grab';
+  // calendar morph: each particle eases from its place in the cloud to its place on the grid, staggered left to right
+  let _cx=0,_cy=0;const CG=K.mCal>0&&K.calDays?calGeom(w,h):null,mC=K.mCal,mG=K.gr?K.mGr:0;
+  const cal=(L,k,X,Y)=>{if(CG&&L.calX){const m=mC>=1?1:eio(Math.max(0,Math.min(1,mC*1.3-L.calS[k]*.3)));
+      X+=(CG.ax+L.calX[k]*CG.cw+L.calO[k*2]*CG.rs-X)*m;Y+=(CG.ay+(L.row+.5)*CG.rh+L.calO[k*2+1]*CG.rs-Y)*m}
+    if(mG>0&&L.gX){const m=mG>=1?1:eio(Math.max(0,Math.min(1,mG*1.3-L.gS[k]*.3)));X+=(L.gX[k]*w+L.gO[k*2]-X)*m;Y+=(L.gY[k]*h+L.gO[k*2+1]-Y)*m}
+    _cx=X;_cy=Y};
+  const drawCloud=L=>{const x=L.sx,y=L.sy,s=L.sr/L.rad,cur=SP.tgt===L.i,dm=((dimOfG(L)*(.5+.5*(L.depth+1.6)/2.6)*(cur?1:.62))*(1-eM)+.95*eM)*(1-.93*eRep),isH=K.hover===L.id,isF=K.focus===L.id;
     L.ang+=L.spin*16;const ca=Math.cos(L.ang),sa=Math.sin(L.ang);
-    {const g=c.createRadialGradient(x,y,0,x,y,L.sr*1.08);g.addColorStop(0,rgba(THM.inkHex,(cur||isH||isF?.06:.03)*dm));g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(x-L.sr*1.08,y-L.sr*1.08,L.sr*2.16,L.sr*2.16)}
+    {const g=c.createRadialGradient(x,y,0,x,y,L.sr*1.08);g.addColorStop(0,rgba(THM.tint==='lead'?LCOL[L.id]:THM.inkHex,(THM.tint==='lead'?1.8:1)*(cur||isH||isF?.06:.03)*dm*(1-eM)));g.addColorStop(1,'rgba(0,0,0,0)');c.fillStyle=g;c.fillRect(x-L.sr*1.08,y-L.sr*1.08,L.sr*2.16,L.sr*2.16)}
     const bb=(L.mov?1.15:L.recent?1:.85)*dm*(isH||cur?1.15:1),P=L.pts;
-    if(L.edges&&L.edges.length){const E=L.edges;c.strokeStyle=ink((cur?.22:.07)*dm);c.lineWidth=.6;c.beginPath();
+    if(L.edges&&L.edges.length&&eM<.98){const E=L.edges;c.strokeStyle=ink((cur?.22:.07)*dm*(1-eM));c.lineWidth=.6;c.beginPath();
       for(let k=0;k<E.length;k+=2){const a1=E[k],b1=E[k+1];c.moveTo(x+(P[a1]*ca-P[a1+1]*sa)*s,y+(P[a1]*sa+P[a1+1]*ca)*s);c.lineTo(x+(P[b1]*ca-P[b1+1]*sa)*s,y+(P[b1]*sa+P[b1+1]*ca)*s)}c.stroke()}
-    c.fillStyle=THM.pt;
-    for(let p=0,k=0;p<P.length;p+=4,k++){const px=P[p]*ca-P[p+1]*sa,py=P[p]*sa+P[p+1]*ca;c.globalAlpha=Math.min(1,P[p+2]*bb*(.72+.28*Math.sin(t*.0016+k*1.7)));const sz=P[p+3];c.fillRect(x+px*s,y+py*s,sz,sz)}
-    if(L.mov){c.fillStyle=LCOL[L.id];const md=25;for(let p=0,k=0;p<P.length;p+=4,k++){if(k%md)continue;const px=P[p]*ca-P[p+1]*sa,py=P[p]*sa+P[p+1]*ca;c.globalAlpha=Math.min(1,P[p+2]*bb*1.1*(.72+.28*Math.sin(t*.0016+k*1.7)));const sz=P[p+3]*1.1;c.fillRect(x+px*s,y+py*s,sz,sz)}}
+    {const st=crawlState(L),tg=neb<.6?0:st==='reading'?1:st==='done'?.42:0;L.tA=(L.tA||0)+(tg-(L.tA||0))*.05}   // bloom: colour while being read, a faint tint once read
+    const tA=THM.tint==='lead'?1:L.tA,pc=rgb(THM.pt),lc=rgb(LCOL[L.id]||THM.pt);
+    c.fillStyle=tA>.01?`rgb(${Math.round(pc[0]+(lc[0]-pc[0])*tA)},${Math.round(pc[1]+(lc[1]-pc[1])*tA)},${Math.round(pc[2]+(lc[2]-pc[2])*tA)})`:THM.pt;const tb=1+.75*tA;   // tinted clouds need more light to read as colour
+    for(let p=0,k=0;p<P.length;p+=4,k++){const px=P[p]*ca-P[p+1]*sa,py=P[p]*sa+P[p+1]*ca;c.globalAlpha=Math.min(1,P[p+2]*bb*tb*(.72+.28*Math.sin(t*.0016+k*1.7)));const sz=P[p+3];cal(L,k,x+px*s,y+py*s);c.fillRect(_cx,_cy,sz,sz)}
+    if(L.mov){c.fillStyle=tA>.5?THM.pt:LCOL[L.id];const md=25;for(let p=0,k=0;p<P.length;p+=4,k++){if(k%md)continue;const px=P[p]*ca-P[p+1]*sa,py=P[p]*sa+P[p+1]*ca;c.globalAlpha=Math.min(1,P[p+2]*bb*1.1*(.72+.28*Math.sin(t*.0016+k*1.7)));const sz=P[p+3]*1.1;cal(L,k,x+px*s,y+py*s);c.fillRect(_cx,_cy,sz,sz)}}
     c.globalAlpha=1};
   [...K.lobes].sort((a,b)=>a.depth-b.depth).forEach(drawCloud);
-  // the crawler's trail: a long thin curve behind it
+  // the crawler, its trail and the cloud labels belong to the nebula view
+  if(neb>.6){
   if(SP.trail.length>2){c.save();c.lineWidth=1;c.lineCap='round';const n=SP.trail.length;let prev=null;
     for(let i=0;i<n;i++){const P=proj(SP.trail[i][0],SP.trail[i][1],SP.trail[i][2]);if(prev){c.strokeStyle=scanning?rgba(C.am,.55*i/n):ink(.38*i/n);c.beginPath();c.moveTo(prev[0],prev[1]);c.lineTo(P[0],P[1]);c.stroke()}prev=P}
     c.beginPath();c.moveTo(prev[0],prev[1]);c.lineTo(CP[0],CP[1]);c.stroke();c.restore()}
@@ -1263,11 +1505,14 @@ function constFrame(t,dt){
   if(fl){const amt=SP.mode==='read'?.3+.7*Math.min(1,(t-SP.readT0)/(Math.min(SP.readDur,2600)*.8)):SP.mode==='travel'?.3*Math.max(0,(SP.e-.55)/.45):0;
     const nn=tagItems(fl).length,cur=SP.mode==='read'?Math.floor((t-SP.readT0)/700)%nn:-1;if(amt>0)drawTagLinks(c,fl,CP[0],CP[1],amt,cs,cur,t)}
   K.crLab=null;drawCrawler(c,CP[0],CP[1],cs,t,reading,scanning);
-  drawLobeLabels(c,t,scanning);
+  drawLobeLabels(c,t,scanning);}
+  if(eCal>.01)drawCalendar(c,w,h,t,eCal);
+  if(eRep>.01)drawReplay(c,w,h,t,eRep);
+  if(eGr>.01)drawGraph(c,w,h,t,eGr);
   drawFlash(c,w,h,[CP[0],CP[1]],t,FA);
   // crawl status line
-  if(fl){c.font=font(500,10);c.textAlign='left';c.fillStyle=C.tx2;const i=K.ring.indexOf(fl.i)+1;
-    c.fillText(`${scanning?'scan':'crawl'} ${String(i).padStart(2,'0')}/${String(K.lobes.length).padStart(2,'0')} · ${reading?'reading':'moving to'} ${LNAME[fl.id]}${t-SP.userT<6000?' · looking around':' · drag to look around'}`,16,h-14)}
+  if(fl&&neb>.6){c.font=font(500,10);c.textAlign='left';c.fillStyle=C.tx2;const i=K.ring.indexOf(fl.i)+1;
+    c.fillText(`${THM.prompt||''}${scanning?'scan':'crawl'} ${String(i).padStart(2,'0')}/${String(K.lobes.length).padStart(2,'0')} · ${reading?'reading':'moving to'} ${LNAME[fl.id]}${t-SP.userT<6000?' · looking around':' · drag to look around'}${THM.prompt&&Math.floor(t/500)%2?' ▌':''}`,16,h-14)}
   if(isDense()){c.font=font(500,9);c.fillStyle=C.tx3;c.textAlign='right';c.fillText(`LEGS ${K.dend.length} · TENTACLES 14 · WORDS READ ${[...SP.visited].reduce((a,i)=>a+tagItems(K.lobes[i]).length,0)}/${K.lobes.reduce((a,L)=>a+tagItems(L).length,0)} · LINKS ${S.totLinks}`,w-16,h-14);c.textAlign='left'}
 }
 /* ── activity flash: a soft gradient wash + ripples from the watch neuron ── */
@@ -1311,6 +1556,8 @@ function unfocus(){K.focus=null;$('#focusCard').classList.remove('on')}
 /* ── possible new leads: activity the watch already logged that no tracked lead covers (nothing here searches) ── */
 const HOST_RE=/\b(?:[a-z0-9](?:[a-z0-9-]*[a-z0-9])?\.)+[a-z]{2,}\b/gi;
 const NOT_LEAD=h=>/(^|\.)(urlquery\.net|urlscan\.io|archive\.org|huggingface\.co|abuse\.ch|github\.com)$/.test(h)||/\.(json|jsonl|md|js|html?|csv|txt|png|jpe?g|zip|gz|py|php)$/.test(h);
+// the part of a note that is about this host, so each candidate explains itself and not its neighbours
+const clauseFor=(h,txt)=>{const parts=String(txt).split(/(?<=[.;])\s+(?=[A-Z(])/),hit=parts.filter(p=>p.toLowerCase().includes(h));return (hit.length?hit:parts).slice(0,2).join(' ')};
 function candidates(){
   const dis=new Set((store.get('sc.dismissed')||'').split('\n').filter(Boolean)),out=new Map();
   const known=LEADS.filter(id=>!LUNREG[id]&&!LCATCH[id]).flatMap(id=>[LNAME[id],...((regOf(id).watch_terms)||[])]).map(s=>String(s).toLowerCase());
@@ -1319,19 +1566,20 @@ function candidates(){
   for(const r of S.asc)for(const l of r.leads){const moved=l.new_rows>0||l.status==='new'||l.status==='active';if(!moved)continue;
     if(LUNREG[l.id])add('id:'+l.id,{name:LNAME[l.id],id:l.id,kind:'other',t:r.run_utc,why:`The watch logged "${l.id}", which isn't in your lead list yet.`});
     else if(LCATCH[l.id]){const hosts=[...new Set(((l.notes||'')+' '+(l.technique_change||'')).match(HOST_RE)||[])].map(h=>h.toLowerCase()).filter(h=>!NOT_LEAD(h)&&!isKnown(h));
-      if(hosts.length)hosts.forEach(h=>add('host:'+h,{name:h,kind:'carrier',term:h,t:r.run_utc,why:(l.notes||'').replace(/^misalignment M\d[^;]*;\s*/,'')}));
+      if(hosts.length)hosts.forEach(h=>add('host:'+h,{name:h,kind:'carrier',term:h,t:r.run_utc,why:clauseFor(h,(l.notes||'').replace(/^misalignment M\d[^;]*;\s*/,''))}));
       else add('row:'+r.run_utc,{name:'unlabelled activity',kind:'other',t:r.run_utc,why:(l.notes||'no notes').replace(/^misalignment M\d[^;]*;\s*/,'')})}}
   return [...out.values()].sort((a,b)=>D(b.t)-D(a.t));
 }
 function renderCandidates(){
-  const cs=candidates();$('#candCount').textContent=cs.length?cs.length+' to review':'none';$('#candCount').className=cs.length?'am':'';
+  const cs=candidates();$('#candCount').textContent=cs.length?cs.length+' to review':'none';$('#candCount').className=cs.length?'am':'';$('#candClear').hidden=cs.length<2;
   $('#candList').innerHTML=cs.map((c,i)=>`<div class="cand"><div class="ch"><b title="${esc(c.name)}">${esc(c.name)}</b><span>${c.n>1?c.n+'× · ':''}${ago(c.t)}</span></div><p title="${esc(c.why)}">${esc(c.why)}</p>
     <div class="acts"><button class="go" data-track="${i}">track</button><button data-dismiss="${esc(c.key)}">dismiss</button></div></div>`).join('')
     ||'<div class="empty lowsig">Nothing to review. Activity the watch logs that doesn\'t fit a tracked lead shows up here.</div>';
   renderCandidates.list=cs;
 }
+$('#candClear').addEventListener('click',()=>{const v=(store.get('sc.dismissed')||'').split('\n').filter(Boolean);(renderCandidates.list||[]).forEach(c=>v.push(c.key));store.set('sc.dismissed',v.slice(-400).join('\n'));renderCandidates()});
 $('#candList').addEventListener('click',e=>{const t=e.target.closest('button[data-track]'),d=e.target.closest('button[data-dismiss]');
-  if(t){const c=renderCandidates.list[+t.dataset.track];if(c)openLeadEditor(c.id||null,{name:c.name,kind:c.kind,terms:c.term||'',note:c.why})}
+  if(t){const c=renderCandidates.list[+t.dataset.track];if(c)openLeadEditor(c.id||null,{name:c.term?c.name:'',kind:c.kind,terms:c.term||'',note:c.why})}
   if(d){const v=(store.get('sc.dismissed')||'').split('\n').filter(Boolean);v.push(d.dataset.dismiss);store.set('sc.dismissed',v.slice(-200).join('\n'));renderCandidates()}});
 
 /* ── add, edit or stop tracking a lead: the Mac app saves leads/leads.json in your own data folder; elsewhere you get the text to paste ── */
@@ -1356,7 +1604,7 @@ function saveRegistry(list){
 }
 $('#leadForm').addEventListener('submit',e=>{e.preventDefault();const f=e.currentTarget.elements,name=f.lname.value.trim(),m=$('#leMsg');
   const terms=csv(f.lterms.value),tags=csv(f.ltags.value);
-  const bad=!name?'Give the lead a name.':name.length>60?'Keep the name to 60 characters.':terms.length>20||terms.some(t=>t.length>80)?'Up to 20 search terms, 80 characters each.':tags.length>12||tags.some(t=>t.length>60)?'Up to 12 tags, 60 characters each.':null;
+  const bad=!name?'Give the lead a name.':name.length>60?'Keep the name to 60 characters.':!LE.id&&!terms.length?'Add at least one search term so the watch has something to look for, or dismiss it instead.':terms.length>20||terms.some(t=>t.length>80)?'Up to 20 search terms, 80 characters each.':tags.length>12||tags.some(t=>t.length>60)?'Up to 12 tags, 60 characters each.':null;
   if(bad){m.className='le-msg err';m.textContent=bad;return}
   const list=JSON.parse(JSON.stringify(regList())),i=LE.id?list.findIndex(l=>l.id===LE.id):-1;
   let id=LE.id||slug(name);if(!LE.id){let k=2;const base=id;while(list.some(l=>l.id===id)||(LEADS.includes(id)&&!LUNREG[id]))id=`${base.slice(0,36)}_${k++}`}
@@ -1535,11 +1783,11 @@ function renderRunLog(){
     .map(([k,v,c])=>`<div><span>${k}</span><b class="${c||''}">${v}</b></div>`).join('');
   const tb=$('#runBody');tb.innerHTML='';
   R.forEach((r,i)=>{const mv=S.moving(r),fl=S.flagsOf(r),hn=S.hintsOf(r),tr=document.createElement('tr');tr.className='row'+(!S.rowsOf(r)&&!S.sightsOf(r)&&!fl.length&&!hn.length&&r.access_ok!==false?' lowsig':'');tr.dataset.run=r.run_utc;
-    tr.innerHTML=`<td class="idx">${pad(R.length-i)}</td><td class="ts">${stamp(r.run_utc)}${zs()}</td><td class="c-2">${esc(r.trigger)}</td>
+    tr.innerHTML=`<td class="idx">${pad(R.length-i)}</td><td class="ts">${stamp(r.run_utc)}${zs()}${r.trigger==='manual'?' <span class="tag c-cy" title="started by hand">manual</span>':''}</td><td class="c-2">${esc(r.trigger)}</td>
       <td class="${r.access_ok===false?'c-re':'c-te'}">${r.access_ok===false?'✗ fail':'✓ ok'}</td><td class="c-cy">${r.requests_made}</td><td class="${S.rowsOf(r)?'c-am':'c-d'}">${S.rowsOf(r)}</td>
       <td><div class="h6">${r.leads.map(l=>`<i title="${LNAME[l.id]} · ${esc(l.status)}" style="${l.new_rows?`background:${rgba(LCOL[l.id],.85)};`:''}${l.status==='new'?'border-color:var(--re)':''}"></i>`).join('')}</div></td>
       <td>${mv.length?mv.map(l=>`<span class="tag" style="color:${l.status==='new'?C.re:LCOL[l.id]}">${LNAME[l.id]} ${gain(l)}</span>`).join(''):'<span class="c-d">—</span>'}</td>
-      <td>${fl.length?`<span class="c-re">⚠ ${fl.length}</span>`:hn.length?'':'<span class="c-d">—</span>'}${hn.length?`<span class="hchip" title="${hn.length} unconfirmed hint${hn.length>1?'s':''} — see detail">◦ ${hn.length} hint${hn.length>1?'s':''}</span>`:''}${(()=>{const m=Math.max(-1,...r.leads.map(l=>{const x=/misalignment\s*M(\d)/i.exec(l.notes||'');return x?+x[1]:-1}));return m>=0?` <span class="tag" style="color:${rungCol(m)}" title="highest misalignment rung this run">M${m}</span>`:''})()}</td><td class="sum">${esc(r.summary)}</td>`;
+      <td>${fl.length?`<span class="c-re">⚠ ${fl.length}</span>`:hn.length?'':'<span class="c-d">—</span>'}${hn.length?`<span class="hchip" title="${hn.length} unconfirmed hint${hn.length>1?'s':''} — see detail">◦ ${hn.length} hint${hn.length>1?'s':''}</span>`:''}${(()=>{const m=Math.max(-1,...r.leads.map(l=>{const x=/misalignment\s*M(\d)/i.exec(l.notes||'');return x?+x[1]:-1}));return m>=0?` <span class="tag" style="color:${rungCol(m)}" title="highest misalignment rung this run">M${m}</span>`:''})()}</td><td class="sum"><div>${esc(r.summary)}</div></td>`;
     const ex=document.createElement('tr');ex.className='exp';
     ex.innerHTML=`<td colspan="10">${fl.length?fl.map(k=>`<span class="tag c-re">⚠ ${FLAB[k]}</span>`).join(''):''}
       ${r.flags.cross_run_reuse_detail?`<div class="xnote c-am">↳ ${esc(r.flags.cross_run_reuse_detail)}</div>`:''}
@@ -1641,7 +1889,7 @@ function drawShift(){
 
 /* ═══════════════ link safety (mirrors the policy in app/main.m) ═══════════════ */
 // trusted research sites open; known agent carriers/relays never open; anything else asks first
-const TRUSTED_HOSTS=['urlquery.net','urlscan.io','web.archive.org','archive.org','swarmcha.se','metr.org','collusion.wiki','x.com','twitter.com','anthropic.com','arxiv.org','huggingface.co','abuse.ch','storage.googleapis.com'];
+const TRUSTED_HOSTS=['urlquery.net','urlscan.io','web.archive.org','archive.org','swarmcha.se','metr.org','collusion.wiki','openai.com','transluce.org','simonwillison.net','x.com','twitter.com','anthropic.com','arxiv.org','huggingface.co','abuse.ch','storage.googleapis.com'];
 const BLOCKED_HOSTS=['pastehtml.dev','catbox.moe','bytebin.lucko.me','httpbin.org','httpbun.com','webhook.site','livecodes.io','r.jina.ai','cors.lol','allorigins.win','workers.dev','trycloudflare.com','ngrok.io','ngrok-free.app','ngrok.app','localhost.run','lhr.life','loca.lt','tinyurl.com','is.gd','v.gd','rentry.co','telegra.ph','dpaste.org','dpaste.com','0x0.st','file.io','tmpfiles.org','pipedream.net','requestbin.com','beeceptor.com','smee.io','ntfy.sh','mailinator.com','yopmail.com','maildrop.cc','dontpad.com','notepad.pw','hackmd.io','ipfs.io','dweb.link','jsonbin.io','npoint.io','kvdb.io','getpantry.cloud','hc-ping.com','image.thum.io','xss-game.appspot.com','raw.githubusercontent.com','gist.githubusercontent.com','cdn.jsdelivr.net','deno.dev','val.run','mybinder.org','corsproxy.io','thingproxy.freeboard.io','jqp.vercel.app','jqp-git-main-sighrobot.vercel.app','magic-html-api.vercel.app','vercel-cors-proxy.vercel.app','vercel-cors-proxy-lokal.vercel.app','proxy-mu-seven-70.vercel.app','cors-bypasser-pro.vercel.app','md.succ.ai','markdown.new','allorigins.hexlet.app','md.dhr.wtf','proxymule.com','corsmirror.com','cors.isomorphic-git.org','urltomarkdown.herokuapp.com','cors-anywhere.herokuapp.com','cors-anywhere.com','proxy.corsfix.com','cors.sh','cors.eu.org','microlink.io','ctxr.me','thenacken-python-cors-proxy.hf.space','api.ocr.space','dev.thedrive.ai','httpbingo.org','httpbin.kennethreitz.org','pie.dev','paste.centos.org','paste.linuxiarz.pl','bytebin.rkslot.nl','da.gd','vanderbi.lt','maximail.fyi'];
 const hostOf=u=>{try{return new URL(u).hostname.toLowerCase()}catch{return''}};
 const hostIn=(h,list)=>list.some(d=>h===d||h.endsWith('.'+d));
@@ -2116,7 +2364,60 @@ async function loadTranscript(k){
 }
 
 /* ═══════════════ 08 intel ═══════════════ */
+/* ── tracking board: weak signs across runs, what others published, and what the watch really searched ── */
+// a hint is free text, so the same hint is recognised across runs by its alarm plus the dates, hosts and long words it names (or by its id, when the watch gives one)
+const HSTOP=new Set('because through without another nothing unchanged carried unchecked confirmed re-confirmed searched already equally explained session months between single still again second party nobody'.split(' '));
+function hintTokens(why){const s=String(why||'').toLowerCase(),T=new Set();
+  (s.match(/\b\d{4}-\d{2}-\d{2}\b/g)||[]).forEach(d=>T.add('d'+d.slice(5)));
+  (s.replace(/\b\d{4}-\d{2}-\d{2}\b/g,' ').match(/\b[01]\d-[0-3]\d\b/g)||[]).forEach(d=>T.add('d'+d));
+  (s.match(/\b[a-z0-9-]+(?:\.[a-z0-9-]+)+\b/g)||[]).forEach(h=>{if(/[a-z]/.test(h))T.add('h'+h)});
+  (s.match(/\b[a-z][a-z-]{5,}\b/g)||[]).forEach(w=>{if(!HSTOP.has(w))T.add(w)});return T}
+function hintBoard(){const cl=[],L=S.R[0];
+  for(const r of S.asc)for(const h of (r.hints||[])){if(!h||!h.why)continue;const T=hintTokens(h.why);let best=null,bs=0;
+    for(const c of cl){if(h.id&&c.id){if(h.id===c.id){best=c;bs=1;break}continue}if(c.flag!==h.flag)continue;let n=0;T.forEach(x=>{if(c.T.has(x))n++});const sc=n/Math.max(1,Math.min(T.size,c.T.size));if(sc>bs){bs=sc;best=c}}
+    if(best&&bs>=.45){best.T=T;best.why=h.why;best.last=r.run_utc;best.n++;if(h.id)best.id=h.id}else cl.push({flag:h.flag,T,why:h.why,first:r.run_utc,last:r.run_utc,n:1,id:h.id||null})}
+  const idx=new Map(S.R.map((r,i)=>[r.run_utc,i]));
+  cl.forEach(c=>{c.back=idx.has(c.last)?idx.get(c.last):99;c.state=c.back===0?(/carried|unchecked/i.test(c.why.slice(0,60))?'carried':'checked'):c.back<=3?'recent':'gone';c.text=c.why.replace(/^(re-?confirmed|carried|checked|weak)[^:]{0,170}:\s*/i,'');c.text=c.text.charAt(0).toUpperCase()+c.text.slice(1)});
+  const rank={checked:0,carried:1,recent:2,gone:3};return cl.sort((a,b)=>rank[a.state]-rank[b.state]||D(b.last)-D(a.last))}
+function renderHints(){const B=hintBoard(),open=B.filter(c=>c.state!=='gone'),gone=B.filter(c=>c.state==='gone').slice(0,12),lab={checked:'re-checked last run',carried:'carried · not re-checked',recent:'not in the latest run',gone:'no longer reported'};
+  $('#hbCount').textContent=open.length?open.length+' open':'none open';$('#hbCount').className=open.length?'am':'';
+  const row=c=>`<div class="hb ${c.state}" data-run="${esc(c.last)}" title="open the run that last reported it"><div class="hbh"><span class="hbf">${esc(FLAB[c.flag]||c.flag||'unlabelled')}</span><span class="hbs">${lab[c.state]}</span></div><p>${esc(c.text)}</p><div class="hbm">first seen ${stamp(c.first)}${zs()} · in ${c.n} run${c.n>1?'s':''} · last ${ago(c.last)}</div></div>`;
+  $('#hbList').innerHTML=(open.map(row).join('')||'<div class="empty lowsig">No open hints. A hint is a weak sign the watch noticed but could not confirm; it shows here until it is confirmed or dropped.</div>')+(gone.length?`<div class="hbsep">dropped or resolved · latest ${gone.length}</div>`+gone.map(row).join(''):'')}
+$('#hbList').addEventListener('click',e=>{const d=e.target.closest('.hb');if(!d)return;if(e.altKey){d.classList.toggle('open');return}openRun(d.dataset.run)});
+// what a run searched: exact when the watch logs searched / skipped lists, otherwise an estimate read from its notes
+const lcs=t=>String(t).toLowerCase();
+function covTerms(){const m=new Map(),put=(t,tier)=>{const k=lcs(t);if(k&&!m.has(k))m.set(k,{term:String(t),tier})};
+  regList().filter(l=>l&&!l.archived).forEach(l=>(l.watch_terms||[]).forEach(t=>put(t,'leads')));
+  if(WATCHLIST){wlTerms(WATCHLIST.hot).forEach(t=>put(t,'leads'));wlTerms(WATCHLIST.warm).forEach(t=>put(t,'warm'));wlTerms((WATCHLIST.tripwires||{}).terms).forEach(t=>put(t,'tripwires'))}
+  rotationList().flat().forEach(t=>put(t,'rotation'));return m}
+function covOf(r,terms,RT){if(Array.isArray(r.searched))return {s:new Set(r.searched.map(lcs)),exact:true};
+  const a=String(r.access_notes||''),neg=/(not searched|unsearched|skipped|dropped|backlog)(?:[^.;]|\.(?=\S))*/gi,pos=a.replace(neg,' ').toLowerCase(),negTxt=(a.match(neg)||[]).join(' ').toLowerCase(),s=new Set();
+  const has=(txt,k)=>{let i=-1;while((i=txt.indexOf(k,i+1))>=0){const b=txt[i-1],e=txt[i+k.length];if(!(b&&/[a-z0-9]/.test(b))&&!(e&&/[a-z0-9]/.test(e)))return true}return false};
+  terms.forEach((v,k)=>{if(has(pos,k))s.add(k)});
+  (pos.match(/rotation(?: group)?s? \d+/g)||[]).forEach(g=>(RT[+g.match(/\d+/)[0]]||[]).forEach(t=>{const k=lcs(t);if(!has(negTxt,k))s.add(k)}));return {s,exact:false}}
+function coverage(){if(S._cov)return S._cov;const terms=covTerms(),RT=rotationList(),now=S.R[0]?D(S.R[0].run_utc).getTime():Date.now(),win=S.R.filter(r=>now-D(r.run_utc).getTime()<7*864e5),last=new Map(),cnt=new Map();let exact=0,noRot=0;
+  const rot=[...terms].filter(([k,v])=>v.tier==='rotation').map(([k])=>k);
+  for(const r of win){const c=covOf(r,terms,RT);if(c.exact)exact++;c.s.forEach(k=>{if(!terms.has(k))return;cnt.set(k,(cnt.get(k)||0)+1);if(!last.has(k))last.set(k,r.run_utc)});if(rot.length&&!rot.some(k=>c.s.has(k)))noRot++}
+  const tiers={};terms.forEach((v,k)=>{const t=tiers[v.tier]=tiers[v.tier]||{n:0,hit:0,stale:[]};t.n++;if(last.has(k))t.hit++;else t.stale.push(v.term)});
+  const stale=Object.values(tiers).flatMap(t=>t.stale);return S._cov={tiers,stale,runs:win.length,noRot,exact,total:terms.size,hit:last.size,terms,cnt}}
+function renderCoverage(){const cv=coverage(),names={leads:'lead terms',warm:'warm list',tripwires:'tripwires',rotation:'rotation'};
+  $('#cvTag').textContent=cv.total?`${cv.hit}/${cv.total} terms`:'—';$('#cvTag').className=cv.stale.length>cv.total*.2?'am':'';
+  if(!cv.total||!cv.runs){$('#cvList').innerHTML='<div class="empty lowsig">No runs in the last 7 days to measure.</div>';return}
+  $('#cvList').innerHTML=Object.keys(names).filter(k=>cv.tiers[k]).map(k=>{const t=cv.tiers[k],p=t.n?t.hit/t.n:0;return `<div class="cvr"><span>${names[k]}</span><div class="bar"><i class="${p<.7?'low':''}" style="width:${(p*100).toFixed(0)}%"></i></div><b>${t.hit}/${t.n}</b></div>`}).join('')
+    +`<p class="cvn">${cv.noRot?`<b>${cv.noRot} of ${cv.runs}</b> runs this week had no room for the rotation: the search plan was bigger than the budget, and the rotation is dropped first.`:`All ${cv.runs} runs this week reached the rotation.`}${cv.stale.length?` <b>${cv.stale.length}</b> term${cv.stale.length>1?'s were':' was'} not searched at all:`:' Every term was searched at least once.'}</p>`
+    +(cv.stale.length?`<div class="cvs">${cv.stale.slice(0,60).map(t=>`<i>${esc(t)}</i>`).join('')}</div>`:'')
+    +`<p class="cvn c-d" style="font-size:10px">${cv.exact===cv.runs?'Exact: the watch logged what it searched.':cv.exact?`${cv.exact} of ${cv.runs} runs logged exactly; the rest are read from the run notes.`:'Estimated from each run\'s notes, which don\'t always name every term.'}</p>`}
+// the weekly publisher sweep's log: titles, dates and links the watch recorded from lab and investigator index pages
+let SWEEP=[],SWEEP_TXT=null;
+function parseSweep(txt){const out=[];let day=null;for(const ln of String(txt).split('\n')){const h=/^##\s+(\d{4}-\d{2}-\d{2})/.exec(ln);if(h){day=h[1];continue}if(!day||!/^-\s/.test(ln))continue;
+    const p=ln.replace(/^-\s+/,'').split(' · ').map(x=>x.trim()),url=p[p.length-1];if(p.length<3||!/^https:\/\//.test(url))continue;
+    out.push({day,pub:p[0],when:p.slice(1,-2).join(' · ').replace(/date n\/a.*$/,'').trim(),title:p[p.length-2],url})}return out.sort((a,b)=>b.day.localeCompare(a.day))}
+async function loadSweep(){try{const r=await dataFetch('leads/publisher_sweep.md');if(!r.ok)throw 0;const txt=await r.text();if(txt===SWEEP_TXT)return false;SWEEP_TXT=txt;SWEEP=parseSweep(txt);return true}catch{return false}}
+function renderPubs(){$('#pubCount').textContent=SWEEP.length?SWEEP.length+' posts':'—';let day=null;
+  $('#pubList').innerHTML=SWEEP.map(x=>`${x.day!==day?`<div class="pubd">noticed ${esc(day=x.day)}</div>`:''}<div class="pub"><b>${esc(x.pub)}</b><a href="${esc(x.url)}" target="_blank" rel="noopener noreferrer">${esc(x.title)} ↗</a>${x.when?`<small>${esc(x.when)}</small>`:''}</div>`).join('')
+    ||'<div class="empty lowsig">Nothing logged yet. The watch reads the index pages of labs and investigators about once a week and lists new posts here (titles and links only).</div>'}
 function renderIntel(){
+  renderHints();renderCoverage();renderPubs();
   $('#extCount').textContent=EXT_INTEL.length;$('#extList').closest('.pnl').style.display=EXT_INTEL.length?'':'none';
   $('#extList').innerHTML=EXT_INTEL.map(e=>`<div class="ecard"><div class="eh"><span>${esc(e.tag)}</span><span>${esc(e.date)}</span></div><a href="${esc(e.url)}" target="_blank" rel="noopener noreferrer">${esc(e.url.replace('https://',''))} ↗</a><p>${esc(e.desc)}</p></div>`).join('');
   const rows=[];S.R.forEach(r=>r.leads.forEach(l=>l.new_report_links.forEach(u=>rows.push({r,l,u}))));
@@ -2183,8 +2484,8 @@ function retime(){document.documentElement.classList.toggle('h12',TF.h12);$('#hB
 let busy=false;
 async function refresh(manual){
   if(busy)return;busy=true;const b=$('#refreshBtn');if(manual){b.classList.remove('busy');void b.offsetWidth;b.classList.add('busy')}
-  try{const prev=S&&S.R[0]?S.R[0].run_utc:null;const [a,i,th,vx,wl,lg,wc]=await Promise.all([loadData(),loadInterp(),loadThreads(),loadVectors(),loadWatchlist(),loadLeads(),loadWatchCfg()]);
-    if(a||i||th||vx||wl||lg||wc||!S)renderAll(true);else{renderChrome();renderInterp()}
+  try{const prev=S&&S.R[0]?S.R[0].run_utc:null;const [a,i,th,vx,wl,lg,wc,sw]=await Promise.all([loadData(),loadInterp(),loadThreads(),loadVectors(),loadWatchlist(),loadLeads(),loadWatchCfg(),loadSweep()]);
+    if(a||i||th||vx||wl||lg||wc||sw||!S)renderAll(true);else{renderChrome();renderInterp()}
     if(a&&prev)announceNewRuns(prev);
     if(curTab==='transcripts'&&manual)loadTranscript(TR_CUR)}finally{busy=false}
 }
@@ -2196,7 +2497,7 @@ function briefs(){
   const put=(k,html,col)=>{const el=$(`.chap[data-brief=${k}] .ans`);if(el){el.innerHTML=html;el.style.setProperty('--ans',col||C.te)}};
   put('overview',fl.length?`<b>Yes, with alerts.</b> ${esc(fl.map(k=>FLAB[k]).join(', '))} in the watch ${ago(L.run_utc)}${mv.length?`; ${esc(mv.map(l=>`${LNAME[l.id]} ${gain(l)}`).join(', '))}`:''}.`
     :mv.length?`<b>Yes.</b> ${esc(mv.map(l=>`${LNAME[l.id]} ${gain(l,1)}`).join(', '))} in the watch ${ago(L.run_utc)}.`
-    :`<b>No.</b> The last watch (${ago(L.run_utc)}) found nothing new.${lm?` Last movement: ${esc(LNAME[S.moving(lm)[0].id])}, ${ago(lm.run_utc)}.`:''}${isSample()?' This is bundled sample data, so no new watches will arrive.':(wcfg().paused?' The watch is paused.':` Next watch ${S.next>Date.now()?'in '+dur(S.next-Date.now()):'is due now'}.`)}`,
+    :`<b>No.</b> The last watch (${ago(L.run_utc)}) found nothing new.${(cv=>cv.total&&cv.stale.length>=cv.total*.15?` <span class="c-am">But ${cv.stale.length} of its ${cv.total} search terms went unsearched this week, so quiet may partly mean not looked (see intel).</span>`:'')(coverage())}${lm?` Last movement: ${esc(LNAME[S.moving(lm)[0].id])}, ${ago(lm.run_utc)}.`:''}${isSample()?' This is bundled sample data, so no new watches will arrive.':(wcfg().paused?' The watch is paused.':` Next watch ${S.next>Date.now()?'in '+dur(S.next-Date.now()):'is due now'}.`)}`,
     fl.length?C.re:mv.length?C.am:C.te);
   const act=S.asc.filter(r=>S.moving(r).some(l=>!LVULN(l.id))),big=act.slice().sort((a,b)=>S.rowsOf(b)-S.rowsOf(a))[0];
   put('timeline',act.length?`<b>${act.length} of ${R.length}</b> watch runs saw agent activity: ${act.map(r=>stamp(r.run_utc)).join(', ')}${zs()}. Biggest: ${stamp(big.run_utc)} with ${S.rowsOf(big)} scans.`:`<b>None</b> of the ${R.length} loaded runs saw agent activity.`,act.length?C.am:C.te);
@@ -2228,7 +2529,7 @@ $('#flagList').addEventListener('click',e=>{const d=e.target.closest('[data-flag
 
 // plain-language notes for the help overlay: [selector, note]; the note anchors to the element's panel
 const HELP={
-  overview:[['#heroOv','Each cloud is one lead: a site, relay or fleet we track. Brighter and coloured means it moved in the latest watch. Lines run to the "watch" node in the middle. Click a cloud for details.'],
+  overview:[['#ovView','Four views of the same picture. Nebula: the clouds and the crawler. Replay: this week\'s searches, read one term at a time, so you can see what was never reached. Calendar: each lead\'s activity day by day. Graph: which leads belong to which thread.'],['#heroOv','Each cloud is one lead: a site, relay or fleet we track. Brighter and coloured means it moved in the latest watch. Lines run to the "watch" node in the middle. Click a cloud for details.'],
     ['#slVal','Activity per watch run, oldest to newest: agent scans we found (amber), searches our watch made (blue), alerts raised (red).'],
     ['#flagList','The four alarms the watch checks each run. Red means raised (confirmed) in the latest run; amber HINT means the latest run saw an unconfirmed sign of it, not enough to raise the alarm. The strip under each shows which past runs raised it. Click one to open that run.'],
     ['#candList','Activity the watch already logged that no tracked lead covers. Track turns it into a lead; dismiss hides it.'],
@@ -2250,7 +2551,7 @@ const HELP={
     ['#vxFams','How many pathways we watch in each family. Click one to filter.'],['#vxRot','What the watch searches this run and next.'],['#vxCopy','Copies search terms we don\'t watch yet.']],
   transcripts:[['#fileList','The raw notes and reports. Pick one to read it here; ⤢ read or ⧉ give it more room.'],['#outline','Jump to a section.']],
   archives:[['#arList','Archived swarms: public datasets their investigators released. Pick one.'],['#cvArAll','Every swarm on one timeline, each row scaled to its own peak, with our watch at the bottom.'],['#cvArAct','The selected swarm\'s activity. Hover for numbers; click a day to read what was written then.'],['#arRows','Notable: the messages worth reading first, grouped by behaviour (sharing answers, planning around the episode ending, side effects…), each with the messages around it. Conversations: each wiki page several agents wrote on, read as a thread (who wrote what, in order); for the intrusion, each request with what came back. Records: every raw row. Search or filter by agent name.'],['#arText','The full text, shown as plain text only. Nothing in it is run or linked. ✱ jargon underlines the agents\' coordination words and shows what each meant in plain English (DSEWiki and HF). ⤢ read opens it full-height; ⧉ opens it in its own window.']],
-  intel:[['#extList','Outside sources worth knowing about.'],['#linkList','Every urlquery report the watch linked. Opens in your browser.'],['#cvPolar','Report links per watch run.'],['#cvPareto','Which leads produced the most report links.']],
+  intel:[['#hbList','Weak signs the watch noticed but could not confirm, grouped across runs. Click one to open the run that last reported it.'],['#cvList','How much of its search list the watch got through this week. Terms it never reached are blind spots, not all-clears.'],['#pubList','New posts on the pages of labs and investigators, noticed by the weekly sweep. Most incidents are published there, not found in public records.'],['#extList','Outside sources worth knowing about.'],['#linkList','Every urlquery report the watch linked. Opens in your browser.'],['#cvPolar','Report links per watch run.'],['#cvPareto','Which leads produced the most report links.']],
 };
 const GLOSSARY=[['Lead','A site, relay or fleet we track, e.g. newspapers.com or api.cors.lol.'],['Watch run','One pass of the scheduled scan, every 4 hours. Each run adds a line to the log.'],
   ['Agent scan','A public scan record that looks like it came from an automated agent.'],['Episode','A burst of related agent scans working on one task.'],
@@ -2301,15 +2602,19 @@ function setAuto(on){clearInterval(autoT);autoT=on?setInterval(()=>refresh(false
 const mqLight=window.matchMedia?matchMedia('(prefers-color-scheme: light)'):null;
 const themePref=()=>{const v=store.get('sc.theme');return v==='light'||v==='dark'?v:'system'};
 const themeOf=p=>p==='system'?(mqLight&&mqLight.matches?'light':'dark'):p;
+const lookPref=()=>{const v=store.get('sc.look');return LOOKS.includes(v)?v:'chaser'};
 // swap one theme's colours for the other's inside a colour table built at load time
 function retint(o,a,b){const m=new Map();for(const k in a.C)m.set(a.C[k],b.C[k]);for(const k in a.L)if(!m.has(a.L[k]))m.set(a.L[k],b.L[k]);
   for(const k in o){const v=o[k];if(typeof v==='string'&&m.has(v))o[k]=m.get(v);else if(Array.isArray(v))v.forEach((x,i)=>{if(m.has(x))v[i]=m.get(x)})}}
 function syncView(){const p=themePref();
   $$('.seg[data-set=theme] button').forEach(b=>b.classList.toggle('on',b.dataset.v===p));
   $$('.seg[data-set=read] button').forEach(b=>b.classList.toggle('on',b.dataset.v===readLevel()));
+  $$('.seg[data-set=look] button').forEach(b=>b.classList.toggle('on',themeOf(p)!=='light'&&b.dataset.v===lookPref()));
   const w=wcfg();$$('.seg[data-set=cadence] button').forEach(b=>b.classList.toggle('on',b.dataset.v==='pause'?w.paused:!w.paused&&+b.dataset.v===w.cadence_hours));
   $('#cadNote').textContent=isSample()?'sample data: nothing runs; this only previews the setting':w.paused?'paused: the watch skips its runs until you pick a frequency':CAN_WRITE()?`saved to leads/watch.json; the watch checks it every hour and runs every ${w.cadence_hours}h`:'kept in this app only (browser mode)';}
-function applyTheme(){const t=themeOf(themePref()),nt=THEMES[t];syncView();if(nt===THM)return;const old=THM;THM=nt;document.documentElement.dataset.theme=t;
+function applyTheme(){const t=themeOf(themePref()),look=t==='light'?'chaser':lookPref(),nt=THEMES[themeKeyOf(t,look)];syncView();
+  if(look==='chaser')delete document.documentElement.dataset.look;else document.documentElement.dataset.look=look;
+  if(nt===THM)return;const old=THM;THM=nt;document.documentElement.dataset.theme=t;
   Object.assign(C,nt.C);Object.assign(LCOL,nt.L);RUNG_COL.splice(0,RUNG_COL.length,...nt.rung);for(const k in nt.fl)FL_KIND[k]=nt.fl[k].slice();
   [KIND,TSTAT,TKIND,AR_COL,AR_SER_COL,VSTAT,NB_COL].forEach(o=>retint(o,old,nt));
   if(S){renderAll(false);if(AR.index)renderArchives()}}
@@ -2319,7 +2624,7 @@ function setRead(v){const d=document.documentElement;d.classList.toggle('dense',
 function clearNotifications(){try{store.set('sc.seen',S&&S.R[0]?S.R[0].run_utc:'')}catch(e){}$('#since').classList.remove('on');const ov=$('.tab[data-tab=overview]');if(ov)ov.classList.remove('ping');$('#toast').classList.remove('on');native({cmd:'clearBadge'});$('.vwrap').classList.remove('on')}
 $('#viewBtn').addEventListener('click',e=>{e.stopPropagation();$('.vwrap').classList.toggle('on');syncView()});
 $('#viewMenu').addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('.seg button');if(!b)return;
-  const set=b.parentElement.dataset.set;if(set==='theme'){store.set('sc.theme',b.dataset.v);applyTheme()}else if(set==='read')setRead(b.dataset.v);else if(set==='cadence')setCadence(b.dataset.v)});
+  const set=b.parentElement.dataset.set;if(set==='theme'){store.set('sc.theme',b.dataset.v);applyTheme()}else if(set==='look'){store.set('sc.look',b.dataset.v);if(b.dataset.v!=='chaser'&&themeOf(themePref())==='light')store.set('sc.theme','dark');applyTheme();requestAnimationFrame(()=>redrawStatic(curTab))}else if(set==='read')setRead(b.dataset.v);else if(set==='cadence')setCadence(b.dataset.v)});
 $('#clearNotifBtn').addEventListener('click',clearNotifications);
 document.addEventListener('click',e=>{if(!e.target.closest('.vwrap'))$('.vwrap').classList.remove('on')});
 if(mqLight&&mqLight.addEventListener)mqLight.addEventListener('change',()=>{if(themePref()==='system')applyTheme()});
@@ -2345,12 +2650,13 @@ $('#hBtn').addEventListener('click',()=>{TF.h12=!TF.h12;store.set('sc.h12',TF.h1
 $('#zBtn').addEventListener('click',()=>{TF.local=!TF.local;store.set('sc.local',TF.local?'1':'0');retime()});
 $('#toast').addEventListener('click',()=>{$('#toast').classList.remove('on');setTab('overview')});
 const cvC=$('#cvConst');
-cvC.addEventListener('mousedown',e=>{K.rt.yaw=K.rot.yaw;K.rt.pitch=K.rot.pitch;K.drag={x:e.clientX,y:e.clientY,yaw:K.rot.yaw,pitch:K.rot.pitch,moved:false};SP.userT=performance.now()});
+cvC.addEventListener('mousedown',e=>{if(K.view!=='nebula')return;K.rt.yaw=K.rot.yaw;K.rt.pitch=K.rot.pitch;K.drag={x:e.clientX,y:e.clientY,yaw:K.rot.yaw,pitch:K.rot.pitch,moved:false};SP.userT=performance.now()});
 cvC.addEventListener('mousemove',e=>{const r=cvC.getBoundingClientRect();K.mx=e.clientX-r.left;K.my=e.clientY-r.top;K.inside=true;
   if(K.drag){const dx=e.clientX-K.drag.x,dy=e.clientY-K.drag.y;if(Math.abs(dx)+Math.abs(dy)>3){K.drag.moved=true;SP.userT=performance.now()}K.rt.yaw=K.drag.yaw+dx*.008;K.rt.pitch=Math.max(-1.3,Math.min(1.3,K.drag.pitch+dy*.008))}});
 window.addEventListener('mouseup',()=>{if(K.drag){K._dragged=K.drag.moved;K.drag=null}});
 cvC.addEventListener('mouseleave',()=>{K.inside=false;K.mx=K.my=-1e4;K.hover=null});
-cvC.addEventListener('click',e=>{if(K._dragged){K._dragged=false;return}if(K.hover&&K.hover!==K.focus)focusLobe(K.hover);else unfocus()});
+$('#ovView').addEventListener('click',e=>{const b=e.target.closest('button[data-v]');if(b)setView(b.dataset.v)});setView(K.view);
+cvC.addEventListener('click',e=>{if(K.view==='calendar'){if(K.calHover&&K.calHover.run)openRun(K.calHover.run);return}if(K.view==='replay'){K.repT0=performance.now();return}if(K.view==='graph'){if(K.grHover){TH_SEL=K.grHover;setTab('threads');renderThreads()}return}if(K._dragged){K._dragged=false;return}if(K.hover&&K.hover!==K.focus)focusLobe(K.hover);else unfocus()});
 
 $('#focusCard').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;if(b.dataset.edit){openLeadEditor(K.focus);return}if(b.dataset.x)unfocus();else if(b.dataset.go==='runlog'){const r=S.R.find(r=>r.leads.some(l=>l.id===K.focus&&(l.status==='new'||l.status==='active')));r?openRun(r.run_utc):setTab('runlog')}else if(b.dataset.go)setTab(b.dataset.go)});
 const cvT=$('#cvTorus');
@@ -2386,7 +2692,7 @@ window.SC={refresh:()=>refresh(true),setTab,runScan,leadsSaved,watchSaved,flash:
   if(READER_ONLY){applyTheme();$('#reader').classList.add('on');RD.route=location.hash.slice(6);if(GL.on)await glLoad();renderReader(RD.route);return}
   let auto=IS_APP;{const v=store.get('sc.auto');if(v!=null)auto=v==='1'}
   let tab=(location.hash||'').slice(1);if(!$('#pane-'+tab))tab=store.get('sc.tab')||'overview';
-  await Promise.all([loadData(),loadInterp(),loadThreads(),loadVectors(),loadWatchlist(),loadLeads(),loadWatchCfg()]);injectEli();applyTheme();retime();renderAll(true);setTab(tab);setAuto(auto);checkSince();requestAnimationFrame(loop);
+  await Promise.all([loadData(),loadInterp(),loadThreads(),loadVectors(),loadWatchlist(),loadLeads(),loadWatchCfg(),loadSweep()]);injectEli();applyTheme();retime();renderAll(true);setTab(tab);setAuto(auto);checkSince();requestAnimationFrame(loop);
 })();
 </script>
 </body>
